@@ -89,7 +89,7 @@
       },
       "url": "https://blog.dugong.live/how-to-segment-repeat-customers-on-shopify.html",
       "headline": "How to segment repeat customers on Shopify",
-      "abstract": "Shopify stores the order history and leaves the labelling to you. Customer tags are manual by default: you add them one profile at a time or in a bulk selection, and nothing watches behavior and applies one for you, so a vocabulary like vip, repeat or at-risk exists only as long as somebody keeps assigning it.",
+      "abstract": "Shopify stores the order history and leaves the labeling to you. Customer tags are manual by default: you add them one profile at a time or in a bulk selection, and nothing watches behavior and applies one for you, so a vocabulary like vip, repeat or at-risk exists only as long as somebody keeps assigning it.",
       "description": "Shopify has no native way to tag a customer automatically, so a loyal repeat buyer, a one-time discount hunter, and a customer about to churn all look the same in the admin. The one free path, Shopify Flow, tags on a single blunt threshold like total spend over a number, which the moment you try to describe a real segment falls apart. So the tag that should drive your email, your discounts, your support priority, and your ad audiences either gets set by hand or never gets set, and your best customers get the same generic blast as a first-timer. The AI playbook that reads each customer's full history, assigns one clear lifecycle tag from a single clean vocabulary, and re-evaluates it as new orders land so a VIP who goes quiet becomes at-risk instead of a stale VIP forever.",
       "datePublished": "2026-06-21",
       "dateModified": "2026-10-31",
@@ -169,6 +169,7 @@
       "citation": [
         {
           "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/shopify-flow",
           "name": "Shopify Help Center | Shopify Flow",
           "url": "https://help.shopify.com/en/manual/shopify-flow"
         }
@@ -340,7 +341,7 @@
         {
           "@type": "HowToStep",
           "position": 2,
-          "name": "Read the pattern, not a single threshold: a loyal regular, a",
+          "name": "Read the pattern, not a single threshold: a loyal regular, a rising VIP, a one-time discount hunter",
           "text": "Read the pattern, not a single threshold: a loyal regular, a rising VIP, a one-time discount hunter, a lapsing buyer, a serial returner",
           "url": "https://blog.dugong.live/how-to-segment-repeat-customers-on-shopify.html#playbook"
         },
@@ -354,7 +355,7 @@
         {
           "@type": "HowToStep",
           "position": 4,
-          "name": "Keep it current: re-evaluate as new orders land so a VIP who",
+          "name": "Keep it current: re-evaluate as new orders land so a VIP who goes quiet becomes at-risk",
           "text": "Keep it current: re-evaluate as new orders land so a VIP who goes quiet becomes at-risk, not a stale VIP forever",
           "url": "https://blog.dugong.live/how-to-segment-repeat-customers-on-shopify.html#playbook"
         },
@@ -684,7 +685,7 @@ em { font-style: italic; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--lime-deep); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
   .reveal { opacity: 1; transform: none; }
 }
 
@@ -940,7 +941,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
       <h2 id="h-the-short-answer">The short answer</h2>
 
       <p>
-        Shopify stores the order history and leaves the labelling to you. Customer tags are manual by default:
+        Shopify stores the order history and leaves the labeling to you. Customer tags are manual by default:
         you add them one profile at a time or in a bulk selection, and nothing watches behavior and applies
         one for you, so a vocabulary like vip, repeat or at-risk exists only as long as somebody keeps
         assigning it.
@@ -1268,6 +1269,40 @@ places, returns, or cancels an order
     <span class="section-rule"></span>
   </div>
   <div class="related-grid">
+<a href="how-to-find-shopify-products-not-in-any-collection.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">8&nbsp;min</span>
+        </div>
+        <h3 class="card-title">The product nobody can browse to</h3>
+        <p class="card-dek">
+          A published product in no collection has a working URL and nothing on your store that links to it. Shopify has no filter for it and no alert. The AI playbook that finds the gaps nightly.
+        </p>
+        <div class="card-foot">
+          <span class="card-date">NOV&nbsp;21</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
+<a href="how-to-catch-shopify-orders-stuck-in-progress.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">10&nbsp;min</span>
+        </div>
+        <h3 class="card-title">The order your 3PL accepted and never shipped</h3>
+        <p class="card-dek">
+          A fulfillment service accepts your request, Shopify writes In progress, and the order stops moving. You cannot mark it fulfilled, cannot edit it, and nothing ages it. The AI playbook that catches the stall on day one.
+        </p>
+        <div class="card-foot">
+          <span class="card-date">NOV&nbsp;20</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
 <a href="how-to-catch-shopify-products-in-the-wrong-shipping-profile.html" class="card">
       <div class="card-body">
         <div class="post-meta">
@@ -1353,6 +1388,13 @@ places, returns, or cancels an order
       </div>
     </a>
 
+
+
+
+  </div>
+  <details class="related-more">
+    <summary>91 more dispatches in the archive</summary>
+    <div class="related-grid">
 <a href="how-to-fix-shopify-flow-emails-that-never-send.html" class="card">
       <div class="card-body">
         <div class="post-meta">
@@ -1387,11 +1429,6 @@ places, returns, or cancels an order
       </div>
     </a>
 
-
-  </div>
-  <details class="related-more">
-    <summary>89 more dispatches in the archive</summary>
-    <div class="related-grid">
 <a href="how-to-handle-wrong-item-shipped-claims-on-shopify.html" class="card">
       <div class="card-body">
         <div class="post-meta">

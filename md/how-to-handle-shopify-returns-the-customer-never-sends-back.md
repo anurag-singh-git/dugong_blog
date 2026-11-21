@@ -12,6 +12,7 @@
 - Keywords: shopify return never sent back, close shopify return in progress, cancel inactive returns shopify flow, return_status open shopify, shopify return label never used, refund before return received, shopify open returns, return abuse shopify
 - Entities: Product return (https://www.wikidata.org/wiki/Q166778); Reverse logistics (https://www.wikidata.org/wiki/Q1345498); Shopify (https://www.wikidata.org/wiki/Q7501150)
 - Section anchors: The short answer (https://blog.dugong.live/how-to-handle-shopify-returns-the-customer-never-sends-back.html#h-the-short-answer); Nothing happening is not an event (https://blog.dugong.live/how-to-handle-shopify-returns-the-customer-never-sends-back.html#h-nothing-happening-is-not-an-event); Shopify did ship something, and it is worth knowing (https://blog.dugong.live/how-to-handle-shopify-returns-the-customer-never-sends-back.html#h-shopify-did-ship-something-and-it-is-worth-knowing); A trap in the query itself (https://blog.dugong.live/how-to-handle-shopify-returns-the-customer-never-sends-back.html#h-a-trap-in-the-query-itself); The three silences (https://blog.dugong.live/how-to-handle-shopify-returns-the-customer-never-sends-back.html#h-the-three-silences); What an open return actually costs (https://blog.dugong.live/how-to-handle-shopify-returns-the-customer-never-sends-back.html#h-what-an-open-return-actually-costs); The playbook worth building (https://blog.dugong.live/how-to-handle-shopify-returns-the-customer-never-sends-back.html#h-the-playbook-worth-building); Write down three numbers (https://blog.dugong.live/how-to-handle-shopify-returns-the-customer-never-sends-back.html#h-write-down-three-numbers); Where AI earns its place (https://blog.dugong.live/how-to-handle-shopify-returns-the-customer-never-sends-back.html#h-where-ai-earns-its-place); Set it up this week (https://blog.dugong.live/how-to-handle-shopify-returns-the-customer-never-sends-back.html#h-set-it-up-this-week); Common questions (https://blog.dugong.live/how-to-handle-shopify-returns-the-customer-never-sends-back.html#faq-heading)
+- Sources: Shopify Help Center | Processing and managing returns (https://help.shopify.com/en/manual/fulfillment/managing-orders/returns/processing-returns); Shopify Help Center | Creating returns and exchanges (https://help.shopify.com/en/manual/fulfillment/managing-orders/returns/creating-returns); Shopify Help Center | Triggers in Shopify Flow (https://help.shopify.com/en/manual/shopify-flow/reference/triggers); Shopify Help Center | Actions in Shopify Flow (https://help.shopify.com/en/manual/shopify-flow/reference/actions); Shopify Changelog | Flow: new triggers, action and templates for managing returns (https://changelog.shopify.com/posts/flow-new-triggers-action-and-templates-for-managing-returns); Shopify Community | Create flow to close returns older than 30 days (https://community.shopify.com/t/create-flow-to-close-returns-older-than-30-days/359930); Shopify Community | GraphQL: filter orders by return status (https://community.shopify.com/t/graphql-filter-orders-by-return-status/375259); Shopify Developer Changelog | Filter orders by return status (https://shopify.dev/changelog/filter-orders-by-return-status)
 - Publisher: Dugong Field Notes, https://blog.dugong.live/ (Dugong, https://dugong.live)
 
 ---
@@ -109,8 +110,8 @@ the receiving bench
    basket earn an exception
 6. Flag exchanges shipped against
    a return that has not landed
-7. Close it: cancel or zero-
-   process, release the phantom
+7. Close it: cancel or
+   zero-process, release the phantom
    unit, book it as shrinkage
 8. Count quiet returns per
    customer and per address

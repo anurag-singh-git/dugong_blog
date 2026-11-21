@@ -187,6 +187,7 @@
       "citation": [
         {
           "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/shopify-flow",
           "name": "Shopify Help Center | Shopify Flow",
           "url": "https://help.shopify.com/en/manual/shopify-flow"
         }
@@ -303,7 +304,7 @@
             "@type": "Answer",
             "@id": "https://blog.dugong.live/how-to-sync-supplier-inventory-feeds-to-shopify.html#faq-4-answer",
             "url": "https://blog.dugong.live/how-to-sync-supplier-inventory-feeds-to-shopify.html#faq-4-answer",
-            "text": "Inspect the file before applying it, which is the step almost nobody builds. Before any update runs, compare the feed against what a normal file from this supplier looks like: roughly this many rows, this delimiter and encoding, these column names, this much daily churn. A file that suddenly matches nothing is not an inventory event, it is a broken export, and the right response is to apply nothing and tell a human. Context decides the borderline cases: eleven percent of the catalog going to zero on a random Tuesday deserves a question, while the same movement the morning after a flash sale is just Tuesday. The inspection also catches systematic renames, like a SKU column that picks up a UK- prefix after a warehouse migration, which is one mapping shift rather than 2,800 separate discontinuations. Even a watcher that only flags a late, thin, or oddly shaped file and refuses to apply it removes the worst outcome."
+            "text": "Inspect the file before applying it, which is the step almost nobody builds. Before any update runs, compare the feed against what a normal file from this supplier looks like: roughly this many rows, this delimiter and encoding, these column names, this much daily churn. A file that suddenly matches nothing is not an inventory event, it is a broken export, and the right response is to apply nothing and tell a human. Context decides the borderline cases: eleven percent of the catalog going to zero on a random Tuesday deserves a question, while the same movement the morning after a flash sale is just Tuesday. The inspection also catches systematic renames, like a SKU column that picks up a UK-prefix after a warehouse migration, which is one mapping shift rather than 2,800 separate discontinuations. Even a watcher that only flags a late, thin, or oddly shaped file and refuses to apply it removes the worst outcome."
           }
         },
         {
@@ -391,7 +392,7 @@
         {
           "@type": "HowToStep",
           "position": 5,
-          "name": "Apply what looks normal, hold what does not, and ask about",
+          "name": "Apply what looks normal, hold what does not, and ask about the difference",
           "text": "Apply what looks normal, hold what does not, and ask about the difference",
           "url": "https://blog.dugong.live/how-to-sync-supplier-inventory-feeds-to-shopify.html#playbook"
         },
@@ -707,7 +708,7 @@ em { font-style: italic; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--lime-deep); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
   .reveal { opacity: 1; transform: none; }
 }
 
@@ -1224,7 +1225,7 @@ when one does not arrive
     <p>
       Picture a homeware store with three suppliers and 4,200 SKUs. On a
       Tuesday the largest supplier ships a file where the SKU column has
-      picked up a UK- prefix after a warehouse migration nobody mentioned.
+      picked up a UK-prefix after a warehouse migration nobody mentioned.
       Without the playbook, the matcher scores zero, the unmatched rule
       fires, 2,800 products go to zero at 6:06am, and the merchant spends
       the morning restoring quantities from a two-day-old export while ads
@@ -1325,7 +1326,7 @@ when one does not arrive
     </div>
       <div class="faq-item" id="faq-4">
       <h2 class="faq-q">How do I stop a broken supplier feed from zeroing my Shopify catalog?</h2>
-      <p class="faq-a" id="faq-4-answer">Inspect the file before applying it, which is the step almost nobody builds. Before any update runs, compare the feed against what a normal file from this supplier looks like: roughly this many rows, this delimiter and encoding, these column names, this much daily churn. A file that suddenly matches nothing is not an inventory event, it is a broken export, and the right response is to apply nothing and tell a human. Context decides the borderline cases: eleven percent of the catalog going to zero on a random Tuesday deserves a question, while the same movement the morning after a flash sale is just Tuesday. The inspection also catches systematic renames, like a SKU column that picks up a UK- prefix after a warehouse migration, which is one mapping shift rather than 2,800 separate discontinuations. Even a watcher that only flags a late, thin, or oddly shaped file and refuses to apply it removes the worst outcome.</p>
+      <p class="faq-a" id="faq-4-answer">Inspect the file before applying it, which is the step almost nobody builds. Before any update runs, compare the feed against what a normal file from this supplier looks like: roughly this many rows, this delimiter and encoding, these column names, this much daily churn. A file that suddenly matches nothing is not an inventory event, it is a broken export, and the right response is to apply nothing and tell a human. Context decides the borderline cases: eleven percent of the catalog going to zero on a random Tuesday deserves a question, while the same movement the morning after a flash sale is just Tuesday. The inspection also catches systematic renames, like a SKU column that picks up a UK-prefix after a warehouse migration, which is one mapping shift rather than 2,800 separate discontinuations. Even a watcher that only flags a late, thin, or oddly shaped file and refuses to apply it removes the worst outcome.</p>
     </div>
     <div class="faq-item" id="faq-5">
       <h2 class="faq-q">What inventory buffer should I set on a supplier feed sync?</h2>
@@ -1341,6 +1342,40 @@ when one does not arrive
     <span class="section-rule"></span>
   </div>
   <div class="related-grid">
+<a href="how-to-find-shopify-products-not-in-any-collection.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">8&nbsp;min</span>
+        </div>
+        <h3 class="card-title">The product nobody can browse to</h3>
+        <p class="card-dek">
+          A published product in no collection has a working URL and nothing on your store that links to it. Shopify has no filter for it and no alert. The AI playbook that finds the gaps nightly.
+        </p>
+        <div class="card-foot">
+          <span class="card-date">NOV&nbsp;21</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
+<a href="how-to-catch-shopify-orders-stuck-in-progress.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">10&nbsp;min</span>
+        </div>
+        <h3 class="card-title">The order your 3PL accepted and never shipped</h3>
+        <p class="card-dek">
+          A fulfillment service accepts your request, Shopify writes In progress, and the order stops moving. You cannot mark it fulfilled, cannot edit it, and nothing ages it. The AI playbook that catches the stall on day one.
+        </p>
+        <div class="card-foot">
+          <span class="card-date">NOV&nbsp;20</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
 <a href="how-to-catch-shopify-products-in-the-wrong-shipping-profile.html" class="card">
       <div class="card-body">
         <div class="post-meta">
@@ -1426,6 +1461,13 @@ when one does not arrive
       </div>
     </a>
 
+
+
+
+  </div>
+  <details class="related-more">
+    <summary>58 more dispatches in the archive</summary>
+    <div class="related-grid">
 <a href="how-to-fix-shopify-flow-emails-that-never-send.html" class="card">
       <div class="card-body">
         <div class="post-meta">
@@ -1460,11 +1502,6 @@ when one does not arrive
       </div>
     </a>
 
-
-  </div>
-  <details class="related-more">
-    <summary>56 more dispatches in the archive</summary>
-    <div class="related-grid">
 <a href="how-to-handle-wrong-item-shipped-claims-on-shopify.html" class="card">
       <div class="card-body">
         <div class="post-meta">

@@ -168,26 +168,31 @@
       "citation": [
         {
           "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/shopify-flow/manage/monitor",
           "name": "Shopify Help Center | Finding and monitoring workflow runs",
           "url": "https://help.shopify.com/en/manual/shopify-flow/manage/monitor"
         },
         {
           "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/shopify-flow/reference/triggers/workflow-error-occurred",
           "name": "Shopify Help Center | Workflow error occurred",
           "url": "https://help.shopify.com/en/manual/shopify-flow/reference/triggers/workflow-error-occurred"
         },
         {
           "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/shopify-flow/create/troubleshoot",
           "name": "Shopify Help Center | Troubleshooting errors in Shopify Flow",
           "url": "https://help.shopify.com/en/manual/shopify-flow/create/troubleshoot"
         },
         {
           "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/shopify-flow/create/optimize",
           "name": "Shopify Help Center | Optimizing your Shopify Flow workflows",
           "url": "https://help.shopify.com/en/manual/shopify-flow/create/optimize"
         },
         {
           "@type": "WebPage",
+          "@id": "https://changelog.shopify.com/posts/flow-new-actions-to-get-data-about-workflow-runs-abandoned-checkouts-inventory-items-catalogs-and-pages",
           "name": "Shopify Changelog | Flow: New actions to get data about workflow runs",
           "url": "https://changelog.shopify.com/posts/flow-new-actions-to-get-data-about-workflow-runs-abandoned-checkouts-inventory-items-catalogs-and-pages"
         }
@@ -352,7 +357,7 @@
         {
           "@type": "HowToStep",
           "position": 1,
-          "name": "List every automation and the outcome it is supposed to",
+          "name": "List every automation and the outcome it is supposed to produce",
           "text": "List every automation and the outcome it is supposed to produce",
           "url": "https://blog.dugong.live/how-to-catch-shopify-flow-workflows-that-fail-silently.html#playbook"
         },
@@ -373,7 +378,7 @@
         {
           "@type": "HowToStep",
           "position": 4,
-          "name": "Alarm on silence too, not just on errors: zero runs is a",
+          "name": "Alarm on silence too, not just on errors: zero runs is a result",
           "text": "Alarm on silence too, not just on errors: zero runs is a result",
           "url": "https://blog.dugong.live/how-to-catch-shopify-flow-workflows-that-fail-silently.html#playbook"
         },
@@ -703,7 +708,7 @@ em { font-style: italic; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--lime-deep); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
   .reveal { opacity: 1; transform: none; }
 }
 
@@ -1478,6 +1483,40 @@ every workflow edit
     <span class="section-rule"></span>
   </div>
   <div class="related-grid">
+<a href="how-to-find-shopify-products-not-in-any-collection.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">8&nbsp;min</span>
+        </div>
+        <h3 class="card-title">The product nobody can browse to</h3>
+        <p class="card-dek">
+          A published product in no collection has a working URL and nothing on your store that links to it. Shopify has no filter for it and no alert. The AI playbook that finds the gaps nightly.
+        </p>
+        <div class="card-foot">
+          <span class="card-date">NOV&nbsp;21</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
+<a href="how-to-catch-shopify-orders-stuck-in-progress.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">10&nbsp;min</span>
+        </div>
+        <h3 class="card-title">The order your 3PL accepted and never shipped</h3>
+        <p class="card-dek">
+          A fulfillment service accepts your request, Shopify writes In progress, and the order stops moving. You cannot mark it fulfilled, cannot edit it, and nothing ages it. The AI playbook that catches the stall on day one.
+        </p>
+        <div class="card-foot">
+          <span class="card-date">NOV&nbsp;20</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
 <a href="how-to-catch-shopify-products-in-the-wrong-shipping-profile.html" class="card">
       <div class="card-body">
         <div class="post-meta">
@@ -1563,6 +1602,13 @@ every workflow edit
       </div>
     </a>
 
+
+
+
+  </div>
+  <details class="related-more">
+    <summary>28 more dispatches in the archive</summary>
+    <div class="related-grid">
 <a href="how-to-fix-shopify-flow-emails-that-never-send.html" class="card">
       <div class="card-body">
         <div class="post-meta">
@@ -1597,11 +1643,6 @@ every workflow edit
       </div>
     </a>
 
-
-  </div>
-  <details class="related-more">
-    <summary>26 more dispatches in the archive</summary>
-    <div class="related-grid">
 <a href="how-to-handle-wrong-item-shipped-claims-on-shopify.html" class="card">
       <div class="card-body">
         <div class="post-meta">

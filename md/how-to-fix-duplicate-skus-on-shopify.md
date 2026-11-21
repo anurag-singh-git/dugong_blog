@@ -13,6 +13,7 @@
 - Keywords: shopify duplicate sku, duplicate skus shopify, shopify same sku two products, shopify inventory not syncing same sku, find duplicate skus shopify, shopify sku best practices, shopify sku conflict, AI catalog automation
 - Entities: Stock keeping unit (https://www.wikidata.org/wiki/Q399757); Inventory management (https://www.wikidata.org/wiki/Q3761396); Shopify (https://www.wikidata.org/wiki/Q7501150)
 - Section anchors: The short answer (https://blog.dugong.live/how-to-fix-duplicate-skus-on-shopify.html#h-the-short-answer); Shopify treats the SKU as a label, not a key (https://blog.dugong.live/how-to-fix-duplicate-skus-on-shopify.html#h-shopify-treats-the-sku-as-a-label-not-a-key); The community record (https://blog.dugong.live/how-to-fix-duplicate-skus-on-shopify.html#h-the-community-record); Nobody types a duplicate SKU on purpose (https://blog.dugong.live/how-to-fix-duplicate-skus-on-shopify.html#h-nobody-types-a-duplicate-sku-on-purpose); What the split count costs (https://blog.dugong.live/how-to-fix-duplicate-skus-on-shopify.html#h-what-the-split-count-costs); What the automation actually has to do (https://blog.dugong.live/how-to-fix-duplicate-skus-on-shopify.html#h-what-the-automation-actually-has-to-do); Why this is a compiler problem, not an app problem (https://blog.dugong.live/how-to-fix-duplicate-skus-on-shopify.html#h-why-this-is-a-compiler-problem-not-an-app-problem); The workflow worth building this week (https://blog.dugong.live/how-to-fix-duplicate-skus-on-shopify.html#h-the-workflow-worth-building-this-week); Common questions (https://blog.dugong.live/how-to-fix-duplicate-skus-on-shopify.html#faq-heading)
+- Sources: Shopify Help Center | Shopify Flow (https://help.shopify.com/en/manual/shopify-flow); Shopify Help Center | Bulk editing (https://help.shopify.com/en/manual/shopify-admin/productivity-tools/bulk-editing); Shopify Help Center | Metafields (https://help.shopify.com/en/manual/custom-data/metafields); Shopify Help Center | Sales channels (https://help.shopify.com/en/manual/online-sales-channels)
 - Publisher: Dugong Field Notes, https://blog.dugong.live/ (Dugong, https://dugong.live)
 
 ---
@@ -35,7 +36,7 @@ So the fix is not a mass delete. A six-pack that draws down the same physical sh
 
 Here is the part that surprises people who assume the code means something to the platform. Inventory in Shopify does not live on the SKU. It lives on an inventory item, one per variant, and the SKU is a text field sitting next to it. Type the same string into two variants and you have not linked anything. You have created two separate stock counts wearing the same name tag.
 
-Shopify's own documentation is clear about what you should do. SKUs within your Shopify admin must be unique, it says, and no two product variants should include the same SKU. It is equally clear about the consequence: duplicate SKUs can cause issues with third- party integrations and inventory tracking. And it tells you the platform is watching: if a duplicate SKU is detected, then a warning message displays.
+Shopify's own documentation is clear about what you should do. SKUs within your Shopify admin must be unique, it says, and no two product variants should include the same SKU. It is equally clear about the consequence: duplicate SKUs can cause issues with third-party integrations and inventory tracking. And it tells you the platform is watching: if a duplicate SKU is detected, then a warning message displays.
 
 That is the entire enforcement. A line of gray text near a field. It does not block the save. It does not block a CSV import. It does not block an app writing through the API. And it never goes back to look at the duplicates you made last March, because nothing in the admin ever does.
 
@@ -69,7 +70,7 @@ CSV imports are the second. Shopify matches an import by handle, not by SKU, so 
 
 Apps are the third, and this one catches good merchants doing sensible things. Membership and wholesale pricing apps routinely clone a product to offer tier pricing, and the clone carries the original SKU by design.
 
-Then there are the two categories that are not mistakes at all. Bundles, multipacks, and kits, where the six- pack deliberately borrows the single unit's code because it draws from the same physical shelf. And blank SKUs, which are usually the largest duplicate group in any catalog over a thousand variants, because every system downstream that keys on SKU treats all of them as one enormous bucket.
+Then there are the two categories that are not mistakes at all. Bundles, multipacks, and kits, where the six-pack deliberately borrows the single unit's code because it draws from the same physical shelf. And blank SKUs, which are usually the largest duplicate group in any catalog over a thousand variants, because every system downstream that keys on SKU treats all of them as one enormous bucket.
 
 This is why the common advice, find the duplicates and delete them, is wrong in a way that costs money. Some collisions are decisions. The work is not deletion. The work is telling them apart.
 

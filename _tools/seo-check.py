@@ -198,6 +198,44 @@ SECTION_BY_LABEL = {
 }
 
 
+def expertise_line(entries):
+    """A knowsAbout list in the house `Name (URL)` rendition.
+
+    One function, used by the checker and imported by the writer, so the
+    page's JSON-LD and the `Expertise:` line in llms.txt cannot drift apart
+    the way the two short-answer writers did before 2026-10-31. `; ` is the
+    separator for the same reason the `- Entities:` line uses it: a name may
+    itself end in parentheses, as `Last mile (transportation)` does.
+    """
+    out = []
+    for entry in entries:
+        if isinstance(entry, dict):
+            out.append("%s (%s)" % (entry.get("name", "?"), entry.get("@id", "?")))
+        else:
+            out.append(str(entry))
+    return "; ".join(out)
+
+
+def sources_line(entries):
+    """A citation list in the house `Name (URL)` rendition.
+
+    One function, used by the checker and imported by the writer, so a
+    dispatch's JSON-LD, its Markdown rendition and its llms-full.txt segment
+    cannot drift apart the way the two short-answer writers did before
+    2026-10-31. `; ` is the separator for the same reason the `- Entities:`
+    and `Section anchors:` lines use it: a name may itself contain a comma,
+    as `Shopify Help Center | Shipping label billing, taxes and price
+    adjustments` did before this pass, and 23 of the 246 still do.
+
+    The url is rendered rather than the `@id` even though the pass that added
+    this made them equal, because the url is the property a reader follows
+    and an `@id` that has drifted from it is `citation_without_id`'s business,
+    not this function's.
+    """
+    return "; ".join(
+        "%s (%s)" % (e.get("name", "?"), e.get("url", "?")) for e in entries
+    )
+
 def section_anchor_pairs(page_html, md_text):
     """The (heading, anchor) pairs a dispatch's two machine renditions are
     entitled to: one for every `## ` heading the md writes, in the order it
@@ -246,6 +284,17 @@ def heading_regions(text, name):
         return [text]
     return []
 
+
+
+def _ld_json_text_global(_html):
+    """Every ld+json block's text, whitespace collapsed. Defined at module
+    level because two sweeps need it and the first one runs before the
+    function-local copy is bound. Added 2026-11-21."""
+    return " ".join(
+        re.sub(r"\s+", " ", html_unescape(_m.group(1)))
+        for _m in re.finditer(
+            r"<script[^>]*application/ld\+json[^>]*>(.*?)</script>",
+            _html, re.S))
 
 
 def visible_text(html):
@@ -1744,6 +1793,18 @@ def main():
         "catalogue": "catalog",
         "centre": "center",
         "labelled": "labeled",
+        # Added 2026-11-20. The pattern below matches the key plus an
+        # optional s/d/ed/ing, so a key that is already an inflected form
+        # cannot reach its siblings: "labelled" never matched
+        # "labelling" and "travelling" never matched "travelled". Both
+        # shipped. "labelling" was in the short answer of
+        # how-to-segment-repeat-customers and in its abstract, its md and
+        # llms-full.txt, against 18 uses of "labeling" and 55 of
+        # "labeled"; "travelled" was in feed.xml against eight uses of
+        # "traveled" in the same sentence everywhere else.
+        "labelling": "labeling",
+        "travelled": "traveled",
+        "traveller": "traveler",
         "travelling": "traveling",
         "organise": "organize",
         "recognise": "recognize",
@@ -1761,12 +1822,34 @@ def main():
         "grey": "gray",
         "neighbour": "neighbor",
         "neighbourhood": "neighborhood",
+        # Added 2026-11-21. One use, in the HowTo `description` of
+        # how-to-fix-shopify-subscriptions-billing-the-old-price, against 146
+        # uses of "aging" across the renditions. It was in the structured data
+        # and nowhere else: not in the visible page, not in the md twin, not
+        # in llms.txt, llms-full.txt or feed.xml. Before adding it the whole
+        # corpus was swept for every other British form with ld+json included,
+        # and the only two that came back are correct as written and are
+        # deliberately absent: "cancelling", which follows the house
+        # "cancelled" this table already documents, and "axe", which is not a
+        # British form at all.
+        "ageing": "aging",
         # "analyse" is deliberately absent: the suffix pattern below
         # would read "analyses", the ordinary plural of "analysis", as a
         # British verb form. It fired on exactly that the first time the
         # table was run, and a check that cries wolf gets switched off.
     }
-    _spell_targets = [(name, visible_text(read(name))) for name in rendered]
+    # Added 2026-11-21: each page's ld+json is a target of its own. Until
+    # today this sweep read the visible text, the md twins, llms.txt,
+    # llms-full.txt and feed.xml, and never the structured data, so a British
+    # form living only in an abstract, a FAQ answer, a HowTo description or a
+    # step was unreachable by it. That is exactly the hole the 11-20 pass
+    # closed for hyphen_space and did not close here; "ageing" was sitting in
+    # a HowTo description at the time and no run could have seen it.
+    _spell_targets = []
+    for name in rendered:
+        _raw = read(name)
+        _spell_targets.append((name, visible_text(_raw)))
+        _spell_targets.append((f"{name} (JSON-LD)", folded(_ld_json_text_global(_raw))))
     for name in sorted(glob.glob("md/*.md")):
         _spell_targets.append((name, folded(read(name))))
     for name in ("llms.txt", "llms-full.txt", "feed.xml"):
@@ -1779,6 +1862,201 @@ def main():
                 fail("house_spelling",
                      f"{name}: {_n} use(s) of {_bad!r}; the house spelling is "
                      f"{_good!r}")
+
+    # ------------------------------------------- a hyphen with a space after
+    # Added 2026-11-20. A hyphenated compound that reaches the reader with a
+    # space after the hyphen. Five on three dispatches that day, in three
+    # shapes: a source line break inside flowed prose, which the browser
+    # renders as a space ("third-" then "party" on the next line); a literal
+    # space typed into the prose and carried into the FAQ answer, the JSON-LD,
+    # the md and llms-full.txt ("UK- prefix", twice); and a JSON-LD HowToStep
+    # name and text built by collapsing a hand-wrapped <pre> that breaks the
+    # compound across lines ("zero- process"). The last is why the JSON-LD is
+    # read as its own target: that page rendered correctly and the two fields
+    # an answer engine lifts did not. Same shape as the house spelling table
+    # above, one typed character and up to four published defects.
+    #
+    # This cannot use `visible_text` or `_spell_targets`: `folded` strips every
+    # non-alphanumeric character, so the hyphen this check is about is gone
+    # before the pattern runs. The first version of this check did use them,
+    # was in the file, ran, and could not fail. It was caught by planting the
+    # three defect shapes in the tree and watching nothing fire, which is the
+    # 2026-11-16 lesson applied: a check in the file is not a check that runs.
+    #
+    # Whitespace is collapsed, which is what a browser does to flowed text and
+    # what the writers do when they build a JSON-LD string from a block. Inside
+    # a hand-wrapped <pre> a reader does see a real line break, so a playbook
+    # that wraps at a hyphen is reported here even though the page itself is
+    # fine. That is deliberate: the page is not the only rendition, and the
+    # JSON-LD, md and llms-full.txt built from that block all carry the space.
+    # Rewrap the line instead of exempting it.
+    #
+    # The suspended hyphen is the one correct use of this shape and is exempt:
+    # "medium- or high-risk" is right, and is the site's only instance.
+    HYPHEN_SPACE = re.compile(
+        r"\b[A-Za-z]{2,}- (?!or\b|and\b|to\b|nor\b|but\b)[a-z]{2,}\b")
+
+    def _unfolded_visible(_html):
+        """The page as a reader sees it, with punctuation and case kept."""
+        _b = re.sub(r"<script.*?</script>", " ", _html, flags=re.S)
+        _b = re.sub(r"<style.*?</style>", " ", _b, flags=re.S)
+        _b = re.sub(r"<[^>]+>", " ", _b)
+        return re.sub(r"\s+", " ", html_unescape(_b)).strip()
+
+    def _ld_json_text(_html):
+        """Every ld+json block's text, whitespace collapsed."""
+        return " ".join(
+            re.sub(r"\s+", " ", html_unescape(_m.group(1)))
+            for _m in re.finditer(
+                r"<script[^>]*application/ld\+json[^>]*>(.*?)</script>",
+                _html, re.S))
+
+    _hyphen_targets = []
+    for _name in rendered:
+        _raw = read(_name)
+        _hyphen_targets.append((_name, _unfolded_visible(_raw)))
+        _hyphen_targets.append((f"{_name} (JSON-LD)", _ld_json_text(_raw)))
+    for _name in sorted(glob.glob("md/*.md")):
+        _hyphen_targets.append((_name, re.sub(r"\s+", " ", read(_name))))
+    for _name in ("llms.txt", "llms-full.txt", "feed.xml"):
+        if os.path.exists(_name):
+            _hyphen_targets.append((_name, re.sub(r"\s+", " ", read(_name))))
+    for _name, _text in _hyphen_targets:
+        for _m in HYPHEN_SPACE.finditer(_text):
+            fail("hyphen_space",
+                 f"{_name}: {_m.group(0)!r} renders with a space after the "
+                 f"hyphen; close the compound, rewrap the line, or if it is a "
+                 f"suspended hyphen follow it with and/or/to")
+
+    # ------------------------- a space before a punctuation mark, any rendition
+    # Added 2026-11-21. Six in llms-full.txt, all on
+    # how-to-fix-order-confirmation-emails-not-sending-on-shopify, every one
+    # directly after a Markdown link's closing paren, plus one after an email
+    # address. The page, the md twin, llms.txt and feed.xml all close those
+    # sentences tight, so llms-full.txt was the one rendition that disagreed
+    # with the other four and nothing had ever read it for this. The shape is
+    # the 11-20 feed.xml lesson in a different file: a rendition that is built
+    # rather than copied can drift on its own.
+    #
+    # The target CANNOT be _unfolded_visible. That turns every tag into a
+    # space, so a comma opening a block reads as "word , " and the check fires
+    # 1092 times on a clean site. Measured before believing it, which is the
+    # 11-16 row. The extractor below makes a block boundary a sentinel no
+    # pattern may cross and removes an inline tag WITHOUT one, because a
+    # sentence flows through a link and does not flow across a paragraph.
+    _BLOCK_TAG = re.compile(
+        r"(?i)</?(p|div|li|h[1-6]|br|td|th|tr|section|article|header|footer"
+        r"|nav|pre|blockquote|figcaption|dt|dd|option|summary|details|label"
+        r"|button|ul|ol|main|aside|figure|hr|table|tbody|thead|form|fieldset"
+        r"|legend|dl|caption)\b[^>]*>")
+    _INLINE_TAG = re.compile(
+        r"(?is)</?(a|em|strong|code|span|time|b|i|u|s|small|sup|sub|abbr|cite"
+        r"|q|mark|kbd|var|samp|wbr|svg|path|img|picture|source|use|g|rect"
+        r"|circle|line|text|tspan|polygon|polyline|ellipse|defs|clipPath|mask"
+        r"|linearGradient|stop)\b[^>]*>")
+    _SEP = chr(0)
+
+    def _prose_segments(_src, _markup=True):
+        """Runs of text that one sentence can live in."""
+        if _markup:
+            _s = re.sub(r"(?is)<(script|style|template|noscript)\b.*?</\1>",
+                        _SEP, _src)
+            _s = re.sub(r"(?s)<!--.*?-->", _SEP, _s)
+            _s = _BLOCK_TAG.sub(_SEP, _s)
+            _s = _INLINE_TAG.sub("", _s)
+            _s = re.sub(r"(?s)<[^>]+>", _SEP, _s)
+            _s = html_unescape(_s)
+        else:
+            _s = _src
+        return [re.sub(r"\s+", " ", _g).strip()
+                for _g in _s.split(_SEP) if _g.strip()]
+
+    SPACE_BEFORE_PUNCT = re.compile(
+        r"[A-Za-z0-9)\]’\x22] [,.;:!?](?=\s|$)")
+
+    _punct_targets = []
+    for _name in rendered:
+        _raw = read(_name)
+        _punct_targets.append((_name, _prose_segments(_raw)))
+        _punct_targets.append((f"{_name} (JSON-LD)",
+                               _prose_segments(_ld_json_text_global(_raw))))
+    for _name in sorted(glob.glob("md/*.md")):
+        _punct_targets.append((_name, _prose_segments(read(_name), False)))
+    for _name in ("llms.txt", "llms-full.txt"):
+        if os.path.exists(_name):
+            _punct_targets.append((_name, _prose_segments(read(_name), False)))
+    if os.path.exists("feed.xml"):
+        _punct_targets.append(("feed.xml", _prose_segments(read("feed.xml"))))
+
+    for _name, _segments in _punct_targets:
+        for _seg in _segments:
+            for _m in SPACE_BEFORE_PUNCT.finditer(_seg):
+                fail("rendition_space_before_punct",
+                     f"{_name}: {_m.group(0)!r} has a space before the "
+                     f"punctuation mark, in "
+                     f"...{_seg[max(0, _m.start() - 55):_m.end() + 25]}...")
+
+    # --------------------------------------- a HowTo step name that is a fragment
+    # Added 2026-11-21. The visible playbook is a hand-wrapped <pre> and the
+    # step `name` is cut from it, so the one field an answer engine renders as
+    # the step headline was being cut at a column rather than at a clause. 111
+    # of 678 step names on 64 of 113 pages: 12 closed no bracket or quote they
+    # had opened ("If anything is off (out of window"), and 99 ended on an
+    # article, preposition, conjunction or auxiliary ("so a", "where expiry
+    # is", "a kept-gift return, or").
+    #
+    # The existing step checks could not see any of this. "Every step name
+    # appears verbatim in the visible page" passes on a fragment, because a
+    # fragment of the page IS verbatim in the page. That is the whole shape of
+    # the gap, and it is the 11-20 lesson again: a check that reads the right
+    # file can still be blind to the defect in it.
+    #
+    # Only a TRUNCATION can be a fragment. Where name equals text the step
+    # carries the author's own complete sentence and nothing was cut from it,
+    # so a stranded preposition at its end ("the orders and refunds it came
+    # from") is correct English and not a finding. Four steps read that way on
+    # 2026-11-21 and every one of them is name == text.
+    CANNOT_END_A_CLAUSE = set("""a an the and or but nor of to in on at by with from
+        into onto over under as is are was were be been being am has have had do does
+        did will would shall should can could may might must their its his her our your
+        my this that these those each every any some all both few more most other
+        another such which who whom whose than then while where if because since
+        although though unless until after before during about against between through
+        across per via plus upon within without for so yet near toward towards no not
+        only just also very even still much many less least own same""".split())
+
+    _STEP_NAME = re.compile(
+        r'"@type"\s*:\s*"HowToStep".*?"name"\s*:\s*"((?:[^"\\]|\\.)*)"', re.S)
+    _STEP_TEXT = re.compile(r'"text"\s*:\s*"((?:[^"\\]|\\.)*)"', re.S)
+
+    def _json_str(_raw_value):
+        return html_unescape(_raw_value).replace('\\"', '"').strip()
+
+    for name in rendered:
+        _raw = read(name)
+        for _m in _STEP_NAME.finditer(_raw):
+            _nm = _json_str(_m.group(1))
+            if not _nm:
+                continue
+            _tx_m = _STEP_TEXT.search(_raw, _m.end(), _m.end() + 4000)
+            if _tx_m and _json_str(_tx_m.group(1)) == _nm:
+                continue
+            _why = None
+            if (_nm.count("(") != _nm.count(")")
+                    or _nm.count("[") != _nm.count("]")
+                    or _nm.count('"') % 2
+                    or _nm.count("“") != _nm.count("”")):
+                _why = "closes no bracket or quote it opened"
+            elif _nm[-1:] in ",;:-/&+":
+                _why = "ends on a punctuation mark"
+            else:
+                _last = re.sub(r"[^A-Za-z’']", "", _nm.split()[-1]).lower()
+                if _last in CANNOT_END_A_CLAUSE:
+                    _why = f"ends on {_last!r}, which cannot end a clause"
+            if _why:
+                fail("howto_step_name_fragment",
+                     f"{name}: step name {_nm!r} {_why}; it is the headline an "
+                     f"answer engine renders, so it has to stand on its own")
 
     # ------------------------------- the questions carry their own addresses
     # Added 2026-11-04, found absent from this file on 2026-11-16 and written
@@ -2251,7 +2529,7 @@ def main():
             if not isinstance(node, dict):
                 continue
             is_post = node.get("@type") in ("BlogPosting", "Article")
-            for key in ("about", "mentions"):
+            for key in ("about", "mentions", "knowsAbout"):
                 value = node.get(key)
                 if value is None:
                     continue
@@ -2387,6 +2665,154 @@ def main():
     # fact and belong in the same place, or a model has to discover them.
     if os.path.exists("llms.txt") and "Entity identifiers:" not in read("llms.txt"):
         fail("llms_without_entity_note", "llms.txt: no 'Entity identifiers:' line")
+
+    # ----------------------------------------------- source citation identity
+    # 2026-11-21. The site cites 359 external documents in
+    # `BlogPosting.citation` across 99 dispatches and identified none of them.
+    # Every entry was an anonymous `WebPage` holding a name string and a url,
+    # so help.shopify.com/en/manual/shopify-flow, cited on 50 pages, was 50
+    # unrelated nodes and nothing in the graph said any two were the same
+    # document. `citation` was read by nothing in this file. Exactly the shape
+    # of the 398 anonymous entity nodes before 11-17, the 660 `ListItem`
+    # entries before 11-04 and the 94 dispatches with no page node before
+    # 11-16: the node exists, the identity does not. The IRI was already
+    # inside each node, in its own `url`, so no new address is published.
+    #
+    # Two contradictions had to be settled before an `@id` could be assigned,
+    # the way `Order fulfillment` and `Pricing` had to be settled on 11-17:
+    # nine urls were given two to four names each and one name was given two
+    # urls. These were verified against the documents themselves rather than
+    # resolved by majority, because the citation hosts answer from a run while
+    # wikidata.org does not, and the majority was wrong twice.
+    cite_names = defaultdict(set)   # url -> {name}
+    cite_urls = defaultdict(set)    # name -> {url}
+    page_citations = {}             # page -> [citation node] in order
+
+    for name in rendered:
+        for node in nodes(docs[name]):
+            if not isinstance(node, dict):
+                continue
+            if node.get("@type") not in ("BlogPosting", "Article"):
+                continue
+            listed = node.get("citation")
+            if listed is None:
+                continue
+            if isinstance(listed, dict):
+                listed = [listed]
+            seen_here = {}
+            for cite in listed:
+                if not isinstance(cite, dict):
+                    fail("citation_not_a_node",
+                         f"{name}: a citation is {cite!r}, not a node")
+                    continue
+                url = cite.get("url")
+                label = cite.get("name", "?")
+                if not url:
+                    fail("citation_without_url", f"{name}: '{label}' names no url")
+                    continue
+                if cite.get("@id") != url:
+                    fail(
+                        "citation_without_id",
+                        f"{name}: '{label}' @id is "
+                        f"{cite.get('@id') or 'absent'}, want {url}",
+                    )
+                cite_names[url].add(label)
+                cite_urls[label].add(url)
+                if url in seen_here:
+                    fail(
+                        "citation_duplicated_in_list",
+                        f"{name}: {url} is cited twice, as "
+                        f"'{seen_here[url]}' and '{label}'",
+                    )
+                seen_here[url] = label
+                page_citations.setdefault(name, []).append(cite)
+
+    # A url with two names and a name with two urls are the two ways this list
+    # can contradict itself, and both were live before this pass. They are
+    # reported separately because the repairs differ: one name is wrong, or
+    # one url is.
+    for url, labels in sorted(cite_names.items()):
+        if len(labels) > 1:
+            fail(
+                "citation_url_two_names",
+                f"{url} is cited as {sorted(labels)} on different pages",
+            )
+    for label, urls in sorted(cite_urls.items()):
+        if len(urls) > 1:
+            fail(
+                "citation_name_two_urls",
+                f"'{label}' cites {sorted(urls)} on different pages",
+            )
+
+    # And the grounding has to reach the two renditions the site tells a model
+    # to read INSTEAD of the page, which is the 11-17 lesson for entities and
+    # the 11-19 lesson for section anchors. Neither carried a structured
+    # source list: no `- Sources:` line in any of the 100 md files and none in
+    # llms-full.txt, while both have carried `Entities:` and `Section anchors:`
+    # for days. 73 of the 359 cited urls, on 17 pages, appeared nowhere in
+    # their own md at all, so for those dispatches the sources were not merely
+    # unstructured in the rendition, they were absent. The line is generated
+    # from the page's own JSON-LD by sources_line(), so this check is what
+    # keeps the three in step.
+    def source_diff(where, listed, cites):
+        """Name the first source that disagrees, not the first 80 characters.
+        The same reasoning as entity_diff above: two lists that differ at
+        source nine read as identical when the detail line is truncated."""
+        have = listed.split("; ") if listed else []
+        wanted = sources_line(cites).split("; ")
+        at = next(
+            (i for i, (a, b) in enumerate(zip(have, wanted)) if a != b),
+            min(len(have), len(wanted)),
+        )
+        mine = have[at] if at < len(have) else "(nothing)"
+        theirs = wanted[at] if at < len(wanted) else "(nothing)"
+        return (
+            f"{where}: {len(have)} sources listed against {len(wanted)} on "
+            f"the page; first difference at position {at + 1}, "
+            f"{mine!r} where the page says {theirs!r}"
+        )
+
+    for name, cites in sorted(page_citations.items()):
+        md_path = os.path.join("md", name[:-5] + ".md")
+        if not os.path.exists(md_path):
+            continue
+        want = "- Sources: " + sources_line(cites)
+        found = re.search(r"^- Sources: .*$", read(md_path), re.M)
+        if not found:
+            fail(
+                "md_without_sources",
+                f"{md_path}: no '- Sources:' line, so "
+                f"{'the one document' if len(cites) == 1 else f'none of the {len(cites)} documents'}"
+                f" the page cites is named in the rendition a model is "
+                f"pointed at",
+            )
+        elif found.group(0) != want:
+            fail("md_sources_mismatch", source_diff(md_path, found.group(0)[11:], cites))
+
+    for name, cites in sorted(page_citations.items()):
+        head = f"URL: https://blog.dugong.live/{name}\n"
+        at = llms_full.find(head)
+        if at < 0:
+            continue  # absence is llms_full_missing, reported above
+        header = llms_full[at:].split("\n\n", 1)[0]
+        want = "Sources: " + sources_line(cites)
+        got = [ln for ln in header.split("\n") if ln.startswith("Sources: ")]
+        if not got:
+            fail(
+                "llms_full_without_sources",
+                f"{name}: segment header carries no Sources line",
+            )
+        elif got[0] != want:
+            fail("llms_full_sources_mismatch", source_diff(name, got[0][9:], cites))
+
+    # llms.txt is the file a model reads first and it documents what the site
+    # has made addressable: section anchors since 11-02, question and answer
+    # anchors since 11-04, entity identifiers since 11-17. A cited document
+    # that now carries its own `@id` is the same kind of fact and belongs in
+    # the same place, or a model has to discover it.
+    if os.path.exists("llms.txt") and "Source citations:" not in read("llms.txt"):
+        fail("llms_without_source_note", "llms.txt: no 'Source citations:' line")
+
 
     # 2026-11-17. One `@id`, one value per property. `#aanya-rao` read jobTitle
     # 'Head of Research' on index.html against 'Head of Research, Dugong' on
@@ -2620,6 +3046,198 @@ def main():
                     "person_restatement_incomplete",
                     f"{name}: {ident} restates the full node and omits "
                     f"{missing!r}, which {home} asserts",
+                )
+
+    # 2026-11-20. The grounding passes of 11-17, 11-18 and 11-19 read `about`
+    # and `mentions` and made 395 entity references resolvable, one name to
+    # one Wikidata item. `knowsAbout` was read by nothing. It is the property
+    # that carries the site's expertise claims, and it sits on exactly the
+    # three nodes a search or answer engine weighs authorship by:
+    # `#organization`, `#priya-singh` and `#aanya-rao`. **All 29 entries were
+    # bare strings**, and 13 of them named a concept the site identifies by
+    # IRI on another page, nine in a different case from the site's own
+    # canonical label - 'inventory management' against `Inventory
+    # management`, 'order fulfillment' against `Order fulfillment`. So the
+    # one-to-one mapping the 11-17 pass established was broken by the three
+    # pages that never took part in it: index.html, priya-singh.html and
+    # aanya-rao.html ground no entity of their own and between them made 29
+    # unresolvable topical claims. Same shape as the FAQPage before 10-18 and
+    # the 660 `ListItem` entries before 11-04: the node exists, the edge does
+    # not.
+    #
+    # `knowsAbout` is now read by the entity loop above, so entity_without_id,
+    # entity_id_two_names, entity_name_two_ids and entity_duplicated_in_list
+    # cover it as they cover `about`. These two are what that loop cannot say.
+    # The site's own entity nodes, which live inside the `about` list of a
+    # top-level node rather than at the top level itself. `nodes()` yields
+    # only `@graph` members, so the first version of this map read zero
+    # entities and reported all 13 grounded entries as unknown.
+    canon_entity = {}
+    canon_by_name = {}
+    for name in rendered:
+        for node in nodes(docs[name]):
+            if not isinstance(node, dict):
+                continue
+            for key in ("about", "mentions"):
+                value = node.get(key)
+                listed = value if isinstance(value, list) else [value]
+                for ent in listed:
+                    if not isinstance(ent, dict) or ent.get("@type") != "Thing":
+                        continue
+                    ident, same = ent.get("@id"), ent.get("sameAs")
+                    if not (isinstance(ident, str) and ident.startswith(WIKIDATA)):
+                        continue
+                    if not isinstance(same, list):
+                        continue
+                    canon_entity.setdefault(ident, ent)
+                    canon_by_name.setdefault(ent.get("name", "").lower(), ident)
+
+    for name in rendered:
+        for node in nodes(docs[name]):
+            if not isinstance(node, dict):
+                continue
+            listed = node.get("knowsAbout")
+            if not isinstance(listed, list):
+                continue
+            owner = node.get("@id") or node.get("name", "?")
+            for entry in listed:
+                if isinstance(entry, str):
+                    hit = canon_by_name.get(entry.lower())
+                    if hit:
+                        fail(
+                            "knowsabout_ungrounded_known_entity",
+                            f"{name}: {owner} knows about '{entry}' as a bare "
+                            f"string, and the site grounds that name at {hit}",
+                        )
+                    continue
+                if not isinstance(entry, dict):
+                    continue
+                ident = entry.get("@id")
+                # entity_without_id already reports an entry with a Wikidata
+                # sameAs and no matching @id. What is left to say is that a
+                # grounded entry must be the site's own node for that IRI and
+                # not a fresh assertion: an expertise claim is the one place
+                # a run would be tempted to invent an identifier, and
+                # wikidata.org is unreachable from a run to check one.
+                if not isinstance(ident, str) or ident not in canon_entity:
+                    fail(
+                        "knowsabout_entity_unknown",
+                        f"{name}: {owner} knows about "
+                        f"{entry.get('name', '?')!r} at {ident or 'no @id'}, "
+                        "which the site asserts nowhere else",
+                    )
+                    continue
+                want = canon_entity[ident]
+                for prop in ("@type", "name", "sameAs"):
+                    if entry.get(prop) != want.get(prop):
+                        fail(
+                            "knowsabout_entity_not_canonical",
+                            f"{name}: {owner} knows about {ident} with "
+                            f"{prop}={entry.get(prop)!r}, against "
+                            f"{want.get(prop)!r} where the site defines it",
+                        )
+
+    # 2026-11-20. node_definition_conflict, added 11-17, compares scalars, and
+    # person_restatement_incomplete, added 11-19, compares which properties
+    # are present. Neither reads a value that is a list, and that is where the
+    # one real disagreement on the site was hiding: `#priya-singh.knowsAbout`
+    # held five topics on index.html and seven on priya-singh.html, so the
+    # same identified Person claimed two different fields of expertise
+    # depending on which page you read. A list is compared whole and only
+    # where two definitions both assert it, because a partial restatement
+    # that omits the property is correct JSON-LD and is the 11-19 check's
+    # business, not this one's.
+    list_defs = defaultdict(lambda: defaultdict(dict))
+
+    def collect_lists(obj, page):
+        if isinstance(obj, dict):
+            ident = obj.get("@id")
+            if isinstance(ident, str) and ident.startswith(SITE_NODE) and len(obj) > 1:
+                for prop, value in obj.items():
+                    if isinstance(value, list):
+                        list_defs[ident][prop][page] = json.dumps(
+                            value, sort_keys=True, ensure_ascii=False)
+            for value in obj.values():
+                collect_lists(value, page)
+        elif isinstance(obj, list):
+            for value in obj:
+                collect_lists(value, page)
+
+    for name in rendered:
+        collect_lists(docs[name], name)
+    for ident in sorted(list_defs):
+        for prop, per_page in sorted(list_defs[ident].items()):
+            variants = defaultdict(list)
+            for page, value in per_page.items():
+                variants[value].append(page)
+            if len(variants) > 1:
+                worst = sorted(variants.items(), key=lambda kv: -len(kv[1]))
+                fail(
+                    "node_list_conflict",
+                    f"{ident}: {prop} has {len(variants)} different values "
+                    f"across {len(per_page)} definitions; "
+                    + " vs ".join(
+                        f"{sorted(pages)[0]} says {value[:120]}"
+                        for value, pages in worst[:2]
+                    ),
+                )
+
+    # 2026-11-20. llms.txt is the file a model reads first, and its `##
+    # Authors` block is where it reads who stands behind the archive. The
+    # block named both authors, their job titles and their beats and said
+    # nothing about what either knows, while the HTML asserted it for both.
+    # The same gap the 11-17 pass closed for entities and the 11-19 pass for
+    # section anchors: the site makes an assertion and the rendition it tells
+    # a model to read instead of the page does not carry it. Generated from
+    # each author page's own JSON-LD through the shared `expertise_line`, so
+    # the page and the file cannot drift.
+    if os.path.exists("llms.txt"):
+        llms_text = read("llms.txt")
+        block = llms_text.split("## Authors", 1)
+        block = block[1].split("\n## ", 1)[0] if len(block) > 1 else ""
+        for name in rendered:
+            who = [
+                node for node in nodes(docs[name])
+                if isinstance(node, dict)
+                and node.get("@type") == "Person"
+                and node.get("url") == SITE_NODE[:-1] + name
+                and isinstance(node.get("knowsAbout"), list)
+            ]
+            if not who:
+                continue
+            want = expertise_line(who[0]["knowsAbout"])
+            entry = re.search(
+                r"^- \[[^\]]+\]\(%s\):[^\n]*\n(?:  Expertise: ([^\n]*)\n)?"
+                % re.escape(SITE_NODE[:-1] + name),
+                block,
+                re.M,
+            )
+            if entry is None:
+                fail(
+                    "llms_author_unlisted",
+                    f"llms.txt: no '## Authors' entry for {name}",
+                )
+            elif entry.group(1) is None:
+                fail(
+                    "llms_author_without_expertise",
+                    f"llms.txt: the entry for {name} carries no 'Expertise:' "
+                    f"line; the page asserts {len(who[0]['knowsAbout'])} topics",
+                )
+            elif entry.group(1) != want:
+                have = entry.group(1).split("; ")
+                mine = want.split("; ")
+                at = next(
+                    (i for i, (a, b) in enumerate(zip(have, mine)) if a != b),
+                    min(len(have), len(mine)),
+                )
+                fail(
+                    "llms_author_expertise_mismatch",
+                    f"llms.txt: the entry for {name} lists {len(have)} topics "
+                    f"against {len(mine)} in the page's knowsAbout; first "
+                    f"difference at position {at + 1}, "
+                    f"{(have[at] if at < len(have) else '(nothing)')!r} where "
+                    f"the page says "
+                    f"{(mine[at] if at < len(mine) else '(nothing)')!r}",
                 )
 
     # --------------------------------------------------------------- report

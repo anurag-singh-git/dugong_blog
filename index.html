@@ -56,11 +56,27 @@
       "url": "https://dugong.live",
       "description": "AI-native workflow automation. Describe a playbook in plain language and Dugong compiles it into a running automation.",
       "knowsAbout": [
-        "Workflow automation",
+        {
+          "@type": "Thing",
+          "@id": "https://www.wikidata.org/wiki/Q627335",
+          "name": "Workflow automation",
+          "sameAs": [
+            "https://en.wikipedia.org/wiki/Workflow_automation",
+            "https://www.wikidata.org/wiki/Q627335"
+          ]
+        },
         "Shopify automation",
         "E-commerce operations",
         "Order management",
-        "Inventory management",
+        {
+          "@type": "Thing",
+          "@id": "https://www.wikidata.org/wiki/Q3761396",
+          "name": "Inventory management",
+          "sameAs": [
+            "https://en.wikipedia.org/wiki/Inventory_management_(business)",
+            "https://www.wikidata.org/wiki/Q3761396"
+          ]
+        },
         "Shipping and fulfillment",
         "Returns and refunds",
         "E-commerce fraud and risk",
@@ -91,11 +107,45 @@
         "@id": "https://blog.dugong.live/#organization"
       },
       "knowsAbout": [
-        "Shopify",
+        {
+          "@type": "Thing",
+          "@id": "https://www.wikidata.org/wiki/Q7501150",
+          "name": "Shopify",
+          "sameAs": [
+            "https://en.wikipedia.org/wiki/Shopify",
+            "https://www.wikidata.org/wiki/Q7501150"
+          ]
+        },
         "e-commerce operations",
-        "order fulfillment",
-        "inventory management",
-        "workflow automation"
+        {
+          "@type": "Thing",
+          "@id": "https://www.wikidata.org/wiki/Q1473552",
+          "name": "Order fulfillment",
+          "sameAs": [
+            "https://en.wikipedia.org/wiki/Order_fulfillment",
+            "https://www.wikidata.org/wiki/Q1473552"
+          ]
+        },
+        {
+          "@type": "Thing",
+          "@id": "https://www.wikidata.org/wiki/Q3761396",
+          "name": "Inventory management",
+          "sameAs": [
+            "https://en.wikipedia.org/wiki/Inventory_management_(business)",
+            "https://www.wikidata.org/wiki/Q3761396"
+          ]
+        },
+        "returns and refunds",
+        "payment fraud",
+        {
+          "@type": "Thing",
+          "@id": "https://www.wikidata.org/wiki/Q627335",
+          "name": "Workflow automation",
+          "sameAs": [
+            "https://en.wikipedia.org/wiki/Workflow_automation",
+            "https://www.wikidata.org/wiki/Q627335"
+          ]
+        }
       ],
       "mainEntityOfPage": "https://blog.dugong.live/priya-singh.html"
     },
@@ -104,7 +154,7 @@
       "@id": "https://blog.dugong.live/#blog",
       "url": "https://blog.dugong.live/",
       "name": "Dugong Field Notes",
-      "dateModified": "2026-11-19",
+      "dateModified": "2026-11-21",
       "description": "A working journal from the team building AI-native automation. Essays, post-mortems, and field experiments on the playbooks that quietly run the modern company.",
       "publisher": {
         "@id": "https://blog.dugong.live/#organization"
@@ -167,6 +217,44 @@
         }
       ],
       "blogPost": [
+        {
+          "@type": "BlogPosting",
+          "@id": "https://blog.dugong.live/how-to-find-shopify-products-not-in-any-collection.html#article",
+          "headline": "How to find the Shopify products that are in no collection",
+          "url": "https://blog.dugong.live/how-to-find-shopify-products-not-in-any-collection.html",
+          "mainEntityOfPage": "https://blog.dugong.live/how-to-find-shopify-products-not-in-any-collection.html",
+          "description": "A product in no collection is live, priced, in stock and reachable from no menu you have. The AI playbook that finds them before a season does.",
+          "datePublished": "2026-11-21",
+          "dateModified": "2026-11-21",
+          "author": {
+            "@id": "https://blog.dugong.live/#priya-singh"
+          },
+          "publisher": {
+            "@id": "https://blog.dugong.live/#organization"
+          },
+          "image": "https://blog.dugong.live/og-image.png",
+          "inLanguage": "en",
+          "wordCount": 2365
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://blog.dugong.live/how-to-catch-shopify-orders-stuck-in-progress.html#article",
+          "headline": "How to catch the Shopify orders stuck in progress that never ship",
+          "url": "https://blog.dugong.live/how-to-catch-shopify-orders-stuck-in-progress.html",
+          "mainEntityOfPage": "https://blog.dugong.live/how-to-catch-shopify-orders-stuck-in-progress.html",
+          "description": "Shopify says In progress, your fulfillment service said yes, and nothing ships. The AI playbook that finds the stall before your customer does.",
+          "datePublished": "2026-11-20",
+          "dateModified": "2026-11-20",
+          "author": {
+            "@id": "https://blog.dugong.live/#priya-singh"
+          },
+          "publisher": {
+            "@id": "https://blog.dugong.live/#organization"
+          },
+          "image": "https://blog.dugong.live/og-image.png",
+          "inLanguage": "en",
+          "wordCount": 2774
+        },
         {
           "@type": "BlogPosting",
           "@id": "https://blog.dugong.live/how-to-catch-shopify-products-in-the-wrong-shipping-profile.html#article",
@@ -2522,7 +2610,7 @@ a.card:hover .card-title, .card[data-nav]:hover .card-title { color: var(--lime-
 a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--lime-deep); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
   .reveal { opacity: 1; transform: none; }
 }
 
@@ -2717,11 +2805,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
     <span>◆ FIELD NOTES VOL. 04 · 2026</span>
     <span>◆ FROM THE DUGONG RESEARCH DESK</span>
     <span>◆ WORKFLOWS, SPOKEN. PLAYBOOKS, AUTONOMOUS.</span>
-    <span>◆ 7 NEW DISPATCHES THIS MONTH</span>
+    <span>◆ 9 NEW DISPATCHES THIS MONTH</span>
     <span>◆ FIELD NOTES VOL. 04 · 2026</span>
     <span>◆ FROM THE DUGONG RESEARCH DESK</span>
     <span>◆ WORKFLOWS, SPOKEN. PLAYBOOKS, AUTONOMOUS.</span>
-    <span>◆ 7 NEW DISPATCHES THIS MONTH</span>
+    <span>◆ 9 NEW DISPATCHES THIS MONTH</span>
   </div>
 </div>
 
@@ -2744,9 +2832,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 
 <section class="hero" aria-labelledby="hero-heading">
   <div class="hero-meta">
-    <span class="hero-issue">ISSUE Nº 144</span>
+    <span class="hero-issue">ISSUE Nº 146</span>
     <span class="hero-divider" aria-hidden="true">·</span>
-    <span class="hero-date">NOV 19 · 2026</span>
+    <span class="hero-date">NOV 21 · 2026</span>
     <span class="hero-divider" aria-hidden="true">·</span>
     <span class="hero-pulse"><span class="dot"></span>LATEST DISPATCH</span>
   </div>
@@ -2769,7 +2857,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 
   <div class="hero-stats">
     <div class="stat">
-      <span class="stat-num">144</span>
+      <span class="stat-num">146</span>
       <span class="stat-label">dispatches&nbsp;published</span>
     </div>
     <div class="stat">
@@ -2789,21 +2877,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
     <span class="section-rule"></span>
   </div>
 
-  <a href="how-to-catch-shopify-products-in-the-wrong-shipping-profile.html" class="featured-card">
+  <a href="how-to-find-shopify-products-not-in-any-collection.html" class="featured-card">
     <div class="featured-visual">
       <div class="playbook-mock">
         <div class="pb-header">
           <span class="pb-dot"></span>
           <span class="pb-dot"></span>
           <span class="pb-dot"></span>
-          <span class="pb-file">shipping-profile-gap.playbook</span>
+          <span class="pb-file">orphan-products.playbook</span>
           <span class="pb-status">&#9654; live</span>
         </div>
         <div class="pb-node">
           <span class="pb-icon">&#9889;</span>
           <div class="pb-node-body">
-            <div class="pb-node-title">Trigger &middot; daily profile sweep</div>
-            <div class="pb-node-sub">plus every product you create</div>
+            <div class="pb-node-title">Trigger &middot; nightly catalog sweep</div>
+            <div class="pb-node-sub">every product, every collection condition</div>
           </div>
           <span class="pb-tag">ai-detected</span>
         </div>
@@ -2811,22 +2899,22 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
         <div class="pb-node">
           <span class="pb-icon">&#129504;</span>
           <div class="pb-node-body">
-            <div class="pb-node-title">Match the product to its siblings</div>
-            <div class="pb-node-sub">type, vendor, weight, tags, title pattern</div>
+            <div class="pb-node-title">Replay the conditions product by product</div>
+            <div class="pb-node-sub">in nothing, or one value away from matching</div>
           </div>
           <span class="pb-tag">ai-generated</span>
         </div>
         <div class="pb-line"></div>
         <div class="pb-branch">
-          <div class="pb-branch-arm">IF the siblings agree &rarr; &#128230; assign the variants</div>
-          <div class="pb-branch-arm">ELSE &rarr; &#9995; one line to a person</div>
+          <div class="pb-branch-arm">IF in no collection &rarr; &#128269; name the shelf it belongs on</div>
+          <div class="pb-branch-arm">ELSE &rarr; &#9997; tag reads Winter, condition wants winter</div>
         </div>
         <div class="pb-line"></div>
         <div class="pb-node muted">
-          <span class="pb-icon">&#128269;</span>
+          <span class="pb-icon">&#128202;</span>
           <div class="pb-node-body">
-            <div class="pb-node-title">Quote the rate that was failing</div>
-            <div class="pb-node-sub">unrated countries and locations &rarr; #ops</div>
+            <div class="pb-node-title">Diff tonight's counts against last night's</div>
+            <div class="pb-node-sub">collection drops by 20 &rarr; #merchandising</div>
           </div>
           <span class="pb-tag">ai-injected</span>
         </div>
@@ -2836,16 +2924,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
     <div class="featured-body">
       <div class="post-meta">
         <span class="tag tag-research">research</span>
-        <span class="post-read">10&nbsp;min&nbsp;read</span>
+        <span class="post-read">8&nbsp;min&nbsp;read</span>
       </div>
       <h2 class="featured-title">
-        How to catch the Shopify products in the wrong shipping profile
+        How to find the Shopify products that are in no collection
       </h2>
       <p class="featured-dek">
-        Shopify adds every new product to the general profile and never moves
-        it, so the custom profile you built stops being complete the day after
-        you build it. The AI playbook that finds the gap before a customer
-        does.
+        A published product in no collection is live, priced, in stock and
+        reachable from no menu, no category page and no homepage row you have.
+        Shopify has no filter that lists them. The AI playbook that finds the
+        gaps nightly instead of at the end of a season.
       </p>
       <div class="post-byline">
         <span class="byline-avatar" style="background: var(--gold);">PS</span>
@@ -2874,12 +2962,44 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 
   <div class="article-grid">
 
-        <a class="card card-tall" href="how-to-catch-shopify-products-in-the-wrong-shipping-profile.html" style="text-decoration:none;">
-      <div class="card-art card-art-2">
-        <span class="art-glyph">&#128230;</span>
-        <span class="art-coord">PROFILES&nbsp;4&nbsp;&middot;&nbsp;UNRATED&nbsp;9</span>
+        <a class="card card-tall" href="how-to-find-shopify-products-not-in-any-collection.html" style="text-decoration:none;">
+      <div class="card-art card-art-1">
+        <span class="art-glyph">&#129517;</span>
+        <span class="art-coord">PRODUCTS&nbsp;1,482&nbsp;&middot; IN&nbsp;NO&nbsp;COLLECTION&nbsp;37</span>
       </div>
       <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">8&nbsp;min</span>
+        </div>
+        <h3 class="card-title">How to find the Shopify products that are <em>in no collection</em></h3>
+        <p class="card-dek">
+          A published product in no collection has a working URL and nothing on your store that links to it. Shopify has no filter for it and no alert. The AI playbook that finds the gaps nightly.
+        </p>
+        <div class="card-foot">
+          <time class="card-date" datetime="2026-11-21">NOV 21</time>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
+        <a class="card" href="how-to-catch-shopify-orders-stuck-in-progress.html" style="text-decoration:none;">      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">10&nbsp;min</span>
+        </div>
+        <h3 class="card-title">How to catch the Shopify orders <em>stuck in progress</em> that never ship</h3>
+        <p class="card-dek">
+          A fulfillment service accepts your request, Shopify writes In progress, and the order stops moving. You cannot mark it fulfilled, cannot edit it, and nothing ages it. The AI playbook that catches the stall on day one.
+        </p>
+        <div class="card-foot">
+          <time class="card-date" datetime="2026-11-20">NOV 20</time>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
+        <a class="card" href="how-to-catch-shopify-products-in-the-wrong-shipping-profile.html" style="text-decoration:none;">      <div class="card-body">
         <div class="post-meta">
           <span class="tag tag-research">research</span>
           <span class="post-read">10&nbsp;min</span>
@@ -4748,7 +4868,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
     <a href="shopify-catalog-and-storefront-operations.html" class="topic" style="--topic-size:1.5rem;">Shopify catalog and storefront operations</a>
   </div>
   <p class="article-dek" style="max-width: 46rem; margin: 1.4rem 0 0; font-size: 0.95rem;">
-    Looking for one specific answer? The <a href="shopify-automation-questions.html">question index</a> lists all 505 questions
+    Looking for one specific answer? The <a href="shopify-automation-questions.html">question index</a> lists all 517 questions
     these dispatches answer, grouped by guide.
   </p>
   <a href="#latest" class="archive-more">or browse every dispatch &darr;</a>
@@ -4761,6 +4881,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
   </div>
   <div class="topic-cloud">
     <a href="best-shopify-automations-to-set-up.html" class="topic" style="--topic-size:2.4rem;">shopify</a>
+    <a href="how-to-find-shopify-products-not-in-any-collection.html" class="topic" style="--topic-size:2.3rem;">collection conditions</a>
+    <a href="how-to-find-shopify-products-not-in-any-collection.html" class="topic" style="--topic-size:1.3rem;">orphan products</a>
+    <a href="how-to-catch-shopify-orders-stuck-in-progress.html" class="topic" style="--topic-size:2.3rem;">stuck in progress</a>
+    <a href="how-to-catch-shopify-orders-stuck-in-progress.html" class="topic" style="--topic-size:1.3rem;">fulfillment requests</a>
     <a href="how-to-catch-shopify-products-in-the-wrong-shipping-profile.html" class="topic" style="--topic-size:2.3rem;">unrated products</a>
     <a href="how-to-catch-shopify-products-in-the-wrong-shipping-profile.html" class="topic" style="--topic-size:1.3rem;">markets migration</a>
     <a href="how-to-catch-shopify-payments-with-no-order.html" class="topic" style="--topic-size:2.3rem;">orphan payments</a>
@@ -5049,7 +5173,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
     <div>
       <h2 class="author-name"><a href="priya-singh.html" rel="author" style="color:inherit;">Priya Singh</a></h2>
       <p class="author-role">Commerce Research, Dugong</p>
-      <p class="author-text">Priya researches Shopify operations failure modes and writes the Dugong Field Notes commerce playbooks. Her raw material is merchant communities, Shopify changelogs, and the telemetry of 1,374 real automation workflows: authorizations that expire uncaptured, inventory that oversells across channels, fraud flags that punish good customers. Every dispatch is written as a playbook a merchant can actually run. See <a href="priya-singh.html">all 97 dispatches by Priya Singh</a>, or start with her field study of <a href="best-shopify-automations-to-set-up.html">the best Shopify automations to set up</a>, or follow new dispatches by <a href="/feed.xml">RSS</a>. The lead essay is by <a href="aanya-rao.html" rel="author">Aanya Rao</a>, Head of Research at Dugong.</p>
+      <p class="author-text">Priya researches Shopify operations failure modes and writes the Dugong Field Notes commerce playbooks. Her raw material is merchant communities, Shopify changelogs, and the telemetry of 1,374 real automation workflows: authorizations that expire uncaptured, inventory that oversells across channels, fraud flags that punish good customers. Every dispatch is written as a playbook a merchant can actually run. See <a href="priya-singh.html">all 99 dispatches by Priya Singh</a>, or start with her field study of <a href="best-shopify-automations-to-set-up.html">the best Shopify automations to set up</a>, or follow new dispatches by <a href="/feed.xml">RSS</a>. The lead essay is by <a href="aanya-rao.html" rel="author">Aanya Rao</a>, Head of Research at Dugong.</p>
     </div>
   </div>
 </section>

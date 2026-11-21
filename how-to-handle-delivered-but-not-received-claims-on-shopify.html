@@ -187,16 +187,19 @@
       "citation": [
         {
           "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/shopify-flow",
           "name": "Shopify Help Center | Shopify Flow",
           "url": "https://help.shopify.com/en/manual/shopify-flow"
         },
         {
           "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/payments/shop-pay",
           "name": "Shopify Help Center | Shop Pay",
           "url": "https://help.shopify.com/en/manual/payments/shop-pay"
         },
         {
           "@type": "WebPage",
+          "@id": "https://shopify.dev/docs/apps/build/webhooks",
           "name": "About webhooks",
           "url": "https://shopify.dev/docs/apps/build/webhooks"
         }
@@ -373,7 +376,7 @@
         {
           "@type": "HowToStep",
           "position": 1,
-          "name": "Hear the claim: match sender to order, open a case file on",
+          "name": "Hear the claim: match sender to order, open a case file on the order itself",
           "text": "Hear the claim: match sender to order, open a case file on the order itself",
           "url": "https://blog.dugong.live/how-to-handle-delivered-but-not-received-claims-on-shopify.html#playbook"
         },
@@ -387,7 +390,7 @@
         {
           "@type": "HowToStep",
           "position": 3,
-          "name": "Run the 48 hour play: same-hour reply with photo and",
+          "name": "Run the 48 hour play: same-hour reply with photo and checklist, day-2 follow up",
           "text": "Run the 48 hour play: same-hour reply with photo and checklist, day-2 follow up, trace and Missing Mail on schedule",
           "url": "https://blog.dugong.live/how-to-handle-delivered-but-not-received-claims-on-shopify.html#playbook"
         },
@@ -401,7 +404,7 @@
         {
           "@type": "HowToStep",
           "position": 5,
-          "name": "Decide by policy: reship with signature, refund, hold for",
+          "name": "Decide by policy: reship with signature, refund, hold for the trace, or deny with the file attached",
           "text": "Decide by policy: reship with signature, refund, hold for the trace, or deny with the file attached",
           "url": "https://blog.dugong.live/how-to-handle-delivered-but-not-received-claims-on-shopify.html#playbook"
         },
@@ -415,7 +418,7 @@
         {
           "@type": "HowToStep",
           "position": 7,
-          "name": "Report weekly: claims by carrier, zip, and SKU, cost per",
+          "name": "Report weekly: claims by carrier, zip, and SKU, cost per decision, and the addresses that keep coming back",
           "text": "Report weekly: claims by carrier, zip, and SKU, cost per decision, and the addresses that keep coming back",
           "url": "https://blog.dugong.live/how-to-handle-delivered-but-not-received-claims-on-shopify.html#playbook"
         }
@@ -724,7 +727,7 @@ em { font-style: italic; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--lime-deep); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
   .reveal { opacity: 1; transform: none; }
 }
 
@@ -1383,6 +1386,40 @@ package never arrived, on any channel
     <span class="section-rule"></span>
   </div>
   <div class="related-grid">
+<a href="how-to-find-shopify-products-not-in-any-collection.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">8&nbsp;min</span>
+        </div>
+        <h3 class="card-title">The product nobody can browse to</h3>
+        <p class="card-dek">
+          A published product in no collection has a working URL and nothing on your store that links to it. Shopify has no filter for it and no alert. The AI playbook that finds the gaps nightly.
+        </p>
+        <div class="card-foot">
+          <span class="card-date">NOV&nbsp;21</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
+<a href="how-to-catch-shopify-orders-stuck-in-progress.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">10&nbsp;min</span>
+        </div>
+        <h3 class="card-title">The order your 3PL accepted and never shipped</h3>
+        <p class="card-dek">
+          A fulfillment service accepts your request, Shopify writes In progress, and the order stops moving. You cannot mark it fulfilled, cannot edit it, and nothing ages it. The AI playbook that catches the stall on day one.
+        </p>
+        <div class="card-foot">
+          <span class="card-date">NOV&nbsp;20</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
 <a href="how-to-catch-shopify-products-in-the-wrong-shipping-profile.html" class="card">
       <div class="card-body">
         <div class="post-meta">
@@ -1468,6 +1505,13 @@ package never arrived, on any channel
       </div>
     </a>
 
+
+
+
+  </div>
+  <details class="related-more">
+    <summary>46 more dispatches in the archive</summary>
+    <div class="related-grid">
 <a href="how-to-fix-shopify-flow-emails-that-never-send.html" class="card">
       <div class="card-body">
         <div class="post-meta">
@@ -1502,11 +1546,6 @@ package never arrived, on any channel
       </div>
     </a>
 
-
-  </div>
-  <details class="related-more">
-    <summary>44 more dispatches in the archive</summary>
-    <div class="related-grid">
 <a href="how-to-handle-wrong-item-shipped-claims-on-shopify.html" class="card">
       <div class="card-body">
         <div class="post-meta">

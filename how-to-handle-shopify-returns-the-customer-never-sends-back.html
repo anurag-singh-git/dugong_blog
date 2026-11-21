@@ -169,41 +169,49 @@
       "citation": [
         {
           "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/fulfillment/managing-orders/returns/processing-returns",
           "name": "Shopify Help Center | Processing and managing returns",
           "url": "https://help.shopify.com/en/manual/fulfillment/managing-orders/returns/processing-returns"
         },
         {
           "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/fulfillment/managing-orders/returns/creating-returns",
           "name": "Shopify Help Center | Creating returns and exchanges",
           "url": "https://help.shopify.com/en/manual/fulfillment/managing-orders/returns/creating-returns"
         },
         {
           "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/shopify-flow/reference/triggers",
           "name": "Shopify Help Center | Triggers in Shopify Flow",
           "url": "https://help.shopify.com/en/manual/shopify-flow/reference/triggers"
         },
         {
           "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/shopify-flow/reference/actions",
           "name": "Shopify Help Center | Actions in Shopify Flow",
           "url": "https://help.shopify.com/en/manual/shopify-flow/reference/actions"
         },
         {
           "@type": "WebPage",
+          "@id": "https://changelog.shopify.com/posts/flow-new-triggers-action-and-templates-for-managing-returns",
           "name": "Shopify Changelog | Flow: new triggers, action and templates for managing returns",
           "url": "https://changelog.shopify.com/posts/flow-new-triggers-action-and-templates-for-managing-returns"
         },
         {
           "@type": "WebPage",
+          "@id": "https://community.shopify.com/t/create-flow-to-close-returns-older-than-30-days/359930",
           "name": "Shopify Community | Create flow to close returns older than 30 days",
           "url": "https://community.shopify.com/t/create-flow-to-close-returns-older-than-30-days/359930"
         },
         {
           "@type": "WebPage",
+          "@id": "https://community.shopify.com/t/graphql-filter-orders-by-return-status/375259",
           "name": "Shopify Community | GraphQL: filter orders by return status",
           "url": "https://community.shopify.com/t/graphql-filter-orders-by-return-status/375259"
         },
         {
           "@type": "WebPage",
+          "@id": "https://shopify.dev/changelog/filter-orders-by-return-status",
           "name": "Shopify Developer Changelog | Filter orders by return status",
           "url": "https://shopify.dev/changelog/filter-orders-by-return-status"
         }
@@ -375,7 +383,7 @@
         {
           "@type": "HowToStep",
           "position": 2,
-          "name": "Classify the silence: never shipped, stalled in transit, or",
+          "name": "Classify the silence: never shipped, stalled in transit, or sitting unprocessed here",
           "text": "Classify the silence: never shipped, stalled in transit, or sitting unprocessed here",
           "url": "https://blog.dugong.live/how-to-handle-shopify-returns-the-customer-never-sends-back.html#playbook"
         },
@@ -410,8 +418,8 @@
         {
           "@type": "HowToStep",
           "position": 7,
-          "name": "Close it: cancel or zero- process, release the phantom unit",
-          "text": "Close it: cancel or zero- process, release the phantom unit, book it as shrinkage",
+          "name": "Close it: cancel or zero-process, release the phantom unit",
+          "text": "Close it: cancel or zero-process, release the phantom unit, book it as shrinkage",
           "url": "https://blog.dugong.live/how-to-handle-shopify-returns-the-customer-never-sends-back.html#playbook"
         },
         {
@@ -726,7 +734,7 @@ em { font-style: italic; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--lime-deep); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
   .reveal { opacity: 1; transform: none; }
 }
 
@@ -1193,8 +1201,8 @@ the receiving bench
    basket earn an exception
 6. <span class="k">Flag</span> exchanges shipped against
    a return that has not landed
-7. <span class="k">Close</span> it: cancel or zero-
-   process, release the phantom
+7. <span class="k">Close</span> it: cancel or
+   zero-process, release the phantom
    unit, book it as shrinkage
 8. <span class="k">Count</span> quiet returns per
    customer and per address

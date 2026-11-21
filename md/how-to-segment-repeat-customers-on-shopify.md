@@ -13,6 +13,7 @@
 - Keywords: Shopify customer tags, auto tag customers Shopify, customer segmentation Shopify, VIP customer tag, repeat customer Shopify, Shopify Flow customer tag, churn segmentation, AI customer segmentation
 - Entities: Shopify (https://www.wikidata.org/wiki/Q7501150); Market segmentation (https://www.wikidata.org/wiki/Q363057); Customer lifetime value (https://www.wikidata.org/wiki/Q1146253)
 - Section anchors: The short answer (https://blog.dugong.live/how-to-segment-repeat-customers-on-shopify.html#h-the-short-answer); Why a flat customer list quietly costs you money (https://blog.dugong.live/how-to-segment-repeat-customers-on-shopify.html#h-why-a-flat-customer-list-quietly-costs-you-money); What Shopify actually does, and where it stops (https://blog.dugong.live/how-to-segment-repeat-customers-on-shopify.html#h-what-shopify-actually-does-and-where-it-stops); Why the usual fixes don't hold (https://blog.dugong.live/how-to-segment-repeat-customers-on-shopify.html#h-why-the-usual-fixes-dont-hold); What the automation actually has to do (https://blog.dugong.live/how-to-segment-repeat-customers-on-shopify.html#h-what-the-automation-actually-has-to-do); Why this is a compiler problem, not an app problem (https://blog.dugong.live/how-to-segment-repeat-customers-on-shopify.html#h-why-this-is-a-compiler-problem-not-an-app-problem); The workflow worth building this week (https://blog.dugong.live/how-to-segment-repeat-customers-on-shopify.html#h-the-workflow-worth-building-this-week); Common questions (https://blog.dugong.live/how-to-segment-repeat-customers-on-shopify.html#faq-heading)
+- Sources: Shopify Help Center | Shopify Flow (https://help.shopify.com/en/manual/shopify-flow)
 - Publisher: Dugong Field Notes, https://blog.dugong.live/ (Dugong, https://dugong.live)
 
 ---
@@ -25,7 +26,7 @@ This is the complaint that shows up across merchant communities in a dozen forms
 
 ## The short answer
 
-Shopify stores the order history and leaves the labelling to you. Customer tags are manual by default: you add them one profile at a time or in a bulk selection, and nothing watches behavior and applies one for you, so a vocabulary like vip, repeat or at-risk exists only as long as somebody keeps assigning it.
+Shopify stores the order history and leaves the labeling to you. Customer tags are manual by default: you add them one profile at a time or in a bulk selection, and nothing watches behavior and applies one for you, so a vocabulary like vip, repeat or at-risk exists only as long as somebody keeps assigning it.
 
 The two native paths each stop early. Flow, free on every plan, can add a tag when one simple thing becomes true, total spend crossing a number being the standard example, which covers the easiest segment and nothing past it. Segments let you filter by order count or amount spent and look at the result, but a filter you read is not a label the rest of your stack can act on, and it does not move as a customer does.
 

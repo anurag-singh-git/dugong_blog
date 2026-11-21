@@ -168,76 +168,91 @@
       "citation": [
         {
           "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/fulfillment/managing-orders/payments/pending-payments",
           "name": "Shopify Help Center | Pending payments",
           "url": "https://help.shopify.com/en/manual/fulfillment/managing-orders/payments/pending-payments"
         },
         {
           "@type": "WebPage",
-          "name": "Shopify Help Center | Order status",
+          "@id": "https://help.shopify.com/en/manual/fulfillment/managing-orders/order-status",
+          "name": "Shopify Help Center | How order statuses work",
           "url": "https://help.shopify.com/en/manual/fulfillment/managing-orders/order-status"
         },
         {
           "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/fulfillment/managing-orders/payments/deferred-payments",
           "name": "Shopify Help Center | Deferred payments",
           "url": "https://help.shopify.com/en/manual/fulfillment/managing-orders/payments/deferred-payments"
         },
         {
           "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/checkout-settings/order-processing",
           "name": "Shopify Help Center | Order processing settings",
           "url": "https://help.shopify.com/en/manual/checkout-settings/order-processing"
         },
         {
           "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/shopify-flow/reference/actions/hold-fulfillment",
           "name": "Shopify Help Center | Hold fulfillment (Shopify Flow)",
           "url": "https://help.shopify.com/en/manual/shopify-flow/reference/actions/hold-fulfillment"
         },
         {
           "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/shopify-flow/reference/triggers/order-ready-to-fulfill",
           "name": "Shopify Help Center | Fulfillment order ready to fulfill (Shopify Flow)",
           "url": "https://help.shopify.com/en/manual/shopify-flow/reference/triggers/order-ready-to-fulfill"
         },
         {
           "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/shopify-flow/reference/triggers/order-paid",
           "name": "Shopify Help Center | Order paid (Shopify Flow)",
           "url": "https://help.shopify.com/en/manual/shopify-flow/reference/triggers/order-paid"
         },
         {
           "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/online-sales-channels/shopify-collective/suppliers/payments",
           "name": "Shopify Help Center | Shopify Collective supplier payments",
           "url": "https://help.shopify.com/en/manual/online-sales-channels/shopify-collective/suppliers/payments"
         },
         {
           "@type": "WebPage",
+          "@id": "https://changelog.shopify.com/posts/changes-to-shopify-collective-supplier-order-payment-status",
           "name": "Shopify Changelog | Changes to Shopify Collective supplier order payment status",
           "url": "https://changelog.shopify.com/posts/changes-to-shopify-collective-supplier-order-payment-status"
         },
         {
           "@type": "WebPage",
+          "@id": "https://shopify.dev/docs/api/admin-graphql/latest/enums/FulfillmentHoldReason",
           "name": "Shopify Admin GraphQL API | FulfillmentHoldReason",
           "url": "https://shopify.dev/docs/api/admin-graphql/latest/enums/FulfillmentHoldReason"
         },
         {
           "@type": "WebPage",
+          "@id": "https://shopify.dev/docs/api/admin-graphql/latest/queries/orderPaymentStatus",
           "name": "Shopify Admin GraphQL API | orderPaymentStatus",
           "url": "https://shopify.dev/docs/api/admin-graphql/latest/queries/orderPaymentStatus"
         },
         {
           "@type": "WebPage",
+          "@id": "https://shopify.dev/docs/api/admin-graphql/latest/mutations/fulfillmentOrderHold",
           "name": "Shopify Admin GraphQL API | fulfillmentOrderHold",
           "url": "https://shopify.dev/docs/api/admin-graphql/latest/mutations/fulfillmentOrderHold"
         },
         {
           "@type": "WebPage",
+          "@id": "https://community.shopify.com/t/order-paid-trigger-not-working-for-payments-completed-after-initial-order-was-created/114741",
           "name": "Shopify Community | Order Paid trigger not working for payments completed after initial order was created",
           "url": "https://community.shopify.com/t/order-paid-trigger-not-working-for-payments-completed-after-initial-order-was-created/114741"
         },
         {
           "@type": "WebPage",
+          "@id": "https://community.shopify.com/t/how-to-set-flow-to-look-for-order-with-pending-payment-and-add-specific-tag/268355",
           "name": "Shopify Community | How to set flow to look for order with pending payment and add specific tag?",
           "url": "https://community.shopify.com/t/how-to-set-flow-to-look-for-order-with-pending-payment-and-add-specific-tag/268355"
         },
         {
           "@type": "WebPage",
+          "@id": "https://community.shopify.com/t/shopify-collective-suppliers-how-are-you-preventing-orders-from-shipping-before-payment-is-secured/695182",
           "name": "Shopify Community | Shopify Collective suppliers: how are you preventing orders from shipping before payment is secured?",
           "url": "https://community.shopify.com/t/shopify-collective-suppliers-how-are-you-preventing-orders-from-shipping-before-payment-is-secured/695182"
         }
@@ -765,7 +780,7 @@ em { font-style: italic; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--lime-deep); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
   .reveal { opacity: 1; transform: none; }
 }
 
