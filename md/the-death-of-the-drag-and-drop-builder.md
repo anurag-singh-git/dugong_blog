@@ -6,7 +6,7 @@
 - Author: Aanya Rao (https://blog.dugong.live/aanya-rao.html)
 - Published: 2026-05-28
 - Updated: 2026-10-31
-- Section: Research
+- Section: Essay
 - Word count: 1007
 - Dispatch: Nº 47 · Research · 4 min read
 - Full headline on page: The death of the *drag-and-drop* builder

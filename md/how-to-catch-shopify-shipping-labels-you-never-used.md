@@ -10,7 +10,7 @@
 - Dispatch: Nº 131 · Research · 11 min read
 - Full headline on page: How to catch Shopify shipping labels *you paid for and never used*
 - Keywords: void shopify shipping label, unused shopify shipping label refund, shopify label credit, shopify shipping label 30 days, cancel shipping label shopify, shopify void label after cancelling order, shopify shipping label billing, AI shipping label audit
-- Entities: Shipping label (https://www.wikidata.org/wiki/Q7498793); Order fulfillment (https://www.wikidata.org/wiki/Q1473552); Shopify (https://www.wikidata.org/wiki/Q7501150)
+- Entities: Shipping label (https://www.wikidata.org/wiki/Q117208324); Order fulfillment (https://www.wikidata.org/wiki/Q1473552); Shopify (https://www.wikidata.org/wiki/Q7501150)
 - Section anchors: The short answer (https://blog.dugong.live/how-to-catch-shopify-shipping-labels-you-never-used.html#h-the-short-answer); Outbound labels and return labels bill in opposite directions (https://blog.dugong.live/how-to-catch-shopify-shipping-labels-you-never-used.html#h-outbound-labels-and-return-labels-bill-in-opposite-directions); Thirty days, no scans, and two conditions nobody reads (https://blog.dugong.live/how-to-catch-shopify-shipping-labels-you-never-used.html#h-thirty-days-no-scans-and-two-conditions-nobody-reads); The money does not come back as money (https://blog.dugong.live/how-to-catch-shopify-shipping-labels-you-never-used.html#h-the-money-does-not-come-back-as-money); Where the unused ones actually come from (https://blog.dugong.live/how-to-catch-shopify-shipping-labels-you-never-used.html#h-where-the-unused-ones-actually-come-from); Shopify tells you to do it, once, in a sentence you read two years ago (https://blog.dugong.live/how-to-catch-shopify-shipping-labels-you-never-used.html#h-shopify-tells-you-to-do-it-once-in-a-sentence-you-read-two-years-ago); Flow has eighty three triggers and not one of them is a label (https://blog.dugong.live/how-to-catch-shopify-shipping-labels-you-never-used.html#h-flow-has-eighty-three-triggers-and-not-one-of-them-is-a-label); What the API will tell you, and the two things it will not (https://blog.dugong.live/how-to-catch-shopify-shipping-labels-you-never-used.html#h-what-the-api-will-tell-you-and-the-two-things-it-will-not); What a month of this is worth (https://blog.dugong.live/how-to-catch-shopify-shipping-labels-you-never-used.html#h-what-a-month-of-this-is-worth); What the automation actually has to do (https://blog.dugong.live/how-to-catch-shopify-shipping-labels-you-never-used.html#h-what-the-automation-actually-has-to-do); Why this is a workflow, not a feature request (https://blog.dugong.live/how-to-catch-shopify-shipping-labels-you-never-used.html#h-why-this-is-a-workflow-not-a-feature-request); Do this before you close the laptop (https://blog.dugong.live/how-to-catch-shopify-shipping-labels-you-never-used.html#h-do-this-before-you-close-the-laptop); Common questions (https://blog.dugong.live/how-to-catch-shopify-shipping-labels-you-never-used.html#faq-heading); Read next (https://blog.dugong.live/how-to-catch-shopify-shipping-labels-you-never-used.html#related-heading)
 - Sources: Shopify Help Center | Changing and voiding shipping labels (https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/shipping-labels/managing-labels/voiding-labels); Shopify Help Center | Billing for shipping labels (https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/shipping-labels/billing-and-taxes); Shopify Help Center | Buying Shopify Shipping return labels (https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/shipping-labels/buying-labels/return-labels); Shopify Help Center | Canceling orders (https://help.shopify.com/en/manual/fulfillment/managing-orders/canceling-orders); Shopify Help Center | Triggers in Shopify Flow (https://help.shopify.com/en/manual/shopify-flow/reference/triggers); Shopify Help Center | Fulfillment event created (Shopify Flow) (https://help.shopify.com/en/manual/shopify-flow/reference/triggers/fulfillment-event-created); Shopify Admin GraphQL API | shippingLabel (https://shopify.dev/docs/api/admin-graphql/latest/queries/shippingLabel); Shopify Admin GraphQL API | shippingLabelPurchase (https://shopify.dev/docs/api/admin-graphql/latest/mutations/shippingLabelPurchase); Shopify Developer Changelog | Buy Shipping Labels with the GraphQL Admin API (https://shopify.dev/changelog/posts/label-purchase-mutation); Shopify Admin GraphQL API | FulfillmentEventStatus (https://shopify.dev/docs/api/admin-graphql/latest/enums/FulfillmentEventStatus); Shopify Community | Void shipping label after canceling order (https://community.shopify.com/t/void-shipping-label-after-canceling-order/135246); Shopify Community | Canceling a shipping label after item is marked as fulfilled (https://community.shopify.com/t/canceling-a-shipping-label-after-item-is-marked-as-fulfilled/150717); Shopify Community | Cancelled a shipping label but Shopify isn't giving me the shipping credit (https://community.shopify.com/t/cancelled-a-shipping-label-but-shopify-isnt-giving-me-the-shipping-credit-on-next-label-purchases/182578); Shopify Community | Request: Expose shipping label cost per order via Admin GraphQL API (https://community.shopify.com/t/request-expose-shipping-label-cost-per-order-via-admin-graphql-api/636585)
 - Publisher: Dugong Field Notes, https://blog.dugong.live/ (Dugong, https://dugong.live)
@@ -22,7 +22,6 @@ The order landed at 8:40 and the label printed at 9:02. At 9:25 she wrote to say
 The label is still paid for.
 
 Not pending. Paid. Shopify charged you the moment you bought it, and nothing about cancelling the order, refunding the customer or cancelling the fulfillment hands that money back. There is exactly one way to get it, it is a button you press yourself on that one order, you have 30 days, and nothing in Shopify will ever mention it again.
-
 
 ## The short answer
 
@@ -104,7 +103,7 @@ And the tracking side is thinner than it reads. [FulfillmentEventStatus](https:/
 
 Do the arithmetic on your own numbers, because the rate depends entirely on how often you cancel and how early you print. Take a store shipping 1,200 orders a month at an average label of nine dollars, so roughly 10,800 a month of postage. If one and a half percent of those labels are bought and never used, that is 18 labels and about 160 dollars, call it 1,950 a year, and every cent of it is recoverable by pressing a button 18 times inside 30 days. Print labels the evening before picking and that rate goes up, not down.
 
-The second cost is worse than the first and nobody books it. Every missed label is also a tracking number attached to an order that reads Fulfilled, which may already have been emailed to a customer who will be watching it for movement that is never coming. That is the same failure as [a parcel that stops moving mid route](https://blog.dugong.live/how-to-catch-shopify-orders-stuck-in-transit.html), except this one never moved at all, and it will sit in your fulfilled count looking like a shipment until the customer writes in.
+The second cost is worse than the first and nobody books it. Every missed label is also a tracking number attached to an order that reads Fulfilled, which may already have been emailed to a customer who will be watching it for movement that is never coming. That is the same failure as [a parcel that stops moving mid-route](https://blog.dugong.live/how-to-catch-shopify-orders-stuck-in-transit.html), except this one never moved at all, and it will sit in your fulfilled count looking like a shipment until the customer writes in.
 
 ## What the automation actually has to do
 
@@ -117,7 +116,28 @@ cancelled, fulfillment
 cancelled, refund created,
 plus an hourly sweep
 
-# steps 1. Register every label the hour it is bought: order, carrier, service, cost, day zero 2. Watch for the first scan and nothing else 3. Flag the break: cancelled, refunded, held, replaced, or simply never scanned 4. Rank by the clock, not by value, day 30 is the only deadline 5. Read cancellable before you queue it, skip USPS First Class 6. Hand over one batch a day, 250 labels per void 7. Reconcile the credits against the voids and chase the gap ```
+# steps
+1. Register every label the
+   hour it is bought: order,
+   carrier, service, cost,
+   day zero
+2. Watch for the first scan
+   and nothing else
+3. Flag the break: cancelled,
+   refunded, held, replaced,
+   or simply never scanned
+4. Rank by the clock, not by
+   value, day 30 is the only
+   deadline
+5. Read cancellable before
+   you queue it, skip USPS
+   First Class
+6. Hand over one batch a day,
+   250 labels per void
+7. Reconcile the credits
+   against the voids and
+   chase the gap
+```
 
 Step one is the register Shopify does not keep. Every time a fulfillment is created with a label, write down the order, the fulfillment, the carrier and service, the cost pulled from the timeline because the API will not give it to you, and day zero. That register is the artifact. Everything after it is a query against a table you own.
 

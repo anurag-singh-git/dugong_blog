@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Recover Shopify checkouts where the card declined | Dugong</title>
+<meta name="description" content="Shopify files a declined card as an abandoned checkout and its own rules leave it out of the recovery email. The AI playbook that asks again." />
+<link rel="canonical" href="https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html" />
+<meta name="author" content="Priya Singh" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta name="keywords" content="shopify declined payment recovery, shopify abandoned checkout payment error, shopify card declined at checkout, shopify abandoned cart email not sending, recover failed payment shopify, shopify payment processing error abandoned checkout, shopify checkout decline reason, abandoned checkout timeline payment event, shopify failed checkout automation" />
+<meta name="theme-color" content="#c6fe1e" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="alternate" type="application/rss+xml" title="Dugong Field Notes RSS" href="/feed.xml" />
+<link rel="alternate" type="text/markdown" href="/md/how-to-recover-shopify-checkouts-where-the-payment-was-declined.md" title="Markdown version for answer engines" />
+<meta property="article:published_time" content="2026-11-29" />
+<meta property="article:modified_time" content="2026-11-29" />
+<meta property="article:author" content="Priya Singh" />
+<meta property="article:section" content="Research" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Dugong Field Notes" />
+<meta property="og:title" content="How to recover Shopify checkouts where the payment was declined" />
+<meta property="og:description" content="Shopify files a declined card as an abandoned checkout and its own rules leave it out of the recovery email. The AI playbook that asks again." />
+<meta property="og:url" content="https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html" />
+<meta property="og:image" content="https://blog.dugong.live/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Dugong Field Notes" />
+<meta property="og:locale" content="en_US" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How to recover Shopify checkouts where the payment was declined" />
+<meta name="twitter:description" content="Shopify files a declined card as an abandoned checkout and its own rules leave it out of the recovery email. The AI playbook that asks again." />
+<meta name="twitter:image" content="https://blog.dugong.live/og-image.png" />
+<meta name="twitter:image:alt" content="Dugong Field Notes" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#webpage",
+      "url": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html",
+      "name": "How to recover Shopify checkouts where the payment was declined",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://blog.dugong.live/#website",
+        "name": "Dugong Field Notes",
+        "url": "https://blog.dugong.live/"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#primaryimage"
+      },
+      "mainEntity": {
+        "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#article"
+      },
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "breadcrumb": {
+        "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#article",
+      "isPartOf": [
+        {
+          "@type": "Blog",
+          "@id": "https://blog.dugong.live/#blog",
+          "name": "Dugong Field Notes",
+          "url": "https://blog.dugong.live/"
+        },
+        {
+          "@type": "CollectionPage",
+          "@id": "https://blog.dugong.live/shopify-order-management-automation.html#collection",
+          "name": "Shopify order management automation",
+          "url": "https://blog.dugong.live/shopify-order-management-automation.html"
+        }
+      ],
+      "mainEntityOfPage": {
+        "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#webpage"
+      },
+      "url": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html",
+      "headline": "How to recover Shopify checkouts where the payment was declined",
+      "abstract": "A payment that fails at checkout usually does not create an order. Shopify records the attempt as an abandoned checkout and lists each attempt in that checkout's timeline.",
+      "description": "Shopify files a declined card as an abandoned checkout and its own rules leave it out of the recovery email. The AI playbook that asks again.",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "articleSection": "Research",
+      "keywords": "shopify declined payment recovery, shopify abandoned checkout payment error, shopify card declined at checkout, shopify abandoned cart email not sending, recover failed payment shopify, shopify payment processing error abandoned checkout, shopify checkout decline reason, abandoned checkout timeline payment event, shopify failed checkout automation",
+      "wordCount": 2880,
+      "timeRequired": "PT11M",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#primaryimage",
+        "url": "https://blog.dugong.live/og-image.png",
+        "width": 1200,
+        "height": 630
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "@id": "https://www.wikidata.org/wiki/Q7501150",
+          "name": "Shopify",
+          "sameAs": [
+            "https://en.wikipedia.org/wiki/Shopify",
+            "https://www.wikidata.org/wiki/Q7501150"
+          ]
+        },
+        {
+          "@type": "Thing",
+          "@id": "https://www.wikidata.org/wiki/Q12738586",
+          "name": "Payment processor",
+          "sameAs": [
+            "https://en.wikipedia.org/wiki/Payment_processor",
+            "https://www.wikidata.org/wiki/Q12738586"
+          ]
+        },
+        {
+          "@type": "Thing",
+          "@id": "https://www.wikidata.org/wiki/Q161380",
+          "name": "Credit card",
+          "sameAs": [
+            "https://en.wikipedia.org/wiki/Credit_card",
+            "https://www.wikidata.org/wiki/Q161380"
+          ]
+        },
+        {
+          "@type": "Thing",
+          "@id": "https://www.wikidata.org/wiki/Q5001911",
+          "name": "Business process automation",
+          "sameAs": [
+            "https://en.wikipedia.org/wiki/Business_process_automation",
+            "https://www.wikidata.org/wiki/Q5001911"
+          ]
+        }
+      ],
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          ".article-title",
+          ".short-answer",
+          ".faq"
+        ]
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://blog.dugong.live/#priya-singh",
+        "name": "Priya Singh",
+        "url": "https://blog.dugong.live/priya-singh.html",
+        "jobTitle": "Commerce Research, Dugong",
+        "worksFor": {
+          "@id": "https://blog.dugong.live/#organization"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://blog.dugong.live/#organization",
+        "name": "Dugong",
+        "url": "https://dugong.live",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://blog.dugong.live/apple-touch-icon.png",
+          "width": 180,
+          "height": 180,
+          "caption": "Dugong"
+        }
+      },
+      "citation": [
+        {
+          "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/checkout-settings/troubleshooting-checkout-payments",
+          "name": "Shopify Help Center | Troubleshooting checkout and payment issues",
+          "url": "https://help.shopify.com/en/manual/checkout-settings/troubleshooting-checkout-payments",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/promoting-marketing/create-marketing/abandoned-checkouts",
+          "name": "Shopify Help Center | Recovering abandoned checkouts",
+          "url": "https://help.shopify.com/en/manual/promoting-marketing/create-marketing/abandoned-checkouts",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/shopify-flow/reference/triggers",
+          "name": "Shopify Help Center | Triggers in Shopify Flow",
+          "url": "https://help.shopify.com/en/manual/shopify-flow/reference/triggers",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/shopify-flow/reference/triggers/customer-abandons-checkout",
+          "name": "Shopify Help Center | Customer abandons checkout (Shopify Flow)",
+          "url": "https://help.shopify.com/en/manual/shopify-flow/reference/triggers/customer-abandons-checkout",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://shopify.dev/docs/api/admin-graphql/latest/queries/abandonedCheckouts",
+          "name": "Shopify Dev | abandonedCheckouts query, GraphQL Admin API",
+          "url": "https://shopify.dev/docs/api/admin-graphql/latest/queries/abandonedCheckouts",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://shopify.dev/docs/api/admin-graphql/latest/objects/AbandonedCheckout",
+          "name": "Shopify Dev | AbandonedCheckout object, GraphQL Admin API",
+          "url": "https://shopify.dev/docs/api/admin-graphql/latest/objects/AbandonedCheckout",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://shopify.dev/docs/api/admin-graphql/latest/objects/Abandonment",
+          "name": "Shopify Dev | Abandonment object, GraphQL Admin API",
+          "url": "https://shopify.dev/docs/api/admin-graphql/latest/objects/Abandonment",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://shopify.dev/docs/api/admin-graphql/latest/enums/AbandonmentEmailState",
+          "name": "Shopify Dev | AbandonmentEmailState enum, GraphQL Admin API",
+          "url": "https://shopify.dev/docs/api/admin-graphql/latest/enums/AbandonmentEmailState",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://shopify.dev/docs/api/admin-graphql/latest/objects/OrderTransaction",
+          "name": "Shopify Dev | OrderTransaction object, GraphQL Admin API",
+          "url": "https://shopify.dev/docs/api/admin-graphql/latest/objects/OrderTransaction",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://shopify.dev/docs/api/admin-graphql/latest/enums/OrderTransactionErrorCode",
+          "name": "Shopify Dev | OrderTransactionErrorCode enum, GraphQL Admin API",
+          "url": "https://shopify.dev/docs/api/admin-graphql/latest/enums/OrderTransactionErrorCode",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://shopify.dev/docs/api/admin-graphql/latest/enums/OrderTransactionStatus",
+          "name": "Shopify Dev | OrderTransactionStatus enum, GraphQL Admin API",
+          "url": "https://shopify.dev/docs/api/admin-graphql/latest/enums/OrderTransactionStatus",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://shopify.dev/docs/api/admin-graphql/latest/enums/WebhookSubscriptionTopic",
+          "name": "Shopify Dev | WebhookSubscriptionTopic enum, GraphQL Admin API",
+          "url": "https://shopify.dev/docs/api/admin-graphql/latest/enums/WebhookSubscriptionTopic",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://community.shopify.com/t/automation-failure-to-send-abandonment-emails-for-orders-with-payment-declined/240810",
+          "name": "Shopify Community | Automation, failure to send abandonment emails for orders with payment declined",
+          "url": "https://community.shopify.com/t/automation-failure-to-send-abandonment-emails-for-orders-with-payment-declined/240810",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://community.shopify.com/t/why-isnt-my-abandoned-cart-automation-triggering-for-all-customers/253545",
+          "name": "Shopify Community | Why isn't my abandoned cart automation triggering for all customers?",
+          "url": "https://community.shopify.com/t/why-isnt-my-abandoned-cart-automation-triggering-for-all-customers/253545",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://community.shopify.com/t/why-arent-my-abandoned-cart-emails-sending/145240",
+          "name": "Shopify Community | Why aren't my abandoned cart emails sending?",
+          "url": "https://community.shopify.com/t/why-arent-my-abandoned-cart-emails-sending/145240",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://community.shopify.com/t/payment-fails-on-store-best-strategy-to-recover-abandoned-cart-checkout/414913",
+          "name": "Shopify Community | Payment fails on store, best strategy to recover abandoned cart or checkout",
+          "url": "https://community.shopify.com/t/payment-fails-on-store-best-strategy-to-recover-abandoned-cart-checkout/414913",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        }
+      ],
+      "hasPart": [
+        {
+          "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#howto"
+        },
+        {
+          "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Field Notes",
+          "item": "https://blog.dugong.live/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Shopify order management automation",
+          "item": "https://blog.dugong.live/shopify-order-management-automation.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The customer who tried to pay and never heard back",
+          "item": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq",
+      "url": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq-heading",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#article"
+      },
+      "about": [
+        {
+          "@id": "https://www.wikidata.org/wiki/Q7501150"
+        },
+        {
+          "@id": "https://www.wikidata.org/wiki/Q12738586"
+        },
+        {
+          "@id": "https://www.wikidata.org/wiki/Q161380"
+        },
+        {
+          "@id": "https://www.wikidata.org/wiki/Q5001911"
+        }
+      ],
+      "author": {
+        "@id": "https://blog.dugong.live/#priya-singh"
+      },
+      "publisher": {
+        "@id": "https://blog.dugong.live/#organization"
+      },
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq-1",
+          "url": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq-1",
+          "name": "Does Shopify send an abandoned cart email when the payment is declined?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq-1-answer",
+            "url": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq-1-answer",
+            "text": "No, and it is documented rather than broken. Shopify's own list of cases where the recovery email is not sent includes a payment processing error occurring when the customer tried to complete their checkout, alongside the customer completing a sale first, a shipping address you do not ship to, a checkout where only a phone number was entered, products that are no longer available, an order that is entirely free with no shipping fee, and a payment Shopify Payments blocked as high risk. The page does not spell out whether every issuer decline counts as a payment processing error, so treat the exact boundary as unconfirmed. What merchants report is consistent. A thread opened in August 2023 and still being answered in October 2024, four posts, no Shopify staff reply and no solution, says the emails are not going out to customers who experience payment failures of any kind. One merchant in June 2024 added that those customers had not reattempted the payment, so they were all lost, and another in August 2024 pointed out that you cannot manually trigger the abandoned checkout flow for a single customer. If you want these people contacted, you have to do it yourself."
+          }
+        },
+        {
+          "@type": "Question",
+          "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq-2",
+          "url": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq-2",
+          "name": "Where can I see why a Shopify checkout payment failed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq-2-answer",
+            "url": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq-2-answer",
+            "text": "In the abandoned checkout's timeline. A payment that fails at checkout usually does not create an order; the attempt is recorded as an abandoned checkout instead, and each attempt is listed in that checkout's timeline. Go to Orders, then Abandoned checkouts, open the customer's checkout, expand the payment event and read the message. The wording you will see includes the card was declined by the payment processor, card was declined, the 3-D Secure authentication failed, blocked due to high risk of fraud and inventory has run out, plus card number format and CVV or ZIP errors. Two caveats worth knowing before you go looking. A checkout is only considered abandoned after it has been incomplete for more than ten minutes, so an attempt from the last few minutes may not be listed there yet. And a card decline is the issuing bank rejecting the transaction, which is why the message tells you what happened and never why: the bank makes that decision, not Shopify."
+          }
+        },
+        {
+          "@type": "Question",
+          "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq-3",
+          "url": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq-3",
+          "name": "Can I get a Shopify checkout's decline reason from the API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq-3-answer",
+            "url": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq-3-answer",
+            "text": "Not from the abandoned checkout. The AbandonedCheckout object carries the recovery URL, the customer, the billing and shipping addresses, line items, discount codes, custom attributes, the note, the totals and tax lines, and the created, updated and completed timestamps. There is no payment field, no transaction, no gateway and no decline reason. The Abandonment object that Shopify Flow hands you is the same story with marketing fields bolted on: emailState, whose three values are NOT_SENT, SCHEDULED and SENT, plus emailSentAt, daysSinceLastAbandonmentEmail, hoursSinceLastAbandonedCheckout, inventoryAvailable, customerHasNoOrderSinceAbandonment, and flags for whether the visit came from the online store, the Shop app or Shop Pay. Shopify does model declines in detail, one step too late. OrderTransaction carries a status of SUCCESS, FAILURE, ERROR, PENDING, AWAITING_RESPONSE or UNKNOWN and an errorCode described as a standardized error code independent of the payment provider, with 51 values including CARD_DECLINED, INSUFFICIENT_FUNDS, EXPIRED_CARD, INCORRECT_CVC, INCORRECT_ZIP, CALL_ISSUER and DO_NOT_HONOR. That object represents a payment transaction associated with an order, which is exactly the thing the decline stopped from existing. So the structured reason exists for the payments that worked, and a line of prose exists for the ones that did not."
+          }
+        },
+        {
+          "@type": "Question",
+          "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq-4",
+          "url": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq-4",
+          "name": "Can Shopify Flow react to a declined payment at checkout?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq-4-answer",
+            "url": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq-4-answer",
+            "text": "Not to the decline itself. Flow has a Customer abandons checkout trigger, and the API objects it exposes are Customer and Abandonment, neither of which carries a payment attempt. The actions documented on that trigger are adding and removing customer tags, removing or updating a customer metafield, and updating the customer note. Nothing in the trigger list fires on a failed or declined checkout payment either: the payment-shaped triggers are order transaction created, tender transaction created, payment schedule is due, dispute created, refund created, and subscription billing attempt failure, which covers subscription billing and nothing else. The webhook side matches. The checkout topics are described only as occurring whenever a checkout is created, updated or deleted, with no mention of payment status. What Flow genuinely helps with is bookkeeping: it can tag the customer, and through emailState it can tell you whether Shopify emailed that abandonment or not, which is how you separate the ones the automation handled from the ones it skipped. Reading the reason and writing the right reply has to happen somewhere else."
+          }
+        },
+        {
+          "@type": "Question",
+          "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq-5",
+          "url": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq-5",
+          "name": "How long do I have to recover a declined Shopify checkout?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq-5-answer",
+            "url": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq-5-answer",
+            "text": "Technically ninety days, commercially a few hours. Abandoned checkouts older than three months are deleted automatically, which takes the record, the recovery link and the timeline message with them, so a backlog nobody has looked at cannot be worked later. The useful window is far shorter than that. Shopify's own abandoned checkout automation sends ten hours after the customer reaches checkout without ordering, and ten hours is tuned for someone who wandered off, not for someone whose bank refused a card while they were holding it. Insufficient funds is the one reason with a natural delay built in, because the answer may honestly be different after payday, so it earns a second attempt days later rather than minutes. Everything else is best answered the same hour, while the customer still remembers trying: a mistyped billing ZIP, a bank confirmation step they did not finish, an expired card they can replace in thirty seconds. Waiting ten hours on those converts a fixable typo into a lost sale."
+          }
+        },
+        {
+          "@type": "Question",
+          "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq-6",
+          "url": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq-6",
+          "name": "Can AI recover Shopify checkouts that failed on a card decline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq-6-answer",
+            "url": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#faq-6-answer",
+            "text": "Most of it, and the honest version is clear about the rest. An agent can query abandoned checkouts on a schedule, pull out the ones carrying a payment event, read the timeline message, which is prose written for a human and worded differently by each gateway, and map it to a cause. Then it writes what that cause earns: wait and retry for insufficient funds, one line about the billing ZIP for an address mismatch, a plain explanation of the bank confirmation step for a 3-D Secure failure, and an apology with an alternative rather than a retry link when the real reason was that inventory ran out. It can count repeat attempts, which is what separates a customer having a bad evening from a pattern worth a second look. What it cannot do: make an issuer approve a card, tell you why the bank declined, because the bank does not say, or recover an attempt Shopify never filed, which includes the card testing and bot attempts that do not create abandoned checkouts at all. The discount question should stay with a person, because a decline is not by itself a reason to pay someone to buy from you."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#howto",
+      "url": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#playbook",
+      "name": "The customer who tried to pay and never heard back",
+      "description": "The AI playbook for the Shopify checkouts that failed on a card decline: pulling the abandoned checkouts that carry a payment event and separating them from ordinary abandonment, reading the decline message out of the timeline where it is the only place it exists, mapping each reason to the fix it actually has, writing the message that reason earns rather than one generic nudge, putting the recovery link one tap away, escalating the orders big enough to be worth a human, and counting what came back so the leak has a number.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#article"
+      },
+      "about": [
+        {
+          "@id": "https://www.wikidata.org/wiki/Q7501150"
+        },
+        {
+          "@id": "https://www.wikidata.org/wiki/Q12738586"
+        },
+        {
+          "@id": "https://www.wikidata.org/wiki/Q161380"
+        },
+        {
+          "@id": "https://www.wikidata.org/wiki/Q5001911"
+        }
+      ],
+      "author": {
+        "@id": "https://blog.dugong.live/#priya-singh"
+      },
+      "publisher": {
+        "@id": "https://blog.dugong.live/#organization"
+      },
+      "image": {
+        "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#primaryimage"
+      },
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "totalTime": "PT11M",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Separate the declines from the browsers",
+          "text": "Separate the declines from the browsers",
+          "url": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#playbook"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Read the reason off the timeline",
+          "text": "Read the reason off the timeline",
+          "url": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#playbook"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Match the reason to the fix",
+          "text": "Match the reason to the fix",
+          "url": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#playbook"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Send the message the reason earns",
+          "text": "Send the message the reason earns",
+          "url": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#playbook"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Make the retry one tap",
+          "text": "Make the retry one tap",
+          "url": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#playbook"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "Escalate the orders worth a call",
+          "text": "Escalate the orders worth a call",
+          "url": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#playbook"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 7,
+          "name": "Count the declines you recovered",
+          "text": "Count the declines you recovered",
+          "url": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#playbook"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;450;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;450;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;450;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" /></noscript>
+<style>
+/* =========================================================
+   DUGONG FIELD NOTES - matches dugong.live
+   Lime + warm off-white · Hanken Grotesk / Inter · easy to read
+   ========================================================= */
+
+:root {
+  --bg:           #f6f6f1;
+  --bg-2:         #ffffff;
+  --surface:      #ffffff;
+  --surface-2:    #fbfbf7;
+  --border:       rgba(15,15,12,.10);
+  --border-strong:rgba(15,15,12,.18);
+
+  --text:         #11110e;
+  --text-dim:     #56564e;
+  --text-faint:   #71716a;
+
+  --lime:         #c6fe1e;
+  --lime-deep:    #4f7000;
+  --lime-line:    rgba(168,224,0,.55);
+  --lime-tint:    rgba(198,254,30,.22);
+  --green:        #0b6f41;
+  --pink:         #ae1b81;
+
+  /* legacy aliases so any stray var() still resolves */
+  --ink: var(--text); --ink-2: var(--text-dim); --muted: var(--text-dim);
+  --dim: var(--text-faint); --line: var(--border); --line-2: var(--border-strong);
+  --teal: var(--lime-deep); --sand: var(--pink);
+  --cream-dim: var(--text-dim); --gold: #8d6a22;
+
+  --display: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+  --body:    "Inter", system-ui, -apple-system, sans-serif;
+  --mono:    "JetBrains Mono", ui-monospace, monospace;
+
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --maxw:   1180px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 105px; }
+@media (min-width: 821px) { html { scroll-padding-top: 78px; } }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  position: relative;
+}
+::selection { background: var(--lime); color: #11110e; }
+
+/* atmospheric background - lime glow + faint grid (from dugong.live) */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(900px 520px at 78% -12%, rgba(198,254,30,.30), transparent 60%),
+    radial-gradient(720px 520px at 3% 8%, rgba(198,254,30,.12), transparent 58%);
+}
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; opacity: .55; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(15,15,12,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15,15,12,.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
+          mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
+}
+.grain { display: none; }
+
+a { color: inherit; text-decoration: none; cursor: pointer; }
+em { font-style: italic; }
+
+/* ---- buttons (shared, dugong.live) ---- */
+.btn {
+  font-family: var(--display); font-weight: 700; font-size: 14.5px;
+  border-radius: 10px; padding: 10px 18px;
+  display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+  border: 1px solid transparent; white-space: nowrap;
+  transition: transform .15s ease, background .2s, box-shadow .2s, border-color .2s;
+}
+.btn-primary { background: var(--lime); color: #11110e !important; }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 28px -8px rgba(168,224,0,.7); }
+.btn-ghost { background: var(--surface); color: var(--text) !important; border-color: var(--border-strong); }
+.btn-ghost:hover { background: #fff; transform: translateY(-1px); border-color: var(--text); }
+.btn-lg { padding: 14px 26px; font-size: 16px; border-radius: 12px; }
+
+/* TICKER */
+.ticker {
+  position: relative; z-index: 2;
+  border-bottom: 1px solid var(--border);
+  background: rgba(246,246,241,.6);
+  overflow: hidden;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em;
+  color: var(--text-faint); padding: 9px 0;
+}
+.ticker-track { display: inline-flex; white-space: nowrap; gap: 3rem; animation: ticker 55s linear infinite; }
+.ticker-track span { flex-shrink: 0; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+/* NAV */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding: 0 var(--gutter); min-height: 66px;
+  background: rgba(246,246,241,.72);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+/* QA 2026-11-29: the frosted nav is rgba(246,246,241,.72) and leans entirely on
+   backdrop-filter to keep the article text scrolling beneath it unreadable. Rendered
+   at 390px with backdrop-filter disabled, that text runs straight through the wordmark
+   and the three nav links. Without the blur there is nothing for the transparency to do,
+   so the fallback paints the panel solid in the page's own sand. It is a no-op on every
+   browser that applies the blur, and was rendered at 390px to confirm both halves. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav { background: #f6f6f1; }
+}
+.brand { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--display); font-weight: 800; min-width: 0; }
+.brand-mark {
+  width: 26px; height: 26px; border-radius: 8px; background: #11110e;
+  display: inline-grid; place-items: center; flex: none; color: #fff; font-size: 0;
+}
+.brand-mark svg { width: 16px; height: 16px; }
+.brand-mark.big { width: 40px; height: 40px; border-radius: 11px; }
+.brand-mark.big svg { width: 24px; height: 24px; }
+.brand-name { font-size: 21px; letter-spacing: -0.02em; color: var(--text); }
+.brand-slash { color: var(--text-faint); font-size: 18px; font-weight: 500; }
+.brand-section { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.02em; color: var(--text-dim); text-transform: lowercase; font-weight: 400; }
+
+.nav-links { display: flex; align-items: center; gap: 30px; font-size: 14.5px; color: var(--text-dim); font-family: var(--body); }
+.nav-links a { color: var(--text-dim); transition: color 0.2s; }
+.nav-links a:hover { color: var(--text); }
+.nav-cta {
+  font-family: var(--display); font-weight: 700; font-size: 14.5px;
+  background: var(--lime); color: #11110e !important;
+  border: 1px solid var(--lime); padding: 10px 18px; border-radius: 10px;
+  white-space: nowrap; flex-shrink: 0;
+  transition: transform .15s ease, box-shadow .2s;
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 10px 28px -8px rgba(168,224,0,.7); }
+/* superseded by the QA 2026-10-18 wrapping nav below */
+@media (max-width: 480px) {
+  .brand-slash, .brand-section { display: none; }
+  .nav-cta { font-size: 12.5px; padding: 8px 12px; }
+}
+@media (max-width: 360px) {
+  .nav-cta { font-size: 11.5px; padding: 7px 10px; }
+}
+
+/* QA 2026-10-12: 24px minimum tap target for the standalone topic-guide link */
+@media (max-width: 560px) {
+  .hub-more { padding-top: 5px; padding-bottom: 5px; }
+}
+
+/* SECTION HEAD */
+.section-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 2.25rem; flex-wrap: wrap; }
+.section-eyebrow {
+  font-family: var(--display); font-weight: 700; font-size: 12.5px; letter-spacing: 0.08em;
+  color: var(--lime-deep); text-transform: uppercase; flex-shrink: 0;
+}
+.section-rule { flex: 1; height: 1px; background: linear-gradient(to right, var(--border-strong), transparent); min-width: 40px; }
+
+.post-meta { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.1rem; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em; }
+
+.tag {
+  font-family: var(--display); font-weight: 700;
+  padding: 0.28rem 0.65rem; border-radius: 100px;
+  font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase;
+  background: var(--lime-tint); color: var(--lime-deep); border: 1px solid var(--lime-line);
+}
+.tag-research   { background: var(--lime-tint); color: var(--lime-deep); border-color: var(--lime-line); }
+.tag-essay      { background: rgba(10,143,84,.12); color: var(--green); border-color: rgba(10,143,84,.30); }
+.tag-postmortem { background: rgba(198,31,147,.10); color: var(--pink); border-color: rgba(198,31,147,.30); }
+.tag-tactics    { background: #11110e; color: #fff; border-color: #11110e; }
+.tag-interview  { background: var(--surface); color: var(--text-dim); border-color: var(--border-strong); }
+.post-read { color: var(--text-faint); text-transform: uppercase; }
+
+/* GRID (for related cards) */
+.card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; cursor: pointer; transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s; }
+.card:hover { transform: translateY(-3px); border-color: var(--lime-line); box-shadow: 0 16px 40px -30px rgba(15,15,12,.4); }
+.card:hover .card-title { color: var(--lime-deep); }
+.card-body { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
+.card-title { font-family: var(--display); font-weight: 700; font-size: 1.35rem; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); margin-bottom: 0.7rem; transition: color 0.25s; }
+.card-dek { font-family: var(--body); font-size: 0.95rem; line-height: 1.6; color: var(--text-dim); margin-bottom: 1.2rem; flex: 1; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 0.85rem; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.04em; }
+.card-date { color: var(--text-faint); }
+.card-author { color: var(--text-dim); }
+
+/* FOOTER */
+.foot { position: relative; z-index: 2; margin-top: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--border); background: var(--surface-2); }
+.foot-top { display: grid; grid-template-columns: 1.4fr 2fr; gap: clamp(2rem, 5vw, 5rem); max-width: var(--maxw); margin: 0 auto; padding: clamp(2.5rem, 5vw, 3.5rem) var(--gutter) 2rem; }
+@media (max-width: 760px) { .foot-top { grid-template-columns: 1fr; } }
+.foot-brand { display: flex; flex-direction: column; gap: 1rem; }
+.foot-tag { font-family: var(--body); font-weight: 400; font-size: 0.95rem; color: var(--text-dim); max-width: 22em; line-height: 1.45; }
+.foot-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+@media (max-width: 560px) { .foot-cols { grid-template-columns: repeat(2, 1fr); gap: 1.5rem 1.25rem; } }
+@media (max-width: 340px) { .foot-cols { grid-template-columns: 1fr; } }
+.foot-cols > div { display: flex; flex-direction: column; gap: 0.55rem; }
+.foot-h { font-family: var(--display); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 0.5rem; }
+.foot-cols a { font-family: var(--body); font-size: 0.92rem; color: var(--text-dim); transition: color 0.2s; }
+.foot-cols a:hover { color: var(--lime-deep); }
+.foot-bot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; max-width: var(--maxw); margin: 0 auto; padding: 1.5rem var(--gutter); border-top: 1px solid var(--border); font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.03em; color: var(--text-faint); }
+
+/* POST PAGE */
+.article { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter); }
+.article-back { font-family: var(--display); font-weight: 600; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 2.5rem; display: inline-block; min-height: 24px; padding: 0.15rem 0; }
+.article-back:hover { color: var(--lime-deep); }
+.article-meta { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.4rem; font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.04em; flex-wrap: wrap; }
+.article-meta .meta-pair { display: inline-flex; align-items: center; gap: 0.75rem; }
+.article-title { font-family: var(--display); font-weight: 800; font-size: clamp(2.2rem, 5.2vw, 3.5rem); line-height: 1.04; letter-spacing: -0.035em; color: var(--text); margin-bottom: 1.35rem; overflow-wrap: break-word; }
+/* highlight wraps at every width: nowrap overflowed the text column on long phrases */
+.article-title em { font-style: normal; position: relative; color: var(--text); background: linear-gradient(transparent 57%, var(--lime) 57%, var(--lime) 81%, transparent 81%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.article-title em::after { content: none; }
+.article-dek { font-family: var(--body); font-weight: 400; font-size: clamp(1.15rem, 2vw, 1.3rem); line-height: 1.55; color: var(--text-dim); margin-bottom: 2.25rem; }
+.article-byline { display: flex; align-items: center; gap: 0.75rem; padding: 1.2rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 2.75rem; font-family: var(--mono); font-size: 0.85rem; }
+.byline-avatar { width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 0.68rem; font-weight: 700; color: #fff; letter-spacing: 0; }
+.byline-name { color: var(--text); font-family: var(--display); font-weight: 600; }
+.byline-divider { color: rgba(15,15,12,.45); } /* QA 2026-10-12 */
+.byline-role { color: var(--text-faint); }
+
+.article-body { font-family: var(--body); font-weight: 400; font-size: 1.2rem; line-height: 1.8; color: var(--text); }
+.article-body p { margin-bottom: 1.5rem; }
+.article-body h2 { font-family: var(--display); font-weight: 800; font-size: 1.8rem; line-height: 1.15; letter-spacing: -0.03em; margin: 2.85rem 0 1.1rem; color: var(--text); }
+.article-body h3 { font-family: var(--display); font-weight: 700; font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.02em; margin: 2.25rem 0 0.9rem; color: var(--text); }
+.article-body blockquote { font-family: var(--display); font-weight: 600; font-size: 1.35rem; line-height: 1.4; letter-spacing: -0.02em; padding: 0.3rem 0 0.3rem 1.5rem; border-left: 4px solid var(--lime); margin: 2rem 0; color: var(--text); }
+.article-body blockquote em { font-style: normal; color: var(--text-faint); }
+.article-body code { font-family: var(--mono); font-size: 0.88em; background: var(--lime-tint); padding: 0.12em 0.4em; border-radius: 5px; color: var(--lime-deep); }
+/* QA 2026-11-17: white-space/overflow-wrap added. 6 playbooks ran 8px past the
+   content box, making an unreachable-by-keyboard scroll region (WCAG 2.1.1).
+   The <=820px rule below has wrapped these since they were written. */
+.article-body pre { background: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid var(--border-strong); border-radius: 10px; padding: 1.25rem; margin: 2rem 0; overflow-x: auto; white-space: pre-wrap; overflow-wrap: break-word; font-family: var(--mono); font-size: 0.86rem; line-height: 1.65; color: var(--text-dim); }
+
+@media (max-width: 560px) {
+  .article-body pre { font-size: 0.78rem; padding: 1rem; white-space: pre-wrap; overflow-wrap: break-word; }
+}
+.article-body pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+.article-body pre .k { color: var(--lime-deep); font-weight: 600; }
+.article-body pre .s { color: var(--pink); }
+.article-body pre .c { color: var(--text-faint); font-style: italic; }
+.article-body ul, .article-body ol { margin: 1.5rem 0 1.5rem 1.4rem; }
+.article-body li { margin-bottom: 0.65rem; padding-left: 0.25rem; }
+.article-body li::marker { color: var(--lime-deep); }
+.article-body strong { font-weight: 700; color: var(--text); }
+.article-body a { color: var(--lime-deep); border-bottom: 1px solid var(--lime-line); transition: background 0.2s, border-color 0.2s; }
+.article-body a:hover { background: var(--lime-tint); border-color: var(--lime-deep); }
+.article-body hr { border: none; height: 1px; background: var(--border-strong); margin: 2.85rem 0; }
+
+.callout { display: flex; gap: 1rem; padding: 1.2rem 1.4rem; background: var(--lime-tint); border: 1px solid var(--lime-line); border-left: 3px solid var(--lime-deep); border-radius: 12px; margin: 2rem 0; font-family: var(--body); font-size: 1rem; line-height: 1.6; color: var(--text-dim); }
+.callout strong { color: var(--text); }
+.callout-mark { font-family: var(--display); font-weight: 700; font-size: 0.68rem; letter-spacing: 0.08em; color: var(--lime-deep); text-transform: uppercase; flex-shrink: 0; padding-top: 0.2rem; }
+.callout-sand { background: rgba(198,31,147,.08); border-color: rgba(198,31,147,.28); border-left-color: var(--pink); }
+.callout-sand .callout-mark { color: var(--pink); }
+.short-answer { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--lime-deep); border-radius: 12px; padding: 1.5rem 1.75rem; margin: 2.25rem 0 2.75rem; }
+.article-body .short-answer h2 { font-family: var(--display); font-weight: 700; font-size: 0.8rem; line-height: 1.2; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lime-deep); margin: 0 0 1rem; }
+.article-body .short-answer p:last-child { margin-bottom: 0; }
+.callout a { color: var(--lime-deep); border-bottom: 1px solid var(--lime-line); }
+
+.article-end { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.article-end-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.article-end-share { font-family: var(--mono); font-size: 0.78rem; color: var(--text-dim); letter-spacing: 0.04em; }
+
+.faq { max-width: 720px; margin: 0 auto; padding: clamp(2rem, 5vw, 3.5rem) var(--gutter); position: relative; z-index: 2; border-top: 1px solid var(--border); }
+.faq .section-head { margin-bottom: 2rem; }
+.faq-item { padding: 1.5rem 0; border-bottom: 1px solid var(--border); }
+.faq-item:last-child { border-bottom: none; }
+.faq-q { font-family: var(--display); font-weight: 700; font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.02em; color: var(--text); margin: 0 0 0.7rem; }
+.faq-a { font-family: var(--body); font-weight: 400; font-size: 1.08rem; line-height: 1.7; color: var(--text-dim); margin: 0; }
+.related { max-width: 1080px; margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter); position: relative; z-index: 2; }
+.related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(248px, 1fr)); gap: 1.5rem; }
+@media (max-width: 760px) { .related-grid { grid-template-columns: 1fr; } }
+
+/* ---- CTA band (to dugong.live) - mirrors the site's final card ---- */
+.cta-band { position: relative; z-index: 2; max-width: var(--maxw); margin: clamp(2.5rem,6vw,4.5rem) auto; padding: 0 var(--gutter); }
+.cta-band-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+  padding: clamp(2.25rem,4vw,3.25rem) clamp(1.75rem,4vw,3.25rem);
+  border-radius: 26px; border: 1px solid var(--lime-line);
+  background: linear-gradient(135deg, rgba(198,254,30,.4), rgba(198,254,30,.12));
+  position: relative; overflow: hidden;
+}
+.cta-band-inner::before { content: ""; position: absolute; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(198,254,30,.7), transparent 70%); top: -160px; right: -90px; pointer-events: none; }
+.cta-band-copy { max-width: 32em; position: relative; }
+.cta-eyebrow { font-family: var(--display); font-weight: 700; font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lime-deep); margin-bottom: 0.7rem; display: block; }
+.cta-title { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem,3.4vw,2.5rem); line-height: 1.05; letter-spacing: -0.03em; color: var(--text); margin-bottom: 0.55rem; }
+.cta-title em { font-style: normal; color: var(--text-faint); }
+.cta-sub { font-size: 1rem; line-height: 1.55; color: var(--text-dim); }
+.cta-actions { display: flex; flex-direction: column; gap: 0.6rem; align-items: flex-start; position: relative; }
+.cta-band .btn-primary { background: #11110e; color: #fff !important; border-color: #11110e; }
+.cta-band .btn-primary:hover { box-shadow: 0 12px 30px -10px rgba(15,15,12,.5); }
+.cta-fine { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.03em; color: var(--text-dim); }
+@media (max-width: 640px) { .cta-band-inner { flex-direction: column; align-items: flex-start; } }
+
+/* ANIMATIONS */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+
+/* ACCESSIBILITY */
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--lime-deep); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+
+/* QA 2026-09-21: keep byline on one line; drop dangling meta dots when the row wraps on phones */
+.byline-avatar { flex-shrink: 0; }
+.byline-name { white-space: nowrap; }
+@media (max-width: 520px) {
+  .article-meta > span[style*="--line-2"], .hero-meta .hero-divider { display: none; }
+}
+
+/* QA 2026-10-10: mobile tap targets + ticker legibility */
+@media (max-width: 560px) {
+  .ticker { font-size: 12px; letter-spacing: 0.13em; }
+  .foot-cols > div { gap: 0.1rem; }
+  .foot-cols a { padding: 0.45rem 0; }
+  .article-back { min-height: 40px; padding: 0.55rem 0; }
+  .pill { padding: 0.6rem 1rem; }
+  .nav-links a:not(.nav-cta) { padding: 0.35rem 0; }
+}
+
+/* QA 2026-10-21: the ticker's 12px floor, like the micro-label floor below,
+   had been scoped to phones and left the marquee at 11px everywhere else. */
+@media (min-width: 561px) {
+  .ticker { font-size: 12px; letter-spacing: 0.13em; }
+}
+
+/* QA 2026-10-11: 12px legibility floor for micro-labels.
+   QA 2026-10-21: raised from 560px to 1024px. Scoped to phones, the floor
+   left every tablet rendering the tags at 10.24px and the card dates at
+   11.2px.
+   QA 2026-11-23: the width condition removed. Above 1024px the same rule was
+   still absent, so every rendered page painted 417 to 473 elements below 12px
+   at 1280 - the tags at 10.24px and the card dates at 11.2px, exactly the two
+   sizes the 10-21 note names. A legibility floor is not a layout rule and has
+   no width at which it stops applying. */
+@media all {
+  .tag { font-size: 12px; letter-spacing: 0.05em; }
+  .post-meta { font-size: 12px; }
+  .post-read { font-size: 12px; }
+  .card-foot { font-size: 12px; }
+  .card-date, .card-author { font-size: 12px; }
+  .byline-avatar { font-size: 12px; }
+  .callout-mark { font-size: 12px; }
+  .cta-fine { font-size: 12px; }
+  .foot-h { font-size: 12px; }
+  .stat-label { font-size: 12px; }
+  .pb-status, .pb-tag, .pb-node-sub, .pb-branch-arm { font-size: 12px; }
+  .foot-bot, .foot-bot span, .foot-bot a { font-size: 12px; }
+  .art-coord { font-size: 12px; }
+  .signup-label { font-size: 12px; }
+  .signup-fine { font-size: 12px; }
+  .arch-date { font-size: 12px; }
+  .author-role { font-size: 12px; }
+}
+@media (max-width: 360px) {
+  .nav-cta { font-size: 12px; padding: 7px 9px; }
+}
+
+/* QA 2026-10-19 */
+:root { color-scheme: light; }
+
+/* QA 2026-10-19: a skip link, so a keyboard or screen-reader visitor does not
+   walk the ticker, the brand and four nav links on every page (WCAG 2.4.1). */
+.skip-link {
+  position: absolute; left: -9999px; top: 0; z-index: 200;
+  font-family: var(--display); font-weight: 700; font-size: 14px;
+  background: var(--lime); color: #11110e; border: 1px solid #11110e;
+  padding: 10px 18px; border-radius: 0 0 10px 0;
+}
+.skip-link:focus { left: 0; }
+
+/* QA 2026-10-19: the 2026-10-18 pass gave .nav-cta `order: 2` so the button
+   would ride on the brand's row below 820px, but the button was a child of
+   .nav-links, where `order` means nothing and margin-left:auto pushed it past
+   the gutter. It is a child of .nav now. These rules keep the old look. */
+.nav > .nav-cta { flex-shrink: 0; }
+@media (min-width: 821px) { .nav > .nav-cta { margin-left: 0; } }
+
+/* QA 2026-10-19: .callout is a flex row with a flex-shrink:0 label of
+   79-149px. On a 390px phone that left the quote a 136px column, ~20
+   characters a line, 25 lines for a single paragraph; at 320px, 96px and 41
+   lines, and one callout ran the page 7px wide. Stack below 700px. */
+@media (max-width: 700px) {
+  .callout { flex-direction: column; gap: 0.55rem; }
+  .short-answer { padding: 1.2rem 1.25rem; margin: 2rem 0 2.25rem; border-radius: 10px; }
+  .callout-mark { padding-top: 0; }
+}
+</style>
+<style>
+/* SEO 2026-10-12 topic guide link */
+.hub-more { display: inline-block; margin-top: 1.5rem; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.04em; color: var(--text-dim); text-decoration: none; border-bottom: 1px solid var(--line-2); line-height: 22px; padding-bottom: 2px; } /* SEO 2026-10-14: 24px tap target */
+.hub-more:hover { color: var(--ink); border-bottom-color: var(--ink); }
+/* SEO 2026-10-14: author byline link, 24px tap target */
+.byline-name a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(15,15,12,.28); display: inline-block; line-height: 22px; padding-bottom: 2px; }
+.byline-name a:hover { border-bottom-color: currentColor; }
+</style>
+
+<style>
+/* SEO 2026-10-12 long inline code must break rather than widen the page */
+.article-body p code, .article-body li code, .article-body td code { overflow-wrap: anywhere; }
+/* QA 2026-10-21: long API identifiers are written as prose, not just in
+   <code>, and overflowed the viewport at 320-390px. */
+.article-body p, .article-body li, .article-body td, .article-body dd { overflow-wrap: anywhere; }
+</style>
+
+<style>
+/* 2026-10-13 long API identifiers in FAQ answers must break rather than widen the page */
+.faq-a, .article-dek, .card-dek { overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  /* decorative separators strand at the end of a wrapped line on phones */
+  .article-meta span[aria-hidden="true"] { display: none; }
+  .article-meta { column-gap: 1rem; }
+}
+
+/* QA-2026-10-18-CSS
+   QA 2026-10-18: 24px minimum target size at every width, not only phones.
+   The 2026-10-10 pass put this inside @media (max-width:560px), so header and
+   footer links stayed at 23.2-23.5px on tablet and desktop. */
+.nav-links a:not(.nav-cta), .foot-cols a, .foot-bot a {
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+
+/* QA 2026-10-18: the header nav used to vanish below 820px with nothing in its
+   place, so phone and tablet readers had no way back to Latest, Topics or the
+   Archive. Wrap it onto a second row instead of hiding it. */
+@media (max-width: 820px) {
+  .nav { flex-wrap: wrap; padding-top: 0.55rem; padding-bottom: 0.55rem; row-gap: 0.1rem; }
+  .brand { order: 1; }
+  .nav-cta { order: 2; margin-left: auto; }
+  .nav-links { order: 3; width: 100%; gap: 1.5rem; justify-content: flex-start;
+               font-size: 13.5px; padding-bottom: 0.1rem; }
+  .nav-links a:not(.nav-cta) { display: inline-flex; }
+}
+@media (max-width: 380px) { .nav-links { gap: 1.1rem; font-size: 13px; } }
+
+/* QA 2026-10-18: long API identifiers in deks and FAQ answers must break
+   rather than widen the page. Added 2026-10-13 to 5 pages only. */
+.faq-a, .article-dek, .card-dek { overflow-wrap: anywhere; }
+
+/* QA 2026-10-18: READ NEXT had grown to 79 cards on the oldest dispatches,
+   ~28,000px of card grid on a phone. The overflow now sits behind a
+   disclosure, so every link is still in the page and crawlable. */
+.related-more { max-width: var(--maxw); margin: 1.5rem auto 0; }
+.related-more > summary {
+  font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--text-dim); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 24px;
+  padding: 0.4rem 0.9rem; border: 1px solid var(--border-strong); border-radius: 999px;
+  list-style: none; transition: color .2s, border-color .2s, background .2s;
+}
+.related-more > summary::-webkit-details-marker { display: none; }
+.related-more > summary::after { content: "\002B"; font-size: 1rem; line-height: 1; }
+.related-more[open] > summary::after { content: "\2212"; }
+.related-more > summary:hover { color: var(--text); border-color: var(--text); background: var(--surface); }
+.related-more > .related-grid { margin-top: 1.5rem; }
+/* cards inside a closed disclosure never meet the IntersectionObserver that
+   clears .reveal, so they would open at opacity 0. */
+.related-more .reveal { opacity: 1; transform: none; }
+
+</style>
+</head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>&#9670; DISPATCH N&ordm; 153 &middot; NOV 29, 2026</span>
+    <span>&#9670; FILED UNDER: RESEARCH &middot; SHOPIFY</span>
+    <span>&#9670; 11 MIN READ &middot; 2,880 WORDS</span>
+    <span>&#9670; BY PRIYA SINGH</span>
+    <span>&#9670; DISPATCH N&ordm; 153 &middot; NOV 29, 2026</span>
+    <span>&#9670; FILED UNDER: RESEARCH &middot; SHOPIFY</span>
+    <span>&#9670; 11 MIN READ &middot; 2,880 WORDS</span>
+    <span>&#9670; BY PRIYA SINGH</span>
+  </div>
+</div>
+
+<header class="nav">
+  <a href="index.html" class="brand">
+    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3C7 3 3 7 3 12s4 9 9 9 9-4 9-9"></path><path d="M12 3c2 3 3 6 3 9s-1 6-3 9"></path><path d="M3 12h18"></path></svg></span>
+    <span class="brand-name">dugong</span>
+    <span class="brand-slash">/</span>
+    <span class="brand-section">field&nbsp;notes</span>
+  </a>
+  <nav class="nav-links">
+    <a href="index.html#latest">Latest</a>
+    <a href="index.html#tags">Topics</a>
+    <a href="index.html#archive">Archive</a>
+  </nav>
+  <a href="https://dugong.live" class="nav-cta">Try Dugong free &rarr;</a>
+</header>
+
+
+<article class="article" id="main" role="main">
+
+  <a href="index.html" class="article-back">&larr; back to field notes</a>
+
+  <div class="article-meta">
+<span class="tag tag-research">research</span>
+<span style="color: var(--cream-dim);">DISPATCH N&ordm; 153</span>
+<span class="meta-pair"><span style="color: rgba(15,15,12,.45);" aria-hidden="true">&middot;</span><time datetime="2026-11-29" style="color: var(--cream-dim);">NOV 29, 2026</time></span>
+<span class="meta-pair"><span style="color: rgba(15,15,12,.45);" aria-hidden="true">&middot;</span><span style="color: var(--cream-dim);">11 MIN READ</span></span>
+</div>
+
+  <h1 class="article-title">
+    How to recover Shopify checkouts where the payment was <em>declined</em>
+  </h1>
+
+  <p class="article-dek">
+    She filled in the address, typed a card number and pressed Pay. The bank said no. Shopify filed her as an abandoned checkout and then, by its own documented rules, left her out of the recovery email.
+  </p>
+
+  <div class="article-byline">
+    <span class="byline-avatar" style="background: var(--gold);">PS</span>
+    <span class="byline-name"><a href="priya-singh.html" rel="author">Priya Singh</a></span>
+    <span class="byline-divider" aria-hidden="true">&middot;</span>
+    <span class="byline-role">Commerce Research, Dugong</span>
+  </div>
+
+  <div class="article-body">
+
+    <p>
+      A customer spends nine minutes on your store, picks two things, fills in
+      a shipping address, types a card number and presses Pay.
+    </p>
+
+    <p>
+      The bank says no. She tries the same card once more, gets the same
+      answer, and closes the tab.
+    </p>
+
+    <p>
+      By every measure you would use, she was the most committed buyer who
+      visited your store that hour. She did not browse and drift. She got to
+      the last field and was stopped by something that had nothing to do with
+      wanting the order. Shopify files her as an abandoned checkout, and then,
+      by its own documented rules, leaves her out of the recovery email.
+    </p>
+
+    <div class="short-answer" id="short-answer">
+      <h2 id="h-the-short-answer">The short answer</h2>
+
+      <p>
+        A payment that fails at checkout usually does not create an order.
+        Shopify records the attempt as an abandoned checkout and lists each
+        attempt in that checkout's timeline.
+      </p>
+
+      <p>
+        But Shopify's own list of cases where the recovery email is not sent
+        includes exactly this one: a payment processing error occurred when the
+        customer tried to complete their checkout. The same list excludes
+        payments that Shopify Payments blocked as high risk.
+      </p>
+
+      <p>
+        So the abandonment with the most intent behind it is the one that gets
+        no follow-up. The working answer is to pull abandoned checkouts
+        yourself, read the decline message off the timeline, and send a reply
+        that matches the reason, because insufficient funds and a mistyped ZIP
+        are two completely different conversations.
+      </p>
+    </div>
+
+    <h2 id="h-shopifys-own-list-says-it-will-not-send">Shopify's own list says it will not send</h2>
+
+    <p>
+      Start with the mechanism, because it is more sympathetic than it looks.
+      A checkout counts as abandoned once it has been incomplete for more than
+      ten minutes after the customer gave their email. The automation then
+      sends after a delay you choose, to the online store and Buy Button
+      channels only.
+    </p>
+
+    <p>
+      And then there is the exclusion list. Shopify is upfront about it. The
+      recovery email is not sent when the customer completes a sale first,
+      when a payment processing error occurred as they tried to complete their
+      checkout, when you do not ship to their address, when they entered a
+      phone number instead of an email, when the products are no longer
+      available, when everything in the cart is free with no shipping fee, or
+      when Shopify Payments blocked the payment as high risk.
+    </p>
+
+    <p>
+      Read that second item again. Every other case on the list is a good
+      reason not to email: they already bought, you cannot ship it, there is
+      nothing to sell them, there is no address to send to. The payment
+      failure is the odd one out. Nothing about it says do not contact this
+      person. It says this person tried to give you money.
+    </p>
+
+    <p>
+      One caveat on wording, because precision matters here. Shopify's page
+      does not define whether every issuer decline counts as a payment
+      processing error, so the exact boundary is not something you can quote
+      with confidence. What merchants report is a good deal less ambiguous.
+    </p>
+
+    <h2 id="h-the-thread-that-has-been-open-since-2023">The thread that has been open since 2023</h2>
+
+    <p>
+      In August 2023 a merchant opened a community thread saying the automated
+      abandonment emails were not going out to customers who experience
+      payment failures of any kind, a card declined situation being the
+      obvious example, and that the automation was overlooking these
+      scenarios.
+    </p>
+
+    <p>
+      June 2024, a second merchant: customers whose card payments are declined
+      enter the abandoned checkout process but the email is not triggered, and
+      because they had not reattempted the payment, all those customers were
+      lost. August 2024, a third adds the detail that stings: you cannot
+      manually trigger the abandoned checkout flow for that particular
+      customer. October 2024, a fourth asks for a workaround. Nobody answers.
+      Four posts, fourteen months, no Shopify staff reply, no solution.
+    </p>
+
+    <p>
+      Meanwhile, the merchants who open a different thread, the ones asking
+      why their abandoned cart emails are not sending at all, get a prompt and
+      useful reply listing the reasons, including this sentence: if a payment
+      processing error occurred, then the email will not be sent. One of those
+      threads ran from August 2022 to August 2023, seven posts, with an
+      opening complaint that the automation had not sent for the last four
+      weeks and every status reading scheduled. It ends with no confirmed
+      cause.
+    </p>
+
+    <p>
+      So the behavior is known, the documentation is public, and the request
+      to do something about it has been sitting in the open for three years.
+      That is normally the shape of a problem worth automating around rather
+      than waiting out.
+    </p>
+
+    <h2 id="h-the-reason-is-in-the-timeline-and-nowhere-else">The reason is in the timeline, and nowhere else</h2>
+
+    <p>
+      Here is the part most merchants never find. Each time a customer tries
+      to pay, a payment event is written into the timeline of the abandoned
+      checkout. Orders, then Abandoned checkouts, open the checkout, expand
+      the event, read the message.
+    </p>
+
+    <p>
+      The messages are specific and they are commercially different from each
+      other. The card was declined by the payment processor. Card was
+      declined. The 3-D Secure authentication failed. Blocked due to high risk
+      of fraud. Inventory has run out. Plus the small mechanical ones: a card
+      number in the wrong format, a CVV that did not match, a ZIP that did not
+      match.
+    </p>
+
+    <p>
+      Treating those as one bucket is the mistake. Inventory has run out is a
+      merchandising problem and a retry link is actively insulting. A failed
+      3-D Secure check means the customer's bank asked for a confirmation they
+      did not finish, which almost always works second time and needs nothing
+      but a nudge and an explanation. A mismatched ZIP is a typo you can fix
+      in one sentence. Insufficient funds is the only one where the honest
+      answer is to wait a few days.
+    </p>
+
+    <p>
+      Two things to know before you go looking. A checkout is only considered
+      abandoned after more than ten minutes of being incomplete, so an attempt
+      from the last few minutes may not show up there yet. And a card decline
+      is the issuing bank refusing the transaction, which is why the timeline
+      tells you what happened and never why. The bank makes that call, not
+      Shopify, and it does not explain itself.
+    </p>
+
+    <h2 id="h-the-api-knows-every-decline-code-for-orders-you-never-got">The API knows every decline code, for orders you never got</h2>
+
+    <p>
+      If you plan to build this, the first instinct is to query it. That
+      instinct runs into a wall quickly.
+    </p>
+
+    <p>
+      The <code>AbandonedCheckout</code> object holds the recovery URL, the
+      customer, both addresses, the line items, discount codes, custom
+      attributes, the note, the totals and tax lines, and the created, updated
+      and completed timestamps. There is no payment field on it. No
+      transaction, no gateway, no decline reason, nothing about the attempt at
+      all.
+    </p>
+
+    <p>
+      The <code>Abandonment</code> object, which is what Shopify Flow hands
+      you, adds the marketing side and no more: <code>emailState</code> with
+      three values, NOT_SENT, SCHEDULED and SENT, plus
+      <code>emailSentAt</code>, <code>daysSinceLastAbandonmentEmail</code>,
+      <code>hoursSinceLastAbandonedCheckout</code>,
+      <code>inventoryAvailable</code>,
+      <code>customerHasNoOrderSinceAbandonment</code>, and flags for whether
+      the visit came from the online store, the Shop app or Shop Pay. Useful
+      for bookkeeping. Silent on payments.
+    </p>
+
+    <p>
+      Now the irony. Shopify models payment declines in considerable detail,
+      one step too late. An <code>OrderTransaction</code> carries a status of
+      SUCCESS, FAILURE, ERROR, PENDING, AWAITING_RESPONSE or UNKNOWN, and an
+      <code>errorCode</code> described as a standardized error code
+      independent of the payment provider. There are 51 of those codes, and
+      they are exactly the vocabulary this job needs: CARD_DECLINED,
+      INSUFFICIENT_FUNDS, EXPIRED_CARD, INCORRECT_CVC, INCORRECT_ZIP,
+      AUTHENTICATION_REQUIRED, CARD_TESTING, RETRY_DECLINED, CALL_ISSUER for
+      when the issuer declined and the customer should contact them, and
+      DO_NOT_HONOR for when the issuer declined without giving a reason.
+    </p>
+
+    <p>
+      And that object represents a payment transaction associated with an
+      order. The decline you are trying to recover is the reason no order
+      exists. So the structured, machine-readable reason is available for
+      every payment that worked, and a line of human prose in a timeline is
+      what you get for the ones that did not.
+    </p>
+
+    <p>
+      The <code>abandonedCheckouts</code> query is still where you start. It
+      needs read_orders plus the abandoned checkout permission, and it filters
+      by recovery state, email state, status and dates, which is enough to
+      pull the set and then go read the timelines. One date worth noting if an
+      app will be doing this for you: from 1 December 2026 for public apps and
+      1 January 2027 for custom apps, the recovery URL requires approval for all
+      four protected customer fields, and partial approval is not enough. Sort
+      the data access before you build on it.
+    </p>
+
+    <h2 id="h-what-this-leak-is-worth">What this leak is worth</h2>
+
+    <p>
+      Nobody can give you an industry number for this that means anything,
+      because it depends entirely on your payment mix, your markets and your
+      average order value. What you can do is read your own.
+    </p>
+
+    <p>
+      A merchant posting in May 2025 about a Shop Pay store put it plainly:
+      more than half of their checkouts failed that day, about a fifth of them
+      on insufficient funds, and the rest just failed. Whatever the real split
+      is on your store, the arithmetic is the same shape. Take last month's
+      abandoned checkouts, open the ones with a payment event, count them,
+      multiply by your average order value, and then subtract nothing at all,
+      because none of them received an email.
+    </p>
+
+    <p>
+      There is also a deadline on the evidence. Abandoned checkouts older than
+      three months are deleted automatically, and the record, the recovery
+      link and the timeline message go together. A decline you never looked at
+      is not sitting in a backlog you can work later. It is gone in ninety
+      days, and so is the proof of how much it cost.
+    </p>
+
+    <h2 id="h-what-flow-can-do-and-where-it-stops">What Flow can do, and where it stops</h2>
+
+    <p>
+      Flow does have a Customer abandons checkout trigger, and it is better
+      than it sounds in one respect: card testing and bot checkout attempts do
+      not create abandoned checkouts, so the junk stays out of your queue
+      without you filtering for it. The default template sends an email ten
+      hours after a customer reaches checkout and does not order, and by
+      default it sends to customers subscribed to marketing.
+    </p>
+
+    <p>
+      Two walls, though. The actions documented on that trigger are adding and
+      removing customer tags, removing or updating a customer metafield, and
+      updating the customer note. And no trigger in Flow's list fires on a
+      failed or declined checkout payment. The payment-shaped triggers are
+      order transaction created, tender transaction created, payment schedule
+      is due, dispute created, refund created, and subscription billing
+      attempt failure, which is subscription billing and nothing else. The
+      webhooks agree: the checkout topics are described only as occurring
+      whenever a checkout is created, updated or deleted.
+    </p>
+
+    <p>
+      Which leaves Flow doing the bookkeeping. It can tag the customer, and
+      through <code>emailState</code> it can tell you whether an abandonment
+      was emailed, scheduled or skipped. That is genuinely worth having,
+      because it is how you separate the abandonments the automation handled
+      from the ones it quietly excluded. Reading the reason and writing the
+      right reply has to happen somewhere else.
+    </p>
+
+    <p>
+      One decision to make deliberately rather than by default: Shopify's
+      template sends to customers subscribed to marketing. A message about a
+      purchase somebody just attempted is a different kind of message from a
+      promotion, and where you are allowed to send it depends on your
+      jurisdiction and on what your consent record actually says. Decide that
+      with whoever owns it, and write the rule down, rather than inheriting a
+      default that was built for a newsletter.
+    </p>
+
+    <h2 id="h-the-playbook-worth-building-this-week">The playbook worth building this week</h2>
+
+    <p>
+      Seven steps. The first two are retrieval, the third is the one that
+      earns the money, and the last four are the loop.
+    </p>
+
+    <pre id="playbook"><code><span class="c"># trigger</span>
+<span class="k">On</span> checkout abandoned
+after a failed payment
+
+<span class="c"># steps</span>
+1. <span class="k">Separate</span> the declines
+   from the browsers
+2. <span class="k">Read</span> the reason off the
+   timeline
+3. <span class="k">Match</span> the reason to the
+   fix
+4. <span class="k">Send</span> the message the
+   reason earns
+5. <span class="k">Make</span> the retry one tap
+6. <span class="k">Escalate</span> the orders
+   worth a call
+7. <span class="k">Count</span> the declines you
+   recovered
+</code></pre>
+
+    <p>
+      <strong>Separate the declines from the browsers.</strong> Pull abandoned
+      checkouts on a schedule and split them in two: the ones whose timeline
+      carries a payment event, and everything else. Those two groups want
+      different messages, different timing and different reporting, and most
+      stores have never looked at them apart. Do this first and the rest of
+      the playbook has a queue to work on.
+    </p>
+
+    <p>
+      <strong>Read the reason off the timeline.</strong> It is prose, not a
+      code, and it is worded differently by each gateway, so this is parsing
+      rather than a lookup. Record what you read against the checkout, because
+      the reason is the only thing that makes the next step possible and it
+      disappears with the checkout in ninety days.
+    </p>
+
+    <p>
+      <strong>Match the reason to the fix.</strong> Five buckets cover almost
+      everything. A bank refusal with no detail. Insufficient funds. A details
+      mismatch, meaning the ZIP, the CVV or the card number. A failed bank
+      confirmation step. And not a payment problem at all, which is where
+      inventory has run out lands. Each bucket gets its own message and its
+      own timing, decided once, up front, by a person.
+    </p>
+
+    <p>
+      <strong>Send the message the reason earns.</strong> This is where one
+      generic nudge throws away the work. A details mismatch wants a single
+      line naming the field to check. A failed confirmation wants a plain
+      explanation of what their bank asked for. Insufficient funds wants no
+      urgency and no discount tonight, and a quiet return in a few days. An
+      out of stock line wants an apology and an alternative, never a link back
+      to a thing you cannot sell.
+    </p>
+
+    <p>
+      <strong>Make the retry one tap.</strong> The recovery URL restores the
+      cart, the addresses and the shipping choice. Use it. Asking somebody who
+      has already filled in a checkout once to do the whole thing again is how
+      you lose the ones you just worked to reach.
+    </p>
+
+    <p>
+      <strong>Escalate the orders worth a call.</strong> Above whatever
+      threshold matters in your business, a declined checkout deserves a
+      person. High value orders fail on card limits and bank fraud holds more
+      often than small ones, and those are the exact cases a human solves in
+      four minutes and an email never solves at all.
+    </p>
+
+    <p>
+      <strong>Count the declines you recovered.</strong> Declines seen,
+      messages sent, orders completed afterwards, revenue recovered, split by
+      reason bucket. Without it you cannot tell whether the insufficient funds
+      message is worth sending, and that is the one most likely to be noise.
+    </p>
+
+    <h2 id="h-where-ai-earns-its-place">Where AI earns its place</h2>
+
+    <p>
+      The mechanical half of this is ordinary engineering: a scheduled query,
+      a filter, a template. The half that has never been worth building is the
+      judgment, and it sits in two places.
+    </p>
+
+    <p>
+      The first is the reading. The timeline message is a sentence written for
+      a human to glance at, phrased differently by every gateway, and
+      sometimes several of them on one checkout as the customer tried again. A
+      model reads those and tells you which bucket this is, including the cases
+      a regular expression gets wrong, like a message that names fraud
+      screening rather than the issuer.
+    </p>
+
+    <p>
+      The second is the wording. The difference between a decent recovery
+      message and a bad one is almost entirely whether it speaks to the actual
+      reason. There is also a judgment about repetition: one decline and four
+      declines on the same card are not the same customer, and the fourth is
+      sometimes a signal to stop rather than a sales opportunity.
+    </p>
+
+    <p>
+      The limits are worth stating plainly, because this is a payments
+      problem and payments problems have hard edges. No automation can make
+      an issuer approve a card. None can tell you why the bank said no,
+      because the bank does not say. None can recover an attempt Shopify never
+      filed, which includes the card testing and bot attempts that never
+      become abandoned checkouts in the first place. And the question of
+      whether a decline ever justifies a discount should stay with a person,
+      because somebody whose card was refused has already decided to buy and
+      paying them to decide again is a strange way to spend margin.
+    </p>
+
+    <h2 id="h-do-this-before-you-close-the-laptop">Do this before you close the laptop</h2>
+
+    <p>
+      Three things, about twenty minutes, nothing to install.
+    </p>
+
+    <p>
+      Open Orders, then Abandoned checkouts, and take the five most recent.
+      Expand the timeline on each one and count how many carry a payment
+      event. That number out of five is the share of your abandonment
+      reporting that is not abandonment at all.
+    </p>
+
+    <p>
+      For those, check what left your store afterwards. If the email column
+      reads scheduled or not sent on a checkout where somebody typed a card
+      number, you have found the leak and the evidence on the same screen.
+    </p>
+
+    <p>
+      Then do the arithmetic once. Declines with a payment event last month,
+      times your average order value. Write the number down. It is the budget
+      for fixing this, and in most stores that run any volume it is larger
+      than the thing people are arguing about in the marketing meeting.
+    </p>
+
+    <div class="callout">
+      <span class="callout-mark">&#9670; READING</span>
+      <span>
+        Two companion pieces if this one landed: <a
+        href="how-to-catch-shopify-payments-with-no-order.html">the payment
+        that never became an order</a>, on the opposite failure where the money
+        goes through and no order appears, and <a
+        href="how-to-set-up-an-abandoned-cart-email-sequence-on-shopify.html">the
+        abandoned cart that gets one email</a>, on the recovery sequence
+        Shopify does send and where it runs out.
+      </span>
+    </div>
+
+    <p>
+      If you have a version of this story, the Black Friday hour where half
+      the checkouts failed, the customer who emailed to ask why their card
+      would not work, the abandoned checkout report you stopped trusting, the
+      inbox is open: <code>field-notes@dugong.live</code>. We are collecting
+      case studies for the next issue.
+    </p>
+
+  </div>
+
+  <div class="article-end">
+    <div class="article-end-tags">
+      <span class="tag tag-research">research</span>
+      <span class="tag tag-essay">essay</span>
+    </div>
+    <span class="article-end-share">share &middot; copy link &middot; &#10022;</span>
+  </div>
+
+</article>
+<section class="faq" aria-labelledby="faq-heading">
+  <div class="section-head">
+    <span class="section-eyebrow" id="faq-heading">&#9670; COMMON QUESTIONS</span>
+    <span class="section-rule"></span>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item" id="faq-1">
+      <h2 class="faq-q">Does Shopify send an abandoned cart email when the payment is declined?</h2>
+      <p class="faq-a" id="faq-1-answer">No, and it is documented rather than broken. Shopify's own list of cases where the recovery email is not sent includes a payment processing error occurring when the customer tried to complete their checkout, alongside the customer completing a sale first, a shipping address you do not ship to, a checkout where only a phone number was entered, products that are no longer available, an order that is entirely free with no shipping fee, and a payment Shopify Payments blocked as high risk. The page does not spell out whether every issuer decline counts as a payment processing error, so treat the exact boundary as unconfirmed. What merchants report is consistent. A thread opened in August 2023 and still being answered in October 2024, four posts, no Shopify staff reply and no solution, says the emails are not going out to customers who experience payment failures of any kind. One merchant in June 2024 added that those customers had not reattempted the payment, so they were all lost, and another in August 2024 pointed out that you cannot manually trigger the abandoned checkout flow for a single customer. If you want these people contacted, you have to do it yourself.</p>
+    </div>
+    <div class="faq-item" id="faq-2">
+      <h2 class="faq-q">Where can I see why a Shopify checkout payment failed?</h2>
+      <p class="faq-a" id="faq-2-answer">In the abandoned checkout's timeline. A payment that fails at checkout usually does not create an order; the attempt is recorded as an abandoned checkout instead, and each attempt is listed in that checkout's timeline. Go to Orders, then Abandoned checkouts, open the customer's checkout, expand the payment event and read the message. The wording you will see includes the card was declined by the payment processor, card was declined, the 3-D Secure authentication failed, blocked due to high risk of fraud and inventory has run out, plus card number format and CVV or ZIP errors. Two caveats worth knowing before you go looking. A checkout is only considered abandoned after it has been incomplete for more than ten minutes, so an attempt from the last few minutes may not be listed there yet. And a card decline is the issuing bank rejecting the transaction, which is why the message tells you what happened and never why: the bank makes that decision, not Shopify.</p>
+    </div>
+    <div class="faq-item" id="faq-3">
+      <h2 class="faq-q">Can I get a Shopify checkout's decline reason from the API?</h2>
+      <p class="faq-a" id="faq-3-answer">Not from the abandoned checkout. The AbandonedCheckout object carries the recovery URL, the customer, the billing and shipping addresses, line items, discount codes, custom attributes, the note, the totals and tax lines, and the created, updated and completed timestamps. There is no payment field, no transaction, no gateway and no decline reason. The Abandonment object that Shopify Flow hands you is the same story with marketing fields bolted on: emailState, whose three values are NOT_SENT, SCHEDULED and SENT, plus emailSentAt, daysSinceLastAbandonmentEmail, hoursSinceLastAbandonedCheckout, inventoryAvailable, customerHasNoOrderSinceAbandonment, and flags for whether the visit came from the online store, the Shop app or Shop Pay. Shopify does model declines in detail, one step too late. OrderTransaction carries a status of SUCCESS, FAILURE, ERROR, PENDING, AWAITING_RESPONSE or UNKNOWN and an errorCode described as a standardized error code independent of the payment provider, with 51 values including CARD_DECLINED, INSUFFICIENT_FUNDS, EXPIRED_CARD, INCORRECT_CVC, INCORRECT_ZIP, CALL_ISSUER and DO_NOT_HONOR. That object represents a payment transaction associated with an order, which is exactly the thing the decline stopped from existing. So the structured reason exists for the payments that worked, and a line of prose exists for the ones that did not.</p>
+    </div>
+    <div class="faq-item" id="faq-4">
+      <h2 class="faq-q">Can Shopify Flow react to a declined payment at checkout?</h2>
+      <p class="faq-a" id="faq-4-answer">Not to the decline itself. Flow has a Customer abandons checkout trigger, and the API objects it exposes are Customer and Abandonment, neither of which carries a payment attempt. The actions documented on that trigger are adding and removing customer tags, removing or updating a customer metafield, and updating the customer note. Nothing in the trigger list fires on a failed or declined checkout payment either: the payment-shaped triggers are order transaction created, tender transaction created, payment schedule is due, dispute created, refund created, and subscription billing attempt failure, which covers subscription billing and nothing else. The webhook side matches. The checkout topics are described only as occurring whenever a checkout is created, updated or deleted, with no mention of payment status. What Flow genuinely helps with is bookkeeping: it can tag the customer, and through emailState it can tell you whether Shopify emailed that abandonment or not, which is how you separate the ones the automation handled from the ones it skipped. Reading the reason and writing the right reply has to happen somewhere else.</p>
+    </div>
+    <div class="faq-item" id="faq-5">
+      <h2 class="faq-q">How long do I have to recover a declined Shopify checkout?</h2>
+      <p class="faq-a" id="faq-5-answer">Technically ninety days, commercially a few hours. Abandoned checkouts older than three months are deleted automatically, which takes the record, the recovery link and the timeline message with them, so a backlog nobody has looked at cannot be worked later. The useful window is far shorter than that. Shopify's own abandoned checkout automation sends ten hours after the customer reaches checkout without ordering, and ten hours is tuned for someone who wandered off, not for someone whose bank refused a card while they were holding it. Insufficient funds is the one reason with a natural delay built in, because the answer may honestly be different after payday, so it earns a second attempt days later rather than minutes. Everything else is best answered the same hour, while the customer still remembers trying: a mistyped billing ZIP, a bank confirmation step they did not finish, an expired card they can replace in thirty seconds. Waiting ten hours on those converts a fixable typo into a lost sale.</p>
+    </div>
+    <div class="faq-item" id="faq-6">
+      <h2 class="faq-q">Can AI recover Shopify checkouts that failed on a card decline?</h2>
+      <p class="faq-a" id="faq-6-answer">Most of it, and the honest version is clear about the rest. An agent can query abandoned checkouts on a schedule, pull out the ones carrying a payment event, read the timeline message, which is prose written for a human and worded differently by each gateway, and map it to a cause. Then it writes what that cause earns: wait and retry for insufficient funds, one line about the billing ZIP for an address mismatch, a plain explanation of the bank confirmation step for a 3-D Secure failure, and an apology with an alternative rather than a retry link when the real reason was that inventory ran out. It can count repeat attempts, which is what separates a customer having a bad evening from a pattern worth a second look. What it cannot do: make an issuer approve a card, tell you why the bank declined, because the bank does not say, or recover an attempt Shopify never filed, which includes the card testing and bot attempts that do not create abandoned checkouts at all. The discount question should stay with a person, because a decline is not by itself a reason to pay someone to buy from you.</p>
+    </div>
+  </div>
+</section>
+
+<section class="related" aria-labelledby="related-heading">
+  <div class="section-head">
+    <span class="section-eyebrow" id="related-heading">&#9670; READ NEXT</span>
+    <span class="section-rule"></span>
+  </div>
+  <div class="related-grid">
+<a href="how-to-catch-shopify-payments-with-no-order.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">9&nbsp;min</span>
+        </div>
+        <h3 class="card-title">The payment that never became an order</h3>
+        <p class="card-dek">
+          Shopify files the checkout as abandoned while the money settles in your gateway. The AI playbook that reconciles both sides daily.
+        </p>
+        <div class="card-foot">
+          <span class="card-date">NOV&nbsp;18</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+<a href="how-to-set-up-an-abandoned-cart-email-sequence-on-shopify.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">9&nbsp;min</span>
+        </div>
+        <h3 class="card-title">The abandoned cart that gets one email</h3>
+        <p class="card-dek">
+          Shopify sends one generic abandoned checkout email and stops: no sequence, no personalization, often no contact saved. The AI playbook that recovers more carts.
+        </p>
+        <div class="card-foot">
+          <span class="card-date">JUN&nbsp;14</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+<a href="how-to-stop-card-testing-attacks-on-shopify.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">9&nbsp;min</span>
+        </div>
+        <h3 class="card-title">The card-testing attack that floods your store overnight</h3>
+        <p class="card-dek">
+          Bots run stolen cards through your Shopify checkout in tiny overnight orders and you eat the fees. The AI playbook that spots the attack and shuts it down.
+        </p>
+        <div class="card-foot">
+          <span class="card-date">JUL&nbsp;1</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <span class="brand-mark big"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3C7 3 3 7 3 12s4 9 9 9 9-4 9-9"></path><path d="M12 3c2 3 3 6 3 9s-1 6-3 9"></path><path d="M3 12h18"></path></svg></span>
+      <span class="foot-tag">field&nbsp;notes from the dugong research desk</span>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <span class="foot-h">read</span>
+        <a href="index.html#latest">Latest</a>
+        <a href="index.html#essays">Essays</a>
+        <a href="index.html#post-mortems">Post-mortems</a>
+        <a href="index.html#interviews">Interviews</a>
+      </div>
+      <div>
+        <span class="foot-h">product</span>
+        <a href="https://dugong.live">Dugong</a>
+        <a href="https://dugong.live/#pricing">Pricing</a>
+        <a href="https://dugong.live">AI Engine</a>
+        <a href="https://dugong.live">Docs</a>
+      </div>
+      <div>
+        <span class="foot-h">company</span>
+        <a href="https://dugong.live">About</a>
+        <a href="https://dugong.live">Careers</a>
+        <a href="https://dugong.live">Privacy</a>
+        <a href="/feed.xml">RSS</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span>&copy; 2026 Dugong AI Inc.</span>
+    <span>Set in Hanken Grotesk &amp; Inter. Made on a slow afternoon.</span>
+  </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  });
+}, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+document.querySelectorAll(".card, .section-head, .article-body p, .article-body h2, .article-body pre, .article-body .callout, .article-body blockquote")
+  .forEach((el) => { el.classList.add("reveal"); io.observe(el); });
+</script>
+</body>
+</html>

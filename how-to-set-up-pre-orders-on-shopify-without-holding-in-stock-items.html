@@ -139,7 +139,7 @@
           "@id": "https://www.wikidata.org/wiki/Q962928",
           "name": "Backorder",
           "sameAs": [
-            "https://en.wikipedia.org/wiki/Backorder",
+            "https://en.wikipedia.org/wiki/Stockout",
             "https://www.wikidata.org/wiki/Q962928"
           ]
         }
@@ -180,7 +180,16 @@
           "@type": "WebPage",
           "@id": "https://help.shopify.com/en/manual/shopify-flow",
           "name": "Shopify Help Center | Shopify Flow",
-          "url": "https://help.shopify.com/en/manual/shopify-flow"
+          "url": "https://help.shopify.com/en/manual/shopify-flow",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
         }
       ],
       "hasPart": [
@@ -402,7 +411,9 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;450;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;450;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;450;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;450;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" /></noscript>
 <style>
 /* =========================================================
    DUGONG FIELD NOTES - matches dugong.live
@@ -515,6 +526,15 @@ em { font-style: italic; }
   background: rgba(246,246,241,.72);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
+}
+/* QA 2026-11-29: the frosted nav is rgba(246,246,241,.72) and leans entirely on
+   backdrop-filter to keep the article text scrolling beneath it unreadable. Rendered
+   at 390px with backdrop-filter disabled, that text runs straight through the wordmark
+   and the three nav links. Without the blur there is nothing for the transparency to do,
+   so the fallback paints the panel solid in the page's own sand. It is a no-op on every
+   browser that applies the blur, and was rendered at 390px to confirm both halves. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav { background: #f6f6f1; }
 }
 .brand { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--display); font-weight: 800; min-width: 0; }
 .brand-mark {
@@ -724,15 +744,20 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 
 /* QA 2026-10-21: the ticker's 12px floor, like the micro-label floor below,
    had been scoped to phones and left the marquee at 11px everywhere else. */
-@media (min-width: 561px) and (max-width: 1024px) {
+@media (min-width: 561px) {
   .ticker { font-size: 12px; letter-spacing: 0.13em; }
 }
 
 /* QA 2026-10-11: 12px legibility floor for micro-labels.
    QA 2026-10-21: raised from 560px to 1024px. Scoped to phones, the floor
    left every tablet rendering the tags at 10.24px and the card dates at
-   11.2px. */
-@media (max-width: 1024px) {
+   11.2px.
+   QA 2026-11-23: the width condition removed. Above 1024px the same rule was
+   still absent, so every rendered page painted 417 to 473 elements below 12px
+   at 1280 - the tags at 10.24px and the card dates at 11.2px, exactly the two
+   sizes the 10-21 note names. A legibility floor is not a layout rule and has
+   no width at which it stops applying. */
+@media all {
   .tag { font-size: 12px; letter-spacing: 0.05em; }
   .post-meta { font-size: 12px; }
   .post-read { font-size: 12px; }
@@ -1316,6 +1341,157 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
     <span class="section-rule"></span>
   </div>
   <div class="related-grid">
+<a href="how-to-catch-shopify-order-edits-that-never-restock-the-item.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">12&nbsp;min</span>
+        </div>
+        <h3 class="card-title">The unit you took off the order and never got back</h3>
+        <p class="card-dek">
+          In the Shopify admin a removed line item restocks by default. Through the order editing API the same removal defaults to no restock. The AI playbook that checks the shelf after every edit.
+        </p>
+        <div class="card-foot">
+          <span class="card-date">DEC&nbsp;4</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
+<a href="how-to-recover-shopify-checkouts-where-the-payment-was-declined.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">11&nbsp;min</span>
+        </div>
+        <h3 class="card-title">The customer who tried to pay and never heard back</h3>
+        <p class="card-dek">
+          A declined card is the one abandonment where the customer had already decided to buy, and Shopify's own list says the recovery email will not be sent. The AI playbook that asks again.
+        </p>
+        <div class="card-foot">
+          <span class="card-date">NOV&nbsp;29</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
+<a href="how-to-ship-shopify-orders-by-requested-delivery-date.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">11&nbsp;min</span>
+        </div>
+        <h3 class="card-title">The order you ship three weeks early</h3>
+        <p class="card-dek">
+          Shopify cannot collect a delivery date, cannot filter by one and cannot sort a queue by one, so dated orders ship in the order they arrived. The AI playbook that ships them by promise date.
+        </p>
+        <div class="card-foot">
+          <span class="card-date">NOV&nbsp;29</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
+<a href="how-to-stop-google-disapproving-your-shopify-products-when-you-run-a-sale.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">10&nbsp;min</span>
+        </div>
+        <h3 class="card-title">The sale that pulls your products off Google</h3>
+        <p class="card-dek">
+          Google crawls your product page and disapproves the product when it disagrees with your feed, and Shopify has no trigger, report or alert for any of it. The AI playbook that catches it first.
+        </p>
+        <div class="card-foot">
+          <span class="card-date">NOV&nbsp;26</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
+<a href="how-to-refund-to-store-credit-on-shopify-instead-of-cash.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">9&nbsp;min</span>
+        </div>
+        <h3 class="card-title">The refund you pay in cash when credit would do</h3>
+        <p class="card-dek">
+          Shopify will refund to store credit, but nothing decides when it should, nothing sets an expiry and no Flow action can issue it. The AI playbook that keeps the money in the store.
+        </p>
+        <div class="card-foot">
+          <span class="card-date">NOV&nbsp;25</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
+<a href="how-to-verify-cod-orders-on-shopify.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">8&nbsp;min</span>
+        </div>
+        <h3 class="card-title">The COD parcel that comes back unopened</h3>
+        <p class="card-dek">
+          Fraud analysis works on card orders, so a COD order lands with no score, no verification and no hold. You find out at the door, and pay freight both ways. The AI playbook that checks the buyer before the van leaves.
+        </p>
+        <div class="card-foot">
+          <span class="card-date">NOV&nbsp;24</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
+<a href="how-to-rebalance-shopify-inventory-between-locations.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">8&nbsp;min</span>
+        </div>
+        <h3 class="card-title">The stock sitting in the wrong warehouse</h3>
+        <p class="card-dek">
+          Shopify counts stock at every location and compares locations nowhere. One shop starves, another sits on six months of cover, and no report says so. The AI playbook that finds the gap and moves the units.
+        </p>
+        <div class="card-foot">
+          <span class="card-date">NOV&nbsp;23</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+  <details class="related-more">
+    <summary>99 more dispatches in the archive</summary>
+    <div class="related-grid">
+<a href="how-to-enforce-credit-limits-on-shopify-b2b-orders.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">8&nbsp;min</span>
+        </div>
+        <h3 class="card-title">The wholesale account that keeps ordering</h3>
+        <p class="card-dek">
+          Net 30 says when one invoice is due. Nothing in Shopify says how much a company may owe you at once, and there is no field for it. The AI playbook that holds the order before the goods leave.
+        </p>
+        <div class="card-foot">
+          <span class="card-date">NOV&nbsp;22</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
 <a href="how-to-find-shopify-products-not-in-any-collection.html" class="card">
       <div class="card-body">
         <div class="post-meta">
@@ -1435,13 +1611,6 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
       </div>
     </a>
 
-
-
-
-  </div>
-  <details class="related-more">
-    <summary>91 more dispatches in the archive</summary>
-    <div class="related-grid">
 <a href="how-to-fix-shopify-flow-emails-that-never-send.html" class="card">
       <div class="card-body">
         <div class="post-meta">

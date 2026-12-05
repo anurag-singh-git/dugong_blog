@@ -68,8 +68,25 @@ async function shoot(browser, dir, page, width, tag) {
     if (document.documentElement) put();
     else document.addEventListener('readystatechange', put, { once: true });
   }, FREEZE);
+  // The site links a fonts.googleapis.com stylesheet. Left unrouted, every
+  // page waits on a host the sandbox may not reach: a 2026-11-22 control run
+  // logged 71 refused connections and did not finish. Fulfil the request from
+  // a local @font-face sheet when one is named, abort it otherwise, and never
+  // wait on the network either way.
+  const fontCss = process.env.RENDER_DIFF_FONT_CSS;
+  await ctx.route('**fonts.googleapis.com/**', (r) => (fontCss
+    ? r.fulfill({ status: 200, contentType: 'text/css', body: fs.readFileSync(fontCss, 'utf8') })
+    : r.abort()));
+  await ctx.route('**fonts.gstatic.com/**', (r) => r.abort());
+  // 2026-11-29: the 82 redirect stubs carry <meta http-equiv="refresh"> to the
+  // live domain. Left unrouted, Chromium follows every one of them, the
+  // container's egress proxy refuses the connection, and each stub stalls
+  // until the navigation times out. The stub's own markup is what is being
+  // compared, never the page it points at. Proved harmless by a full control
+  // run with the route in place: 404 page-widths, 404 identical.
+  await ctx.route('**blog.dugong.live/**', (r) => r.abort());
   const pg = await ctx.newPage();
-  await pg.goto('file://' + path.join(dir, page), { waitUntil: 'load' });
+  await pg.goto('file://' + path.join(dir, page), { waitUntil: 'load', timeout: 15000 });
   await pg.addStyleTag({ content: FREEZE });
   await pg.waitForTimeout(500);
   const result = await pg.evaluate(probe);

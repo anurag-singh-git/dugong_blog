@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Shopify order automation guides | Dugong</title>
-<meta name="description" content="Playbooks for the order lifecycle on Shopify: tagging, editing, duplicates, cancellations, capacity caps, payments with no order and confirmations that never send." />
+<meta name="description" content="Playbooks for the order lifecycle on Shopify: declined payments, tagging, editing, duplicates, cancellations, capacity caps and confirmations that never send." />
 <link rel="canonical" href="https://blog.dugong.live/shopify-order-management-automation.html" />
 <meta name="author" content="Priya Singh" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -19,7 +19,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Dugong Field Notes" />
 <meta property="og:title" content="Shopify order management automation" />
-<meta property="og:description" content="Playbooks for the order lifecycle on Shopify: tagging, editing, duplicates, cancellations, capacity caps, payments with no order and confirmations that never send." />
+<meta property="og:description" content="Playbooks for the order lifecycle on Shopify: declined payments, tagging, editing, duplicates, cancellations, capacity caps and confirmations that never send." />
 <meta property="og:url" content="https://blog.dugong.live/shopify-order-management-automation.html" />
 <meta property="og:image" content="https://blog.dugong.live/og-image.png" />
 <meta property="og:image:width" content="1200" />
@@ -30,13 +30,15 @@
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Shopify order management automation" />
-<meta name="twitter:description" content="Playbooks for the order lifecycle on Shopify: tagging, editing, duplicates, cancellations, capacity caps, payments with no order and confirmations that never send." />
+<meta name="twitter:description" content="Playbooks for the order lifecycle on Shopify: declined payments, tagging, editing, duplicates, cancellations, capacity caps and confirmations that never send." />
 <meta name="twitter:image" content="https://blog.dugong.live/og-image.png" />
 <meta name="twitter:image:alt" content="Dugong Field Notes banner: &ldquo;Workflows, thought through.&rdquo; Field notes on AI-native workflow automation, agents, and the playbooks that run modern teams. blog.dugong.live" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;450;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;450;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;450;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;450;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" /></noscript>
 
 <script type="application/ld+json">
 {
@@ -48,7 +50,7 @@
       "url": "https://blog.dugong.live/shopify-order-management-automation.html",
       "name": "Shopify order management automation",
       "headline": "Shopify order management automation",
-      "description": "Playbooks for the order lifecycle on Shopify: tagging, editing, duplicates, cancellations, capacity caps, payments with no order and confirmations that never send.",
+      "description": "Playbooks for the order lifecycle on Shopify: declined payments, tagging, editing, duplicates, cancellations, capacity caps and confirmations that never send.",
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://blog.dugong.live/#blog",
@@ -120,7 +122,7 @@
         }
       ],
       "inLanguage": "en",
-      "dateModified": "2026-11-18",
+      "dateModified": "2026-11-29",
       "mainEntity": {
         "@id": "https://blog.dugong.live/shopify-order-management-automation.html#list"
       },
@@ -150,13 +152,22 @@
       "@type": "ItemList",
       "@id": "https://blog.dugong.live/shopify-order-management-automation.html#list",
       "name": "Shopify order management automation",
-      "description": "Playbooks for the order lifecycle on Shopify: tagging, editing, duplicates, cancellations, capacity caps, payments with no order and confirmations that never send.",
-      "numberOfItems": 18,
+      "description": "Playbooks for the order lifecycle on Shopify: declined payments, tagging, editing, duplicates, cancellations, capacity caps and confirmations that never send.",
+      "numberOfItems": 19,
       "itemListOrder": "https://schema.org/ItemListOrderDescending",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
+          "url": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html",
+          "name": "How to recover Shopify checkouts where the payment was declined",
+          "item": {
+            "@id": "https://blog.dugong.live/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html#article"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
           "url": "https://blog.dugong.live/how-to-catch-shopify-payments-with-no-order.html",
           "name": "How to catch the Shopify payments that never became an order",
           "item": {
@@ -165,7 +176,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 2,
+          "position": 3,
           "url": "https://blog.dugong.live/how-to-stop-shipping-shopify-orders-with-payment-pending.html",
           "name": "How to stop shipping Shopify orders that say Payment pending",
           "item": {
@@ -174,7 +185,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 3,
+          "position": 4,
           "url": "https://blog.dugong.live/how-to-stop-taking-shopify-orders-when-you-hit-your-daily-capacity.html",
           "name": "How to stop taking Shopify orders when you hit your daily capacity",
           "item": {
@@ -183,7 +194,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 5,
           "url": "https://blog.dugong.live/how-to-catch-shopify-flow-workflows-that-fail-silently.html",
           "name": "How to catch Shopify Flow workflows that fail silently",
           "item": {
@@ -192,7 +203,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 5,
+          "position": 6,
           "url": "https://blog.dugong.live/how-to-fix-order-confirmation-emails-not-sending-on-shopify.html",
           "name": "How to fix order confirmation emails not sending on Shopify",
           "item": {
@@ -201,7 +212,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 6,
+          "position": 7,
           "url": "https://blog.dugong.live/how-to-stop-cancelled-orders-showing-as-unfulfilled-on-shopify.html",
           "name": "How to stop cancelled orders showing as unfulfilled on Shopify",
           "item": {
@@ -210,7 +221,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 7,
+          "position": 8,
           "url": "https://blog.dugong.live/how-to-automatically-follow-up-on-unpaid-draft-orders-on-shopify.html",
           "name": "How to automatically follow up on unpaid draft orders on Shopify",
           "item": {
@@ -219,7 +230,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 8,
+          "position": 9,
           "url": "https://blog.dugong.live/how-to-automatically-capture-payments-on-shopify.html",
           "name": "How to automatically capture payments on Shopify",
           "item": {
@@ -228,7 +239,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 9,
+          "position": 10,
           "url": "https://blog.dugong.live/how-to-let-customers-cancel-their-own-orders-on-shopify.html",
           "name": "How to let customers cancel their own orders on Shopify",
           "item": {
@@ -237,7 +248,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 10,
+          "position": 11,
           "url": "https://blog.dugong.live/how-to-catch-and-cancel-duplicate-orders-on-shopify.html",
           "name": "How to catch and cancel duplicate orders on Shopify automatically",
           "item": {
@@ -246,7 +257,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 11,
+          "position": 12,
           "url": "https://blog.dugong.live/how-to-limit-purchase-quantity-per-customer-on-shopify.html",
           "name": "How to limit purchase quantity per customer on Shopify",
           "item": {
@@ -255,7 +266,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 12,
+          "position": 13,
           "url": "https://blog.dugong.live/how-to-automatically-send-invoices-on-shopify.html",
           "name": "How to automatically send invoices to Shopify customers",
           "item": {
@@ -264,7 +275,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 13,
+          "position": 14,
           "url": "https://blog.dugong.live/how-to-set-a-minimum-order-amount-on-shopify.html",
           "name": "How to set a minimum order amount on Shopify",
           "item": {
@@ -273,7 +284,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 14,
+          "position": 15,
           "url": "https://blog.dugong.live/how-to-combine-multiple-orders-from-the-same-customer-on-shopify.html",
           "name": "How to combine multiple orders from the same customer on Shopify",
           "item": {
@@ -282,7 +293,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 15,
+          "position": 16,
           "url": "https://blog.dugong.live/how-to-automatically-cancel-unpaid-orders-on-shopify.html",
           "name": "How to automatically cancel unpaid orders on Shopify",
           "item": {
@@ -291,7 +302,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 16,
+          "position": 17,
           "url": "https://blog.dugong.live/how-to-automatically-tag-orders-on-shopify.html",
           "name": "How to automatically tag orders on Shopify",
           "item": {
@@ -300,7 +311,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 17,
+          "position": 18,
           "url": "https://blog.dugong.live/how-to-edit-a-shopify-order-after-its-been-placed.html",
           "name": "How to edit a Shopify order after it's been placed",
           "item": {
@@ -309,7 +320,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 18,
+          "position": 19,
           "url": "https://blog.dugong.live/best-shopify-automations-to-set-up.html",
           "name": "The best Shopify automations to set up",
           "item": {
@@ -435,6 +446,15 @@ em { font-style: italic; }
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
 }
+/* QA 2026-11-29: the frosted nav is rgba(246,246,241,.72) and leans entirely on
+   backdrop-filter to keep the article text scrolling beneath it unreadable. Rendered
+   at 390px with backdrop-filter disabled, that text runs straight through the wordmark
+   and the three nav links. Without the blur there is nothing for the transparency to do,
+   so the fallback paints the panel solid in the page's own sand. It is a no-op on every
+   browser that applies the blur, and was rendered at 390px to confirm both halves. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav { background: #f6f6f1; }
+}
 .brand { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--display); font-weight: 800; min-width: 0; }
 .brand-mark {
   width: 26px; height: 26px; border-radius: 8px; background: #11110e;
@@ -489,6 +509,7 @@ em { font-style: italic; }
   font-size: clamp(2.8rem, 7vw, 5.4rem);
   line-height: 1.0; letter-spacing: -0.035em;
   color: var(--text); margin-bottom: 1.75rem;
+  overflow-wrap: break-word;
 }
 /* QA 2026-10-18: the absolutely positioned bar sat under the descenders
    instead of through the word. Same gradient treatment as .article-title em. */
@@ -607,7 +628,7 @@ a.card:hover .card-title, .card[data-nav]:hover .card-title { color: var(--lime-
 .card-art-1 { background: radial-gradient(circle at 30% 40%, rgba(198,254,30,.4), transparent 55%), linear-gradient(135deg, var(--surface-2), var(--bg)); }
 .card-art-2 { background: radial-gradient(circle at 70% 60%, rgba(198,31,147,.14), transparent 55%), linear-gradient(135deg, var(--surface-2), var(--bg)); }
 .art-glyph { font-size: 3rem; position: relative; z-index: 1; filter: drop-shadow(0 6px 16px rgba(15,15,12,.18)); }
-.art-coord { position: absolute; bottom: 12px; left: 12px; font-family: var(--mono); font-size: 0.65rem; color: var(--text-faint); letter-spacing: 0.05em; }
+.art-coord { position: absolute; bottom: 12px; left: 12px; right: 12px; font-family: var(--mono); font-size: 0.65rem; color: var(--text-faint); letter-spacing: 0.05em; }
 
 .card-body { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
 .card-title { font-family: var(--display); font-weight: 700; font-size: 1.35rem; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); margin-bottom: 0.7rem; transition: color 0.25s; }
@@ -751,6 +772,7 @@ a.card:hover .card-title, .card[data-nav]:hover .card-title { color: var(--lime-
 
 /* ---- CTA band (to dugong.live) - mirrors the site's final card ---- */
 .hero-cta { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 3rem; }
+.hero-cta .btn { white-space: normal; }
 .cta-band { position: relative; z-index: 2; max-width: var(--maxw); margin: clamp(2.5rem,6vw,4.5rem) auto; padding: 0 var(--gutter); }
 .cta-band-inner {
   display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
@@ -822,15 +844,20 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 
 /* QA 2026-10-21: the ticker's 12px floor, like the micro-label floor below,
    had been scoped to phones and left the marquee at 11px everywhere else. */
-@media (min-width: 561px) and (max-width: 1024px) {
+@media (min-width: 561px) {
   .ticker { font-size: 12px; letter-spacing: 0.13em; }
 }
 
 /* QA 2026-10-11: 12px legibility floor for micro-labels.
    QA 2026-10-21: raised from 560px to 1024px. Scoped to phones, the floor
    left every tablet rendering the tags at 10.24px and the card dates at
-   11.2px. */
-@media (max-width: 1024px) {
+   11.2px.
+   QA 2026-11-23: the width condition removed. Above 1024px the same rule was
+   still absent, so every rendered page painted 417 to 473 elements below 12px
+   at 1280 - the tags at 10.24px and the card dates at 11.2px, exactly the two
+   sizes the 10-21 note names. A legibility floor is not a layout rule and has
+   no width at which it stops applying. */
+@media all {
   .tag { font-size: 12px; letter-spacing: 0.05em; }
   .post-meta { font-size: 12px; }
   .post-read { font-size: 12px; }
@@ -977,13 +1004,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 
   <div class="article-meta">
 <span class="tag tag-research">topic guide</span>
-<span style="color: var(--cream-dim);">18 DISPATCHES</span>
-<span class="meta-pair"><span style="color: rgba(15,15,12,.45);" aria-hidden="true">&middot;</span><span style="color: var(--cream-dim);">MAY 28 &rarr; NOV 18 2026</span></span>
+<span style="color: var(--cream-dim);">19 DISPATCHES</span>
+<span class="meta-pair"><span style="color: rgba(15,15,12,.45);" aria-hidden="true">&middot;</span><span style="color: var(--cream-dim);">MAY 28 &rarr; NOV 29 2026</span></span>
 </div>
 
   <h1 class="article-title">Shopify order management automation</h1>
 
-  <p class="article-dek">Playbooks for the order lifecycle on Shopify: tagging, editing, duplicates, cancellations, capacity caps, payments with no order and confirmations that never send.</p>
+  <p class="article-dek">Playbooks for the order lifecycle on Shopify: declined payments, tagging, editing, duplicates, cancellations, capacity caps and confirmations that never send.</p>
 
   <p class="article-dek" style="font-size: 0.95rem;">
     Every dispatch below is a single failure mode: what Shopify does natively, where it stops,
@@ -999,10 +1026,24 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 
 <section class="related" aria-labelledby="h-dispatches-in-this-guide">
   <div class="section-head">
-    <h2 class="section-eyebrow" id="h-dispatches-in-this-guide">&#9670; 18 DISPATCHES IN THIS GUIDE</h2>
+    <h2 class="section-eyebrow" id="h-dispatches-in-this-guide">&#9670; 19 DISPATCHES IN THIS GUIDE</h2>
     <span class="section-rule"></span>
   </div>
   <div class="related-grid hub-grid">
+<a href="how-to-recover-shopify-checkouts-where-the-payment-was-declined.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">11&nbsp;min</span>
+        </div>
+        <h3 class="card-title">How to recover Shopify checkouts where the payment was declined</h3>
+        <p class="card-dek">A declined card is the one abandonment where the customer had already decided to buy, and Shopify's own list says the recovery email will not be sent. The AI playbook that asks again.</p>
+        <div class="card-foot">
+          <span class="card-date">NOV 29</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
 <a href="how-to-catch-shopify-payments-with-no-order.html" class="card">
       <div class="card-body">
         <div class="post-meta">

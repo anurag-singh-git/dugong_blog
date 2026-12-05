@@ -97,6 +97,11 @@ reason it exists rather than a general-purpose linter:
 | every `FAQPage` and `HowTo` claims its article back through `isPartOf` | Added 2026-11-18. The article has claimed both through `hasPart` since 10-18 and neither claimed anything back, which is the edge the 11-04 pass wrote for `isPartOf` on the guides and the 10-18 pass wrote for `hasPart` here. A part that names no whole is liftable and unattributable at the same time |
 | every `FAQPage` and `HowTo` carries `inLanguage`, `author`, `publisher`, `about` and both dates, each agreeing with the article on the same page, and the `HowTo` an `image` | Added 2026-11-18. **Nothing in either node said who wrote it, who published it, when, in what language or about what.** A machine lifting one of the 499 answers or one of the 657 playbook steps could name the page and nothing about its provenance. Every value is one the article on the same page already asserts, and every reference points at a node already defined in the same `@graph` (`#priya-singh`, `#organization`, `#primaryimage`, and the Wikidata IRIs the 11-17 pass made the entities' own `@id`s), so nothing new is published and a disagreement can only be a drift. `inLanguage` was the proof that this drifts: 94 of the 95 `HowTo` nodes carried it and one did not, on a page nobody had touched in weeks. `about` is compared as an ordered list of `@id`s, so a part about something its own article is not about fails and the message names the position |
 | every reference a part node makes resolves to a node the site defines | Added 2026-11-18, with the row above. The resolution half needs the same care as the 11-04 `ListItem` check: a dict holding nothing but an `@id` is a reference, not a definition, so the part's own `about` refs cannot vouch for themselves and the article's full entity nodes are what has to define them |
+| no citation url is one the document itself says is not its address | Added 2026-11-22, and this is the first row in this table enforcing a fact a run cannot re-derive offline. The 11-21 pass made each citation's url its `@id`, so the url **is** the document's identity in this graph, and nothing had ever asked the documents whether it was their address. All **253 cited urls were fetched** and each `rel=canonical` read: every one answered 200, so nothing the site cites is dead, and **27 were not the address the document gives for itself**. help.shopify.com moved its inventory manual into `/manual/inventory-and-locations/` and 15 of its 87 citations stayed in the old tree, including **three urls that resolved to one document**, `Understanding inventory states`, one of them added that morning with dispatch Nº 147, and two that resolved to `Managing orders with deferred payments`. Four help-centre urls carried no `/en/` locale segment against 83 that do. On shopify.dev, 7 of 51: three `/2026-10/` and two `/unstable/` reference pages canonicalize to `/latest/`, the API index to `/latest`, one guide lost a path segment. On community.shopify.com, 4 of 91: three pre-migration Khoros `/c/<board>/<slug>/m-p/<id>` addresses, and one slug spelling `fulfill` where the thread's own says `fulfil`. One third-party url was **truncated mid-word**, `...automatically-affe`. 26 were corrected tree-wide, in the `<a href>` as well as the graph, because a citation is part of the prose; **one is kept non-canonical on purpose** and is the 11-21 lesson being obeyed rather than recorded, the pinned `2026-10` revision of `FulfillmentEventStatus` whose article links it with the anchor text "2026-10 Admin GraphQL". The evidence is `canonical-citations-2026-11-22.txt` beside this file, which is tracked, rather than in `_qa_tmp/`, which `.gitignore` excludes; the table of 26 is in the checker |
+| no two cited urls on one host end in the same path segment | Added 2026-11-22, with the row above, and it is the half of that finding that needs no network. Three urls for `Understanding inventory states` and two for `Managing orders with deferred payments` were each a different name on a different page, so `citation_url_two_names` and `citation_name_two_urls`, which settled the 11-21 contradictions, could not see either: **the mapping from name to url stayed one to one the whole time, and it was the mapping from url to document that was broken**. Three pairs remain and all three are intended, listed in `EXCEPTIONS` with a reason each: collection conditions beside Flow's condition reference, the metafields manual beside Flow's metafield concepts, and the pinned revision beside `latest` |
+| every cited document names its publisher | Added 2026-11-22. `publisher` appeared on **none of the 371 citation nodes**, while the article, the `FAQPage`, the `HowTo`, the `WebPage`, the `Blog`, the `WebSite` and all nine `CollectionPage` nodes have carried one since they were written. It was the one node type on the site that named a document and no publisher, and it is the fact an engine cannot derive from a url: **361 of the 371 references are the vendor's own manual** rather than third-party commentary. Those 361 carry the site's own node for Shopify, `Q7501150`, which 104 pages already assert, so no new IRI is published; the `@type` is `Organization` rather than the `Thing` the entity lists carry, because both are true of that item, `Organization` is the narrower, and schema.org's range for `publisher` admits only Organization or Person. The other 10, on nine third-party hosts, are **named and deliberately carry no `@id`**, because grounding one means minting an identifier and `wikidata.org` is still refused from a run: that is the 11-20 precedent, which grounded 13 of 31 `knowsAbout` entries and left 16 as text. `citation_publisher_unknown_id` and `citation_publisher_not_canonical` are what hold the line, so a later run cannot quietly invent one; `citation_publisher_host_two_publishers` and `citation_publisher_name_two_ids` are the two ways the mapping can contradict itself and are the 11-17 `entity_id_two_names` pair in a different property |
+| every citation name states its publication in the house `Publisher \| Title` form | Added 2026-11-22, with the row above, because the publisher is written twice on a citation and the name is the only one of the two that reaches a reader. The `- Sources:` line in the md rendition and in llms-full.txt renders the name and nothing else, so for the **15 references whose name carried a bare document title** the two renditions the site tells a model to read *instead of* the page said who published nothing at all. Five more used a colon instead of the house pipe, and all five arrived that morning with dispatch Nº 147, which is the same shape as the 11-20 `fulfilment` slip: a format the site has used 352 times, typed differently once, travelling into four renditions before anything read it. The eight spellings shopify.dev's names use for their publication are **left alone** and recorded in the report instead: that is editorial wording rather than a contradiction, and the `publisher` property now carries the organization unambiguously whatever the name says |
+| llms.txt's `Source citations:` paragraph is the one the checker owns | Added 2026-11-22, and it is a correction as much as a check. The 11-21 writer held its own copy of that paragraph and the 11-22 writer added two sentences to it, so **running the 11-21 writer afterwards reverted them without a word**: exactly the two-short-answer-writers defect of 10-31, in a different file, discovered by running both writers twice rather than once. The paragraph now lives in the checker as `LLMS_SOURCE_NOTE`, both writers import it, and the check compares llms.txt against it whole rather than searching it for a phrase. Same rule as `heading_slug` (11-02), `section_anchor_pairs` (11-19), `expertise_line` (11-20) and `sources_line` (11-21), and the first time that rule has been applied to a block of prose rather than a generated line |
 | every `## ` heading in a dispatch's md rendition and in its llms-full.txt segment carries the address the page already gives it, listed in order on a `Section anchors:` line | Added 2026-11-19. Since 11-02 every section heading inside an article has carried an `id`, so any passage of any dispatch can be cited instead of the whole 2,500-word page. The two renditions the site tells a model to read *instead of* the page held **876 `## ` headings between them and not one anchor**: no `#h-` string in any of the 98 md files or anywhere in llms-full.txt, while the FAQ answers beside them have carried a `Permalink:` line each since they were written. The line is generated from the page's own markup by `section_anchor_pairs`, which lives in this checker and is imported by the writer, so the page, the md and llms-full.txt cannot drift apart the way the two short-answer writers did. 765 of the 876 headings resolve by their own visible text; `Common questions` resolves to `#faq-heading`, the anchor its section's `aria-labelledby` has always named and the `url` the `FAQPage` node has carried since 11-18, and `Read next` to `#related-heading`. A heading that resolves to nothing fails as `section_heading_without_anchor` rather than being written with an invented address, and an anchor that is named but is not an `id` in the markup fails as `section_anchor_not_in_page` |
 | the rule llms.txt publishes for constructing a section anchor is the rule the site applies | Added 2026-11-19. llms.txt is the file a model reads first, and the only route it offered from a rendition to a section address was a prose construction rule: lowercase the heading's words, collapse non-alphanumeric runs to hyphens, prefix `h-`, drop rendered counts and list ordinals. **It did not say that apostrophes are dropped rather than hyphenated**, which `heading_slug` has done since 11-02 and documents in its own docstring, so the published rule turned "Why the usual fixes don't hold" into `#h-why-the-usual-fixes-don-t-hold` against a real `#h-why-the-usual-fixes-dont-hold`. 37 of the site's 766 section anchors contain an apostrophe, across 32 pages, so a model following the site's own instructions built a dead link roughly one time in twenty. A rule stated in prose cannot be executed, so what is checked is its worked examples: every `"heading" is `#anchor`` pair in the paragraph is resolved against `heading_slug` and against the markup, and the paragraph having no example at all is itself a failure. This is why the omission went seventeen days unnoticed: the one example the paragraph gave was correct |
 | every `CollectionPage` carries a `headline`, and it is the node's own `name` | Added 2026-11-19. The nine `CollectionPage` nodes are the eight topic guides and the question index. On all eight guides `headline` is present and is exactly the node's `name`; the question index carried none, so the one collection whose entire purpose is to be lifted question by question was the one with no headline. A property eight of nine siblings carry is a convention, and a convention nothing reads is the drift this file exists to catch |
@@ -114,6 +119,259 @@ reason it exists rather than a general-purpose linter:
 | every `citation` carries its own url as its `@id` (`citation_without_id`), no cited url is given two names (`citation_url_two_names`), no name cites two urls (`citation_name_two_urls`), no page cites one url twice (`citation_duplicated_in_list`), and every citation is a node that names a url (`citation_not_a_node`, `citation_without_url`) | Added 2026-11-21. The site cites **359 external documents across 99 dispatches** and identified none of them. Every entry was an anonymous `WebPage` holding a name string and a url, so Shopify's Flow manual, cited on **50 pages, was 50 unrelated nodes**, and `citation` was read by nothing in this file. Exactly the shape of the 398 anonymous entity nodes before 11-17, the 660 `ListItem` entries before 11-04 and the 94 dispatches with no page node before 11-16: the node exists, the identity does not. `@id` is the only property a consumer merges on and the IRI was already sitting in each node's own `url`, so no new address is published. Two contradictions had to be settled first, as `Order fulfillment` and `Pricing` did on 11-17: **nine urls were given two to four names each and one name was given two urls.** Before: 359 references, **246 urls under 256 names**, so the mapping from name to document was neither a function nor injective. After: 359 references, **246 names to 246 documents, one to one**. Unlike 11-17 these were verified against the documents themselves, because the citation hosts answer from a run while `wikidata.org` does not, and **the majority was wrong twice**: the Flow triggers page is "Triggers in Shopify Flow" on two pages against "Shopify Flow triggers" on four, and both names the site gave the order-status page were paraphrases of "How order statuses work". One url was corrected, `InventoryPurchaseOrderStatus.md`, which named the markdown rendering of a doc page against 57 of 58 citations naming the HTML page, and which no prose anywhere links |
 | every dispatch's md rendition and llms-full.txt segment carries the page's source list, verbatim (`md_without_sources`, `md_sources_mismatch`, `llms_full_without_sources`, `llms_full_sources_mismatch`), and llms.txt says so (`llms_without_source_note`) | Added 2026-11-21, with the row above. The HTML spent 359 nodes naming what each dispatch is built on and the two renditions the site *tells a model to read instead of the page* carried no structured list of them: **no `- Sources:` line in any of the 100 md files and none anywhere in llms-full.txt**, while both have carried `Entities:` since 11-17 and `Section anchors:` since 11-19. Worse than unstructured: **73 of the 359 cited urls, on 17 pages, appeared nowhere in their own md at all**, so for those dispatches a model reading the rendition could not see the sources even in prose. Each now carries a `Sources:` line generated from the page's own JSON-LD by `sources_line`, which lives in this checker and is imported by the writer, the `heading_slug` rule of 11-02 and the `expertise_line` rule of 11-20, in the house `Name (URL)` form separated by `; ` because a cited title may itself contain a comma and 23 of the 246 do. llms.txt gained a `Source citations:` line beside the `Entity identifiers:` line, because this is the same kind of fact: something the site has made identifiable, said once, where a model reads first |
 | a citation url that the page's own prose contradicts | Added 2026-11-21 as a lesson rather than a check, because it is the mistake this pass made. The first version of the writer resolved the one name-with-two-urls conflict by rewriting the pinned `2026-10` spelling of `FulfillmentEventStatus` to `latest`, on the house majority of 35 to 1, and that was **wrong**: the prose of `how-to-handle-return-to-sender-orders` links that url with the anchor text "2026-10 Admin GraphQL" and reasons about that pinned revision, so the rewrite would have left the article arguing about one document while its own structured data cited another. Caught by grepping the site for the old string after applying, reverted, and the conflict settled in the **name** instead: the pinned revision now says which revision it is. The lesson for a later run: **a citation is part of the prose, so check what the body links before changing what the graph cites.** The two-names and two-urls checks above are deliberately left as the only enforcement, because a prose-to-citation comparison would have to read anchor text and would fire on every citation a page names without linking |
+| every `Question` node's `name` and `acceptedAnswer.text` are the question and answer the page carries at the anchor that node addresses (`faqpage_anchor_text_mismatch`) | Added 2026-11-25 (QA pass). On `how-to-make-shopify-wholesale-customers-tax-exempt` the last two `Question` nodes wore each other's addresses: the node at `#faq-4` named the AI-verification question and carried its answer, and `#faq-4` on the page asks about tax charging. Each node was internally consistent, so `faq_question` and `faq_answer` passed, and both addressed a real anchor, so `question_anchor_not_in_page` passed. The 11-04 pass gave every `Question` the address of the markup it describes and **nothing has checked since that the address and the description belong to each other**, so an engine lifting `#faq-4` quoted one question and sent the reader to another. The question index, the md twin and llms-full all followed the page, which is the usual tell: when one rendition of four disagrees, it is the one nothing reads |
+| llms-full.txt's own `## ` headings, not only its `Section anchors:` header line (`llms_full_faq_label`, `llms_full_faq_question_level`) | Added 2026-11-25 (QA pass) and it is the largest finding of that pass. All 103 dispatch segments advertise `Common questions (...#faq-heading)` in their header, and **83 bodies headed that section something else**: 75 `## Frequently asked questions`, 8 `## FAQ`, against 20 correct, while the page and all 103 md twins say one thing. Nine also wrote each question as a bold run inside a paragraph rather than a `### ` heading, so the question stopped being a unit anything could address or lift. `section_anchor_pairs` builds the expected list from the **md** and compares it against llms-full's **header line**; neither side of that comparison is llms-full's body, which is how four spellings of one label survived in the file answer engines are pointed at. **A check that reads a file's index and never its contents will pass a file whose contents are wrong** |
+| every dispatch's `<h2>` sections appear, in order, in both its md twin and its llms-full segment (`rendition_section_headings`) | Added 2026-11-25 (QA pass). Found 5 divergences on 4 dispatches. Two segments head a section the page does not carry (`## Nine emails before ten`), one renames three and invents a fourth, and one **md twin drops an `<h2>` the page and llms-full both carry**, which matters more than it looks: `section_anchor_pairs` derives the advertised anchor list from the md, so a heading the md drops is a section of the page that no rendition gives an address to. The prose under all five was checked and is on the page, so nothing is stale; what differs is where the boundaries fall. All four dispatches sit in `EXCEPTIONS["rendition_section_structure"]` because *Nine emails before ten* reads like a section the page dropped rather than one llms-full invented, and that is a writer's call |
+| no literal `“` or `”` in any rendition (`curly_double_quote`) | Added 2026-11-25 (QA pass). One of 541 FAQ questions quoted an error string in curly glyphs and carried them into all six places it appears, against 1,125 straight-quoted phrases elsewhere and the one other quoted FAQ question, which writes `"` on the page, `\"` in its JSON-LD and `&quot;` in the question index. The brand tagline is the site's one deliberate curly string and is written `&ldquo;`/`&rdquo;` as entities on 98 pages, so the **literal** glyph is an unambiguous defect shape and the check costs nothing |
+| no rendition states a distance in time from the day it was written (`relative_date_claim`) | Added 2026-11-29 (QA pass). Dispatch Nº 153 shipped "That is two days away" about the 1 December 2026 protected-customer-data deadline. True for two days, false on every day after, and nothing could notice it: every other date claim on the site is absolute, so no check had ever read for a relative one. It had travelled into the md twin and llms-full.txt with the page, the 2026-11-04 shape again, except that this one rots on a timer rather than being wrong on arrival. The pattern is narrow on purpose. "this week", "last month" and "right now" are ordinary rhetoric here ("The workflow worth building this week" is a section heading on 90 dispatches) and reading those would cry wolf, per the `analyse` note. It reads only the shape that measures from the day of writing: "that is two days away", "three weeks from now", "as of today", "at the time of writing". Swept over the corpus when written: one hit, the one it was written for |
+
+| `itemListOrder` against the dates of the pages a list names (`itemlist_order_claim`) | Added 2026-11-29. Twelve `ItemList` nodes have declared a sort order since they were written and no check had read one. All ten that list whole pages are correct, the eight guides and the two author archives, newest first. The check holds a list of pages and deliberately does not read the two that index anchors inside pages: the question index carries 547 items at `<page>.html#faq-N` over 104 distinct pages, and a host page's `datePublished` is not the sort key of a list of sections within it. A list that mixes the two shapes is refused rather than passed in silence |
+| every `speakable` `cssSelector` names an element on its own page (`speakable_selector_unresolved`, `speakable_selector_unsupported`) | Added 2026-11-29. `speakable` is the field that tells a voice assistant and an answer engine which parts of the page to read out, and it is the one GEO field on this site with no visible rendition: a selector that matches nothing is not a degraded answer, it is no answer, and nothing on the page would show it. All 105 resolve today. `short_answer_not_speakable`, added earlier, reads only the `.short-answer` entry of the three; this reads all of them, and fails loudly on a selector that is not a single class rather than skipping what it cannot evaluate |
+| a declared `ImageObject` `width`/`height` is the file's own (`image_object_dims`) | Added 2026-11-29. 223 width/height pairs across the site, all correct: `og-image.png` is 1200x630 and `apple-touch-icon.png` is 180x180. A social card is laid out from the stated numbers before the bytes arrive, so a stated pair the file contradicts is a broken card everywhere the page is shared. The nodes are nested rather than top-level, at `image`, `publisher/logo` and one per `blogPost` on the homepage, so the check walks the graph instead of reading `@graph[]` |
+| the Google Fonts stylesheet does not block first paint (`font_css_blocking`, `font_css_pattern`) | Added 2026-11-29 (second pass), with the fix. The site loads **no images and no stylesheet of its own**, all CSS being inline, so this one third-party `<link>` was the whole of its render-blocking cost: every page's first paint waited on a round trip to `fonts.googleapis.com` and nothing else. Measured in the container with the font response delayed 2000ms, first contentful paint was 2172ms on `index.html` against **172ms** for the non-blocking triple, 2104 against 112 on a dispatch, 2036 against 40 on `404.html`, and the sheet applies in both. `render-diff.js` reports pixels and visible text identical at 1280 and 390 on 23 pages, and every body element's geometry and paint identical; its DOM and geom channels differ only by the two head elements the fix adds. Enforced here rather than left in a template because **each publishing run types the whole `<head>` as a literal inside its own throwaway builder** (`_qa_tmp/build-nNNN.py` uses the template page only for the tail after the first JSON-LD block), so a fix to 120 pages reaches tomorrow's dispatch only if the checker makes it |
+| `article:published_time` and `article:modified_time` against the graph and the sitemap (`article_time_claim`) | Added 2026-11-29 (second pass). 107 pages each state their two dates a third time in `<meta property="article:*_time">`, beside the `datePublished`/`dateModified` the 10-16 check pins and the sitemap `lastmod` it pins them against. **Nothing had read either meta tag**: `article:published_time` appeared in the file only inside three date-ordering helpers, and `article:modified_time` not at all. All 107 pairs agree today. The failure this forecloses is the 10-16 one in a rendition nobody was watching: a run that updates content and the graph but not the meta tags leaves the field LinkedIn and several answer engines read stating the old day |
+| `article:author` and `meta name=author` against the `BlogPosting` author (`article_author_claim`) | Added 2026-11-29 (second pass). The author's name is written three times in the head and the graph and no check compared them. 107 and 119 pages respectively, all agreeing with the author node today. Resolves an author given by `@id` through the graph rather than only reading inline `name`, because that is how the site writes it on some pages |
+| `og:locale`, `<html lang>` and every `inLanguage` in the graph (`og_locale_claim`) | Added 2026-11-29 (second pass). 119 `og:locale`, 202 `<html lang>` and 545 `inLanguage` instances, all `en`, none of them ever read. A page that states two languages is a page an answer engine may file under the wrong one, so the check also fails a graph stating more than one `inLanguage` value, which no page does today |
+| `og:image:width`/`height` against the PNG, and the two image alt channels against each other (`og_image_meta_dims`, `image_alt_channel_mismatch`) | Added 2026-11-29 (second pass). The 11-29 `image_object_dims` row above reads the **JSON-LD** dimensions; these are the **meta** ones, separate markup that nothing read, on 119 pages. Same argument: a card is laid out from the stated numbers before the bytes arrive. `og:image:alt` and `twitter:image:alt` are identical on all 119 pairs and are now held so, including the case where one is present and the other is not |
+| `keywords`, in the two renditions that are one writer's output (`keywords_rendition_divergence`, `keywords_missing`, `keywords_empty_entry`, `keywords_duplicate_within_page`, `keywords_shared_between_pages`) | Added 2026-11-29 (second pass). Keywords exist in **three** renditions and no check had read any of them: the `<meta name="keywords">` tag on 119 pages, the `BlogPosting` `keywords` on 107, and the md twin's `- Keywords:` line on 107. The only mention in this file excluded them from the hyphen-spelling sweep, for a good reason that is not this one. The md and the JSON-LD agree **exactly on all 107**, so they are locked to each other. The meta tag **does not**: it diverges on 86 pages, and on 35 of those it is not even a superset. Which list is authoritative is an editorial question and is in the 11-29-2 report, so what is enforced here is only what holds whatever the answer: a list exists, says something, carries no empty phrase from a stray comma, repeats nothing, and is not another page's list |
+| the copyright year is not behind the current year (`copyright_year_stale`) | Added 2026-12-04. The footer notice on 119 of 120 rendered pages (`404.html` has no footer) and `<copyright>` in `feed.xml`. True on arrival, false at 00:00 on 2027-01-01 on every page at once, and no publishing run goes back over a footer. The footer year is the current-year convention on this site, not the year of first publication: every page says 2026 whatever month it shipped in. **The first version of this check read only 46 of the 119 pages**, because the notice is written in two spellings, a literal `©` on 46 and `&copy;` on 73, both rendering identically; a plant on a literal page fired and the check looked finished. Both spellings and the two numeric entity forms are read now. A range (`© 2024-2026`) is read by its last year, and a year ahead of the current one is left alone |
+| the masthead's volume year is not behind the current year (`masthead_year_stale`) | Added 2026-12-04. `◆ FIELD NOTES VOL. 04 · 2026`, on `index.html` twice because the ticker duplicates its track for the marquee loop. Only the year is read: the volume number is an editorial series label and nothing on the site says what increments it. Same rot date as the row above, and the two of them plus `ticker_month` are the whole of this class as far as a sweep of the corpus can find it |
+
+### A writer that is not idempotent fails on its second run, not its first
+
+2026-11-22: the publisher writer verified its own output by stripping the
+property it adds and comparing what was left against the bytes that were
+there, which is the guard that made it safe to run unattended. It stripped
+that property from **its own output only**, so the first run was correct and
+the second compared a publisher-less rebuild against an input that already
+carried one and died on every page. The llms.txt paragraph failed the same way
+from the other direction: two writers each held a copy, so the pass was
+correct whichever ran last and wrong whichever ran first.
+
+Both were found by running every writer **twice** on a scratch copy and
+reading the second run's output, which took one command and is now the last
+step before anything touches the live tree. The lesson for this file: a writer
+that reports "nothing, already installed" has been tested; one that has only
+ever been run once has not. Idempotence is a claim, and the second run is the
+only thing that checks it.
+
+| every dispatch's md rendition and llms-full.txt segment carries the page's `<pre id="playbook">` verbatim inside a closed fence (`playbook_rendition_mismatch`) | Added 2026-11-22 (QA pass), and it is the largest finding of that pass. The checker has read the visible `<pre>` since 10-18 to hold the `HowTo` steps to it and had **never read either rendition's copy of it**, and all three ways a rendition can lose the block were in the repository at once. One md file and one llms-full.txt segment **collapsed the steps onto a single line and put the closing ``` at the end of it**: a closing fence must be on its own line, so the fence never closed and **86 of that md file's 198 lines, 43%, rendered as one code block** - the remaining prose, the FAQ, Read next, the sources and the entity list. Two llms-full.txt segments carried **no fence markers at all**, so `# trigger` and `# steps` rendered as two H1 headings inside an article whose only H1 is its title, and in one of those the block was **also collapsed onto one line that ran into the paragraph after it**, so eight steps and *Step three is the one everyone skips* were one run-on paragraph. Their md twins were correct in both cases, which makes this the 11-20 feed.xml lesson a third time: a rendition that is built rather than copied drifts on its own. **A fence that does not close is invisible to every check that reads the text and obvious to every parser that renders it**, which is why no spelling, anchor, source or section check saw any of it |
+| every `.art-coord` label holds at least one ordinary space (`art_coord_unbreakable`) | Added 2026-11-22 (QA pass). The lead card's data line is written with a non-breaking space between every word, so the string cannot wrap and the card clips it: on 11-21 the reader was shown `PRODUCTS 1,482 . IN NO COLLECTION` with the number cut off at 320px. That pass relaxed one space **in that one label**, and the run that shipped Nº 147 the next morning wrote the next label exactly the same way, so the defect was back within eighteen hours. **A one-off repair to a string a daily run rewrites is not a repair.** The invariant is that the label can break somewhere. The same pass gave the rule `right: 12px`, so the box is bounded by the card rather than by the string: measured at nine widths, plain and under the WCAG 1.4.12 text-spacing override, that is 0 clipped and a symmetric 12px gutter where before it was clipped at 320 plain and at 320, 360, 375 **and 1024** under the override |
+| exactly one blank line before every `## ` heading in every md rendition and llms-full.txt segment (`rendition_heading_gap`) | Added 2026-11-22 (QA pass). `short_answer_tail`, added 10-31, guards the zero-blank-line direction, which is the one that changes what pandoc renders, and is blind to the other: **12 of 101 md files opened `## The short answer` on two blank lines where 89 used one, and 5 llms-full.txt segments did the same for `## Common questions` and `## Read next` where 96 used one.** CommonMark renders both identically, so nothing a reader sees moved, and it is still two scripts writing one block two ways, which is the 10-31 finding itself |
+
+| no entity address is one the two APIs say is not the concept's (`entity_address_not_canonical`) | Added 2026-11-23, and it is the 11-22 citation sweep applied to the other half of the graph. The 11-17 pass made each entity's Wikidata URI its own `@id`, which makes that IRI the concept's identity here, and **three reports in a row recorded the claim as unverifiable** because `wikidata.org` is refused by the egress proxy in both shells and by `WebFetch` as well. It is reachable from the Claude desktop browser pane, so all 111 items and all 110 Wikipedia targets were asked the 11-22 question: *is this your address?* **Nine said no, one in twelve, against one in nine for the 253 cited urls the day before.** Four Wikipedia URLs were redirects. Two ids were not the item's own identifier: `Q2516951` (Pricing) is a redirect to `Q2108466`, which means the contradiction the 11-17 pass settled by majority, six pages to one, **was settled onto the redirect** while the minority `Q2334719` turned out to be *legal case*; and `Q1972241` (Subscription business model) is an **empty item** with no label, no description and no sitelink in any language, which the site's own Wikipedia URL settles without an outside judgement at `Q322948`. Two named a Wikimedia **disambiguation page**, `Return to sender` and `Breakage`, which the 11-17 pass already treats as not an entity, and `Breakage` is **linked from the running prose** of the gift-card dispatch, so a reader following it landed on the disambiguation page. The worst was wrong twice: `Shipping label` carried `Q7498793`, which is **"Shirley Manson discography"**, beside a Wikipedia URL for an article that **does not exist**; it is now `Q117208324`, "label attached to a package during transport", and joins `wikidata_only_entity`. Eleven addresses corrected and one dead URL dropped, across the HTML, the md renditions, llms-full.txt and the one prose href, by one writer with a table of `asserted -> what the API said`, the shape `00-canonical-citation-urls.py` established. Every replacement is an IRI an API returned, so nothing is invented. Offline this table is the whole of what can be enforced; finding the next one needs the browser pane again |
+| every `knowsAbout` entry leads with a capital, and no expertise claim is written two ways (`knowsabout_entry_not_house_case`, `knowsabout_entry_two_spellings`) | Added 2026-11-23. The 11-20 pass grounded 13 of the 29 entries and left 16 as plain strings, and its own finding was that `inventory management` and `Inventory management` were two labels for one item with nothing saying so. **The text half kept exactly that drift and nothing has read it since**: `#organization` said `E-commerce operations` and `Returns and refunds` while `#priya-singh` said `e-commerce operations` and `returns and refunds`, both restated on `index.html` so the contradiction sat twice in one file, and her lowercase spellings reached **llms.txt's `Expertise:` line**, which is where a model reads what she knows. The entity loop of 11-17 cannot see any of it: it skips anything that is not a dict and then anything with no Wikidata URI, which is the 11-20 lesson again that a check reading the right file can still be blind to the defect in it. The house form is read off the corpus rather than chosen: all 13 grounded entries lead with a capital because they carry the site's canonical label, and 11 of the 15 bare ones do too. The four that did not are now `E-commerce operations`, `Returns and refunds`, `Payment fraud` and `No-code development`; no entry was added, removed, reworded or grounded. **The first version of the check shadowed this file's module-level `folded()` with a loop variable and raised `UnboundLocalError` 2,900 lines away**, in a check that had been passing for weeks, which is the 11-16 rule earning its place a second time: run the checker after installing, in the tree |
+| a bound prefix that reaches the reader as a free word (`prefix_space`) | Added 2026-11-23 (QA pass). `hyphen_space`, added 11-20, reads `pre- emptively`, where the hyphen is there and a space follows it, and is blind to the other half of the same defect: **the hyphen absent altogether**, so the compound reaches the reader as two words and no check in this file can see it. Nine on eight dispatches that day, every one carried into the md twin and llms-full.txt with the page and three of them into the JSON-LD as well: `pre emptively` and `pre filled` on the chargeback dispatch, `non event` twice, `non zero`, `non personalized`, `mid payment`, `mid transit`, `mid route`. The prefixes the pattern names are the ones that are **never an English word standing in front of a lowercase word**, which is what makes it safe to run with no dictionary; `macro` and `micro` are deliberately absent because both are ordinary nouns and *a help-desk macro can send a tracking link* is correct, and `de` is absent for *de minimis*. Keyword lists are excluded in every rendition: a keywords field carries search phrases as a shopper types them, and `shopify multi location inventory report` is a query, not prose, which was four of the six hits on the first run and all four correct. **The one defect it found that nothing else could see was a rendition drift**: `how-to-stop-your-shopify-inventory-changing-by-itself` writes `pre-sale count` four times in the page and twice in its own md, and the third md instance and the llms-full.txt segment wrote `pre sale`. The page was right and the two renditions an answer engine is pointed at were not, which is the 11-20 feed.xml lesson once more |
+| no card title names more than one dispatch (`card_title_two_targets`) | Added 2026-11-23 (QA pass). The site has enforced one name per **cited** document since 11-21 and enforced nothing at all on the names it gives **its own** dispatches. The card title *The reorder you always make too late* pointed at two different articles: 43 cards and the published tagline URL `/the-reorder-you-always-make-too-late.html` give it to `how-to-set-inventory-reorder-points`, and the transfers dispatch hung it on `how-to-stop-reordering-shopify-stock-you-already-have-on-order` in **all three** of its references, the prose link, the READING callout and the READ NEXT card, so a reader who knew the name landed on a different article. The card was self-contradicting as well: the wrong title sat above the other dispatch's dek. Settled by the stop-reordering dispatch's own callout, which calls the reorder-points piece by that name, and by the 82 tagline stubs, which are slugified taglines and so are the one published record of which name belongs to which document. Prose and callout now use *the reorder you already placed*, which two other pages already use for it, and the card uses the formal title its other 76 cards use. **Only the name-to-two-documents direction is enforced**, because it is wrong whichever document owns the name. The other direction is left to the report: 13 dispatches carry a second name in one to ten cards, and on four of them the tagline stub and the card grids disagree about which name is the name, which only a person can settle |
+| a dispatch's page node names the document the way the document does (`page_node_name_not_headline`), and no page-node name carries the browser-tab suffix (`node_name_with_site_suffix`) | Added 2026-11-24. The 11-16 pass gave all 94 dispatches a `WebPage` node and set its `name` from the page's `<title>`, which is capped at 60 characters for the search result and on this site is written as a short keyword form. On 94 of 102 the two strings are equal, so the defect was invisible; on **8 the page node named the document something the article, the visible `<h1>`, the `og:title`, the Markdown rendition and the feed all disagreed with**, `Fix Shopify orders stuck in progress` against `How to catch the Shopify orders stuck in progress that never ship`. Two nodes on one page naming one document two ways is the 10-25 length-claim drift and the 11-17 `node_definition_conflict` drift in the one field a consumer reads first. The second check is the same cause in its other shape: `aanya-rao.html` carried its `ProfilePage` name as its `<title>` verbatim, **`Aanya Rao, workflow automation research \| Dugong`**, while `priya-singh.html` carried the same name without the suffix, and 10-25 settled that the suffix belongs to the browser tab and never to a name rendered inside the page. Nine names aligned, every replacement a string the same page already asserts in its own `headline` or `og:title`, so nothing new is published |
+| every `ItemList` says what it collects (`itemlist_without_description`) | Added 2026-11-24. Nine of the twelve `ItemList` nodes carry a `description` and on all nine it is the page's own description verbatim, the same string as its `CollectionPage` description and its meta description, so the convention existed and **three lists sat outside it: the two author archives and the 529-question index**, which are the site's three largest. An `ItemList` is what an answer engine reads to decide what a collection is. Raised unchanged on the 11-16, 11-17, 11-20, 11-21, 11-22 and 11-23 reports, which is the argument for a check rather than a seventh mention: each description is now the string its own page already carried |
+| every count the question index writes about itself agrees with its own list (`question_index_count_claim`) | Added 2026-11-24, and it is the largest finding of this pass. The 10-24 pass added *every count a page writes next to a list it owns agrees with that list* and read the mastheads and the `N DISPATCHES IN THIS GUIDE` headings. **It never read a dek or a sentence of body prose**, so on `shopify-automation-questions.html` the masthead read `529 QUESTIONS . 101 DISPATCHES` and was right, while the dek said **88 Dugong field dispatches**, 13 short, and the body said it *collects all 451 of them*, **78 questions short**, both since 10-24. The dek is not only visible prose: it is also that page's meta description, its `og:description`, its `twitter:description` and the `description` of both its `CollectionPage` and its `ItemList`, so one stale number was **the string a search result shows and the string an answer engine reads** for the one page on this site whose whole purpose is to index every question the archive answers. Both true values are read off the page's own list rather than chosen: the dispatch count from the distinct pages its `#faq-N` links reach, the question count from its own `ItemList`. The check is deliberately scoped to that page: `index.html`'s hero stat reads `148` over the label `dispatches published` against 102 dispatches, which is the issue number rather than a count of anything the site lists, and whether the number or the label is the thing to change is an editorial decision rather than a drift, so it is in the 11-24 report instead of being enforced either way |
+| a `headline` that is not the visible headline, recorded rather than enforced | 2026-11-24. A dispatch's `headline` is the visible `<h1>` with its `<em>` tail removed: the site writes 97 headlines with no emphasis at all, where `headline` equals the `<h1>` exactly, and 5 with an italic tail, where the md rendition carries both on its `# ` line and its `- Full headline on page:` line. On **4 of the 5 the relation is exact. On the fifth it is not**: `how-to-chase-overdue-shopify-b2b-invoices` carries `headline` *How to chase overdue Shopify B2B invoices by company*, and the words *by company* appear nowhere in its `<h1>`, which reads *How to chase overdue Shopify B2B invoices without emailing one order at a time*. This is the 10-18 shape, a structured field naming something the visible page does not say, except that the phrase is editorially grounded: the body argues *by company* 18 times and the name is apt. Changing the graph would drop a true keyword and changing the `<h1>` is editorial wording, which is the 11-21 lesson that a name a page's prose reasons about is not a mechanical substitution. Left for a person, in the report |
+
+### A legibility floor stops wherever its media query stops
+
+2026-11-23 (QA pass). The 10-21 note above the micro-label block says the
+floor "had been scoped to phones and left every tablet rendering the tags at
+10.24px and the card dates at 11.2px", and then raised the bound from 560px
+to 1024px, which left that sentence true one breakpoint up. Measured at 1280
+on the 11-22 tree: **26,063 elements across 114 rendered pages painting below
+12px**, 417 to 473 per page, and they are exactly the two sizes the 10-21 note
+names, the tags at 10.24px and the card metadata at 11.2px. The ticker block
+three rules above it had the same shape and the same history, raised from 560
+to 1024 by the same pass, and was the whole of the 816 that survived the first
+repair. Both now carry no upper bound: the micro-label block reads `@media
+all` and the ticker block `@media (min-width: 561px)`, with the phone block
+below 561px untouched. After: **0 elements below 12px at 320, 390, 768 and
+1280**. The 390px rendering is byte-identical, ticker 38px and header 93px and
+page height unchanged; at 1280 the ticker grows one pixel and a dispatch grows
+52px, with no overflow and no clipped text at any of the four widths, plain or
+under the WCAG 1.4.12 text-spacing override. **A legibility floor is not a
+layout rule and has no width at which it stops applying**, so the lesson for a
+later run is to read any repair phrased as "raised from X to Y" as a repair
+that has only moved the boundary.
+
+### What this pass left for a person
+
+2026-11-23 (QA pass). Four things were found, measured and deliberately not
+changed, because each needs an editorial decision rather than a rule:
+
+**Thirteen dispatches carry a second name.** `card_title_two_targets` above
+enforces only that no name points at two documents. On four of the thirteen
+the published tagline stub matches the **minority** card title, so the two
+published records disagree: `/the-sale-you-start-by-hand.html` against *The
+sale you have to start by hand* on 36 cards, `/the-tracking-number-you-paste-by-hand.html`
+against *paste in by hand* on 33,
+`/the-preorder-that-holds-your-order-hostage.html` against *The pre-order that holds your whole order hostage*
+on 34, and `/the-card-testing-attack-that-floods-your-store.html` against
+*...that floods your store overnight* on 37. Changing the cards changes what a
+reader sees; changing the stub changes a published URL. The other nine are
+single cards giving a formal title where the grid uses a tagline, or the
+reverse, mostly on `priya-singh.html`.
+
+**`preorder` against `pre-order`.** 173 hyphenated against 17 closed, both in
+running prose across many dispatches, so this is a house style question and
+not a defect. `prefix_space` cannot see it: the closed form is one word.
+
+**The byline separator reads at 3.03:1, and that is allowed.** The `·`
+between byline items is `rgba(15,15,12,.45)` on `#f6f6f1`, against the 4.5:1 a
+12 to 14px glyph would need, on 103 pages at every width and 383 instances at
+768px and above where the article meta row adds its own. It is **not** a
+violation: every one of those spans carries `aria-hidden="true"`, so it is the
+"pure decoration" 1.4.3 exempts and axe agrees, reporting none of them. Noted
+here because a contrast sweep written without reading the markup will report
+383 failures on a clean site, which is the 11-22 hero-opacity lesson in a
+different rule: **measure the thing, then check what the markup already says
+about it.**
+
+**134 paragraphs run past 140 words**, to a maximum of 304, and the longest
+sentence is 129 words. Both read as deliberate register: the long sentences
+are semicolon lists of the *the compiler fills in the rest: reading..., treating...*
+shape. Mean sentence length across 11,674 sentences is 19.9 words and the
+median is 17, which is unremarkable for the form.
+
+
+### The browser pane reaches hosts neither shell nor WebFetch can
+
+2026-11-23, and this is the fourth consecutive report to correct the
+reachability picture, so it is worth stating as a table rather than a
+sentence. Three tools, three different answers, for the same host:
+
+| host | `curl` in either shell | `WebFetch` | Claude desktop browser pane |
+|---|---|---|---|
+| the 253 citation hosts | 403 on the CONNECT | reaches | reaches |
+| `en.wikipedia.org` | 403 on the CONNECT | reaches | reaches |
+| `wikidata.org` | 403 on the CONNECT | **refused** | **reaches** |
+
+The 11-22 report had the first two rows right and concluded "it is the tool,
+not the host, that decides". That is correct and it was one tool short. The
+Wikidata half of the 11-17 grounding was recorded as unverifiable on 11-17,
+11-20, 11-21 and 11-22, and it was verifiable on all four days by a route
+nobody had tried.
+
+Two practical notes for a later run. `WebFetch` refuses a long url outright,
+`PROXY_REJECTED: url exceeds the maximum fetchable length`, which killed a
+50-title MediaWiki batch and a 10-title one as well; the browser pane has no
+such limit, so the API's own 50-value cap is the only thing to batch around,
+and 111 items took three requests. And the pane returns `api.php` JSON as the
+page text, so a read is a parse away from being usable.
+
+**The lesson for this file: a host recorded as unreachable is a claim about
+the tools that were tried, and it should name them.** One in twelve of the
+site's entity groundings was wrong for five weeks behind a blocked host that
+was not blocked.
+
+### A publishing run shipped a dispatch into the middle of this pass
+
+2026-11-23, 14:21 UTC, while this pass was applying. Dispatch Nº 148 arrived
+with the usual tree-wide rewrite: the hero masthead, the ticker, the tag
+cloud, the READ NEXT grids, the guide counts, `index.html`, `llms.txt`,
+`llms-full.txt`, `sitemap.xml` and `feed.xml`. **This is the collision the
+last three reports have each raised as a risk, happening.**
+
+It was survivable, and only by luck of ordering: the entity writer had already
+finished, the checker patch was already in the file, and the publishing run
+does not touch entity groundings, so nothing was reverted. The 11-16
+collision was not survivable and silently reverted a whole checker patch while
+leaving the site writers' output in place, which is how this file came to
+describe seven checks that did not exist.
+
+What made it detectable here was a count, not a diff: the checker read 115
+rendered pages and 102 dispatches where it had read 114 and 101 ninety minutes
+earlier. **A pass should re-run the checker at the end and compare its header
+line to the one it started with**, because a page count that moved mid-pass is
+the cheapest possible signal that something else is writing. The lock file in
+`_qa_tmp/` that three reports have now asked for would have prevented it
+outright, and `_qa_tmp/` is gitignored, so a lock there costs nothing.
+
+### render-diff.js must not wait on the network
+
+2026-11-22: the tool opened every page over `file://` with no request routing,
+so each page sat waiting on the `fonts.googleapis.com` stylesheet the site
+links. The egress proxy now refuses that host, and a control run over the 196
+pages did not finish inside two minutes, logging 71 refused connections. The
+tool now routes both font hosts: with `RENDER_DIFF_FONT_CSS` naming a local
+`@font-face` stylesheet the request is fulfilled from it and the diff is taken
+on the real faces, and without it the request is aborted at once so the run is
+deterministic on the fallback stack instead of waiting on a host it cannot
+reach. Navigation carries a 15s timeout for the same reason. **Pass
+`RENDER_DIFF_FONT_CSS` when a reflow that only happens on the real faces would
+matter**; without it both sides render on the fallback stack, which is sound
+for a diff and will not show such a reflow.
+
+### The site has three animation families, not two
+
+2026-11-22: the freeze recipe in the `render-diff.js` note above names
+`.ticker-track` and `.reveal`. `index.html` carries a third:
+`.view.active.home .hero > * { opacity: 0; animation: rise ... forwards }`.
+A freeze that stops animation without naming that family's resting state
+leaves all five hero elements **at opacity 0**, and a contrast sweep then
+reports the masthead, the headline, the lede and both buttons as failures
+with a ratio of exactly 1. Nine such findings were measured on 11-22 before
+the cause was found. `render-diff.js` is unaffected, because it compares two
+trees frozen the same way; any harness that measures one tree against a
+standard has to name all three.
+
+### Every harness that reads computed style needs the freeze, not just render-diff
+
+2026-11-24 (QA pass). The three-family note above is written as advice to a
+harness that "measures one tree against a standard". This is what it costs when
+that advice is read as being about `render-diff.js` rather than about measuring
+this site at all.
+
+An axe-core 4.14.1 sweep with **no freeze** reported `color-contrast` on
+**1,682 nodes across 44 pages**, all the same shape: `#64811e` on `#f6f6f1`,
+4.12:1 against the 4.5:1 that 19.2px normal-weight text needs. The ratio is
+arithmetically right and the colour is in no stylesheet on the site.
+Compositing `--lime-deep` (`#4f7000`, the editorial link colour) over the sand
+background at **alpha 0.874** produces it, solved the same from all three
+channels (`246-167a=100`, `246-134a=129`, `241-241a=30`). axe was reading every
+editorial link part-way through the `.reveal` transition and costing the ratio
+of a colour that exists for a fraction of a second. **The same sweep with the
+freeze injected through `addInitScript` reports 0 violations on all 116
+pages.** So a contrast sweep on this site has now produced three different
+false reports for three different reasons: 383 from not reading
+`aria-hidden`(11-23), 9 from freezing the hero at opacity 0 (11-22), and 1,682
+from not freezing at all. **Treat any contrast number on this site as wrong
+until the harness that produced it names all three families.**
+
+The same mistake has a second shape, found in the same pass. A WCAG 2.5.8
+target-size sweep run *while* the 1.4.12 text-spacing override was applied
+reported **515 targets under 24px**, every one the `Priya Singh` byline link at
+95x23: forcing `line-height: 1.5` on an inline anchor costs its box a pixel. At
+default styling the same sweep finds none, and default styling is where 2.5.8
+is assessed. **Two accessibility overrides composed together measure a page no
+user ever gets**, so apply one override per sweep and say which one in the
+result.
+
+### Snapshot only after the tree has held still
+
+2026-11-24 (QA pass). The 11-23 note above says a publishing run landed in the
+middle of that pass and cost it two aborted edits. It landed in the middle of
+this one too, and cost the whole snapshot: today's SEO/GEO pass and the Nº 149
+blog run wrote between 16:17 and 16:34 against a snapshot taken at 16:08, and
+rendered pages went 115 to 116, dispatches 102 to 103. **Every measurement
+taken before 16:17 was void** and all three rendered sweeps had to be run
+again, about 25 minutes of rendering. The 11-23 pass kept its numbers only
+because the run happened not to touch the pages it had measured.
+
+The counts-in-every-edit rule protects the *tree*. It does nothing for
+*measurements*, which is the other half, so: poll `md5sum index.html
+sitemap.xml feed.xml llms.txt` and the `*.html` count until they hold still for
+a couple of minutes, and snapshot after that. The daily run writes for about
+fifteen minutes and is quiet either side, so the wait is usually zero.
+
+### A writer whose replacement contains its search text appends twice
+
+2026-11-24 (QA pass). The 11-22 idempotence lesson above says a writer that has
+only ever been run once has not been tested. This pass produced a fresh
+instance with a nameable shape. The fix writer guarded each edit with `new in h
+and old not in h`, which is correct for an edit that *modifies* a rule and
+**can never be true** for one that *appends a sibling* rule, because there the
+old text is a prefix of the new one and survives the edit. The second run
+appended `.hero-cta .btn { white-space: normal; }` a second time. An explicit
+applied-marker per edit fixes it; three consecutive runs then report 16, 0, 0.
+**Any edit that adds a rule next to an existing one needs a marker, not a
+`new in h` test.**
 
 ### A fix that was measured and not shipped
 
@@ -128,6 +386,152 @@ every READ NEXT card. A correct version has to treat `.related` differently on
 a dispatch, where it is navigation, and on a topic guide, where it is the
 content. The lesson for this file: **render the output before believing a
 stylesheet improves it.** A print rule cannot be reasoned about from source.
+
+### A field with five renditions and no reader
+
+2026-11-29. `length_claim_divergence` has held since 10-24 that a dispatch's
+length agrees across all five places it is written: the two ticker spans, the
+JSON-LD `wordCount` and `timeRequired`, the byline `MIN READ` span, and the md
+twin's `- Word count:` and `N min read` lines. It is the strongest
+rendition-parity check in the file and **nothing in it counts the words in the
+article.** Five renditions of one number, mutually enforced, with no path from
+any of them to the prose they describe. That is the 11-26 lesson in its purest
+form: a check that compares summaries has verified summaries.
+
+This pass went looking for the counting convention and found it. The claim is
+the text of the page's `<article>` with `<pre>` and `<blockquote>` removed:
+on `how-to-automatically-add-a-free-gift-with-purchase-on-shopify` that is
+2,913 words against a stated 2,913, and it was found by removing every subset
+of the article's removable blocks and seeing which subset landed. Applied to
+all 105 dispatches that convention puts the median page **2 words** from its
+claim, which is what says the convention is the right one.
+
+**It is not, however, exact, and so no check shipped.** Two of 105 reproduce
+to the word; 18 land within 5; the tail runs to 179 words on
+`how-to-bulk-edit-product-prices-on-shopify` and -129 on
+`how-to-automatically-clear-dead-stock-on-shopify`. The residue is tokenizer
+difference, not drift: an inline `<em>` inside a word, an entity, a
+non-breaking space. Whichever tool wrote these numbers counted slightly
+differently from `str.split()`, and until that tool is identified **the tail
+cannot be separated from the noise**, so a page 179 words out cannot be called
+wrong and a band wide enough to pass all 105 would catch nothing. Per the rule
+above, a check relaxed to pass is worth nothing, and this one would have been.
+
+Two things for the next run. The convention is written down here so nobody
+re-derives it. And the honest statement of the gap is the one worth carrying:
+**five renditions agreeing is not one verified number, it is one number
+written five times.** The next step is not a wider band, it is finding the
+counter.
+
+### A lock with no heartbeat now costs a pass, not just luck
+
+2026-11-29. The 11-25 report asked for two things: the holder refreshes the
+lock's mtime on a timer, and a lock is released by the pass that wrote it.
+Neither is implemented. This pass opened the tree at 09:19 and found
+`_qa_tmp/.seo-pass.lock` reading `pass=qa-2026-11-29 status=running` with a
+start of 09:19:42 and an mtime of 09:20:04 that never moved again. The QA pass
+wrote nothing to the tree for the whole of this pass.
+
+Four reports have now recorded this collision and the first three were saved
+by luck. This one was not saved by luck, it was paid for: with no heartbeat
+there is nothing to measure, the standing rule is that a lock under an hour
+old means a pass is running, and so this pass **built and tested its work on a
+scratch copy and waited** rather than guess. That is the rule working as
+written, and it is also the rule's bill arriving. The heartbeat is no longer a
+tidiness item.
+
+### A fix to every page is reverted by the next publishing run unless the checker holds it
+
+2026-11-29 (second pass). `_qa_tmp/build-nNNN.py`, the throwaway builder each
+publishing run writes, names a `TEMPLATE` page and uses it for **the tail after
+the first JSON-LD block only**. The whole `<head>` is a literal inside the
+builder, retyped each run. So the shape of a head is not inherited from the
+tree by anything: a change applied to all 120 rendered pages is correct on all
+120 and absent from tomorrow's dispatch, and the site splits silently in a way
+no count notices.
+
+This is the general case of the 11-16 collision, where a checker patch was
+reverted while the site writers' output survived. The mechanism that makes a
+head-level change stick on this site is **an invariant, not an edit**: the next
+run's builder fails `seo-check.py` and has to match. Any later pass changing
+something in the head should install the check in the same pass, or expect to
+find its own work half-applied within a day.
+
+### A check that requires a pattern will report the pattern as the defect
+
+2026-11-29 (second pass). The non-blocking font triple ends in a `<noscript>`
+fallback, which is by construction a stylesheet link with no `media="print"` —
+exactly the shape `font_css_blocking` looks for. The first version of the check
+scanned the whole page and **fired on all 120 pages it had just been written to
+pass**, naming the fallback that makes the pattern correct.
+
+The 11-25 rule is to suspect the check before the plant when a plant does not
+fire, and the 11-29 one is that a check firing on something correct is fixed in
+what it *reads* rather than how strictly it reads it. This is the narrow case
+worth naming on its own: when a check requires a construct, the construct's own
+parts are inside its search space, so the search space has to be cut before the
+scan and not excused afterwards. The fix removes `<noscript>` regions from the
+page before looking for a blocking link, and the blocking scan is therefore
+about what a reader with JavaScript gets, which is what the check means.
+
+A second plant in the same run paid for the other half of this. A plant that
+emptied the meta keywords list by deleting its first phrase left the list
+reading `", scheduled price change, ..."` and **nothing fired**, because the
+check dropped empty entries before counting them. The plant was badly built and
+the check had a real blind spot behind it: a stray or trailing comma is a
+malformed list that every count in the check would have reported as fine. 0 of
+the 333 keyword lists on the site carry one today, and `keywords_empty_entry`
+now holds that.
+
+### A claim can be true when it is written and false on a date nobody schedules
+
+2026-12-04. The pass arrived with exactly one red invariant and nothing had
+broken: `ticker_month` went red because the month turned. November held 16
+dispatches, the homepage ticker said 16, and it had been false on every page
+view since 00:00 on 2026-12-01.
+
+That is a class and the checker held one member of it. A sweep for the rest
+found two more, both on every page, both unread by any of the then 162
+categories: the footer copyright year and the masthead's `VOL. NN · YYYY`
+label. Neither is wrong today. Both are wrong at midnight on 2027-01-01, on
+202 pages and in `feed.xml`, simultaneously, with no publishing run between
+them and the reader.
+
+The 11-25 lesson is that a field right everywhere it is checked is unread
+rather than verified. This is the sharper version: **a field can be right
+everywhere, read by nothing, and already scheduled to be wrong.** The test
+that finds this class is not a comparison between renditions, because every
+rendition agrees. It is a comparison against the calendar, which is the only
+thing in the system that moves on its own.
+
+Worth saying what this does not cover. These checks fire *after* the claim
+goes false, which on 2027-01-01 means a red checker on 202 pages until one sed
+runs. That is the `ticker_month` bargain and it is deliberate: the alternative
+is a check that predicts the rot date, and a check that fires early is a check
+that gets switched off.
+
+### A plant that does not fire has two explanations and the boring one is likelier
+
+2026-12-04. Four of eleven plants in this pass failed to fire and **three of
+them were the plant's fault, not the check's**. One `sed` targeted `◆ VOL. 04`
+when the span reads `◆ FIELD NOTES VOL. 04`. One targeted a `©` on `404.html`,
+which carries no footer at all. One targeted `&copy;` on a page that spells it
+`©`. Each was a no-op that reported PASS, and PASS after a plant reads exactly
+like a check with a hole in it.
+
+The 11-25 rule says to suspect the check before the plant. That rule was
+written for a plant that fired nothing while the defect was real, and it still
+holds there. The cheaper first move is to **assert the plant landed**: print
+the planted string back out of the file before running the checker. Two of the
+three no-ops here were visible in one `grep`.
+
+And the third was worth the detour. Chasing the `&copy;` no-op is what found
+that the copyright notice has two spellings on this site, 46 literal against
+73 as the entity, and that the check written minutes earlier read only the
+first group. It would have gone red on 46 pages on 2027-01-01 and stayed
+silent on the other 73, and that is **worse than not having the check, because a category
+that fires looks like a category that is reading everything.** A badly built
+plant is cheap to fix and sometimes pays for itself on the way.
 
 ### Deliberate exceptions
 
@@ -147,6 +551,47 @@ with a reason, and only after checking both APIs in both directions.
 Do not loosen the check. Either fix the page or add the page to the matching
 `EXCEPTIONS` entry with a comment saying why it is intended. A checker that
 has been relaxed to pass is worth nothing.
+
+## wikidata-entities-2026-11-23.txt
+
+Every entity the site is `about`, `mentions` or `knowsAbout`, asked of the
+Wikipedia and Wikidata APIs on 2026-11-23 through the Claude desktop browser
+pane, beside the address each concept gives for itself. 111 Wikidata items,
+1,173 references, 110 Wikipedia targets, 9 entities carrying an address that is
+not the concept's. It sits here rather than in `_qa_tmp/` for the same reason
+`canonical-citations-2026-11-22.txt` does: `.gitignore` excludes that
+directory, and the evidence for a correction belongs in the commit that makes
+it.
+
+## canonical-citations-2026-11-22.txt
+
+Every url in `BlogPosting.citation`, fetched 2026-11-22, beside the address the document
+gives for itself in its own `rel=canonical`, and its h1. 253 urls, all HTTP 200, 27
+non-canonical. It sits here rather than in `_qa_tmp/` because `.gitignore` excludes
+`_qa_tmp/` and this is evidence a later run has to be able to read: the enforcement lives
+in `NON_CANONICAL_CITATION` inside `seo-check.py`, and this is what that table was built
+from. Nothing in it is private - every url in it is already published on the site.
+
+## knowsabout-grounding-2026-12-04.txt
+
+The verified Wikidata candidates for the 12 bare-string `knowsAbout` entries
+on the two author nodes and the `Organization` node, which ten reports have
+raised as open item 5 and left for a person.
+
+Two things in it change the shape of that item. The lookups are done, through
+the **browser pane**, which reaches hosts neither shell nor WebFetch can; every
+candidate marked VERIFIED was read from wikidata.org's own `wbgetentities`
+response, label, description and `enwiki` sitelink together, not from a search
+result title. And the policy question those reports kept asking, may a concept
+introduce an IRI the site does not otherwise use, turns out to govern **two
+of the twelve**. Nine of them have a close concept the site already identifies
+on other pages (`E-commerce` Q484847, `Product return` Q166778, `Order
+processing` Q7100700, `Wholesale` Q220695, and so on), and nobody had compared
+the bare list against the 112 concepts already in the graph.
+
+Still a person's call, and the file says why: five of the twelve are compounds
+that honestly ground as two entities rather than one, four narrow or widen what
+the author node means, and one has nothing worth pointing at.
 
 ## render-diff.js
 
@@ -179,3 +624,205 @@ before the first paint, and names the resting state of both families.
 **Always run `--control` first.** On this site a harness that cannot report one
 tree identical to itself cannot report two trees identical to each other, and
 the failure looks exactly like a real regression.
+
+### A lock is a claim, not a heartbeat
+
+2026-11-25 (QA pass), and this is the sixth report to raise the collision and
+the first one where the lock those reports asked for existed and did not help.
+
+`_qa_tmp/.seo-pass.lock` read `pid=7 start=2026-11-25T10:37:46
+pass=seo-2026-11-25` when the QA pass opened the tree at 10:46. The pass
+polled the tree for 75 seconds, saw nothing move, judged an eleven-minute-old
+lock stale, and took it over. **That pass was running and had nine minutes
+left.** It wrote `seo-check.py`, `feed.xml`, `priya-singh.html` and the lead
+essay between 10:54 and 10:55, and released the lock at 10:59 by overwriting
+the line the QA pass had written into it.
+
+It cost nothing because the two passes touched disjoint files, which is the
+same luck the 11-23 report recorded. Three reports in a row have now been
+saved by luck.
+
+The fault is in the protocol, not the judgement. **A pass that writes for
+fifteen minutes is quiet for most of it**, because it spends that time
+reading and deciding, so no sample of file writes short enough to be worth
+taking can distinguish a working pass from a dead one. Two rules:
+
+- **The holder refreshes the lock's mtime on a timer**, and a taker reads the
+  **mtime** rather than the start time. Without a heartbeat there is nothing
+  to measure and the only safe reading of a lock under an hour old is that a
+  pass is running.
+- **A lock is released by the pass that wrote it.** The `released=` line that
+  closed this one named `seo-2026-11-25` and overwrote a lock belonging to
+  `qa-2026-11-25`, which means the releasing pass never read what it was
+  releasing. Compare the `pass=` field before writing, and leave a lock you
+  do not own alone.
+
+Until the holder refreshes, waiting is correct and taking over is a guess.
+
+### A check that reads the index and not the contents
+
+2026-11-25 (QA pass). `llms_full_section_anchors_mismatch` has passed every
+day since 11-19 while 83 of 103 llms-full.txt segments headed their FAQ a
+name their own header line did not use. The check reads the segment's
+`Section anchors:` header and compares it against pairs derived from the md
+twin. Both sides of that comparison are correct. **Neither side is the
+segment's body**, which is the thing the header describes and the thing an
+answer engine reads.
+
+This is the `.short-answer` lesson of 10-31 in a different register. There the
+markup shipped and the stylesheet rule did not; here the index shipped and
+nothing read what it indexed. The generalisation worth keeping: when a check
+compares a file's table of contents against another file, it has verified two
+summaries and zero content, and the gap is invisible precisely because the
+check is green.
+
+### A note is where a check files the cases it cannot explain
+
+2026-11-26 (QA pass). `llms_full_link_stripped` walks every markdown link in a
+dispatch's md twin and asks two questions of the llms-full.txt segment: is the
+URL there, and if not, is the anchor text there as plain prose. A link that
+fails both is counted into `_absent` and printed as a note, in the words
+"could not be located in llms-full.txt because its prose paraphrases the
+anchor text; those are a rendition difference, not a stripped URL".
+
+The note had read 4 for days and nobody had opened it. Two of the four were
+not paraphrases. They were the first bullet of a `## Read next` block that
+llms-full.txt had dropped whole, on two of the three segments that advertise
+`Read next (...#related-heading)` in their own `Section anchors:` header and
+carry no such section. The other two were real: a backticked API identifier,
+`` `priceListFixedPricesAdd` ``, whose URL llms-full carries on its `Sources:`
+line in `name (url)` form rather than as a markdown link, and whose anchor
+text the segment writes without the backticks.
+
+**A check that cannot explain a case must not name the explanation.** The note
+asserted a cause for all four and was right about two. Written honestly it
+would have said "4 md links are in neither form in llms-full.txt", which is a
+sentence somebody opens. Two rules worth keeping:
+
+- A bucket of unexplained cases is a finding with the severity filed off. If
+  a pass prints a count it cannot account for, that count is the work.
+- The note is now accurate because the defect behind it is fixed, and it still
+  reads 2. Re-read it when it moves.
+
+### Every freeze harness has to assert that the freeze landed
+
+2026-11-26 (QA pass). The 11-24 note says every harness that reads computed
+style needs the three-family freeze. This is what it costs when the freeze is
+written, passed to `addInitScript`, and silently does not run.
+
+A scratch probe injected the freeze with
+`document.documentElement.appendChild(style)` and no `DOMContentLoaded`
+fallback. At init-script time `document.documentElement` is null, the append
+throws, the init script dies, and Playwright reports nothing. The probe then
+read the home hero 500ms after load and found `hero-cta` and `hero-stats` at
+**opacity 0** and the headline at 0.766, and a screenshot taken the same way
+showed 770px of empty page below the nav at 390px. That is not a defect. It is
+the `rise` entrance partway through its 0.65s delay plus 0.9s duration, and at
+2.5s every element is at opacity 1.
+
+The tell was in the numbers and was nearly missed: the run **with** the freeze
+and the run **without** it reported the same opacities to five decimal places.
+A freeze that changes nothing has not been applied. So:
+
+- Inject the freeze with the `documentElement ? append : DOMContentLoaded`
+  guard, give the style element an id, and have the harness assert that
+  `document.getElementById(...)` finds it before it measures anything.
+- A control pair is as cheap here as it is for `render-diff.js`: measure one
+  page frozen and unfrozen and refuse to continue if they agree.
+
+Worth recording separately, because it is true of the site and not of the
+harness: the home hero's last element reaches full opacity **1.55s** after the
+stylesheet applies, from `animation-delay: 0.65s` plus `animation 0.9s`. The
+`prefers-reduced-motion` block does not name the hero family the way it names
+`.reveal`, and does not need to, because `animation-fill-mode: forwards` with
+`animation-duration: 0.01ms !important` lands the end state immediately. The
+entrance is deliberate and nothing is hidden from a reader or a crawler, but
+any measurement of first paint on the home page has to say which second it was
+taken in.
+
+### A lock that says what it is doing turns a judgement into a read
+
+2026-11-29 (QA pass), and the eighth report to raise the collision. Three
+writers overlapped today: this pass (lock taken 09:19), two blog runs at about
+10:29, and a SEO/GEO pass that wrote 121 files between 10:37 and 11:11. Every
+rendered measurement taken before the tree settled at 11:16 was void, and
+three full sweep sets were run where one was needed.
+
+Two things came out of it that are worth more than the lost time.
+
+**The SEO/GEO pass read this pass's lock, waited, and said so in its report.**
+That is the first time a taker has honoured the lock. It also found the
+liveness signal the 11-25 report was reaching for: **the holder's scratch
+directory mtime**, because a pass writes scratch continuously across the long
+stretches where it writes nothing to the tree. This pass refreshed the lock's
+own mtime on every device call, exactly as 11-25 asked, and still left gaps of
+twenty minutes and more, because the work was in the cloud container and the
+device shell was idle. **A heartbeat that is a side effect of the protocol is
+not a heartbeat.** Read the scratch directory, not the lock file.
+
+**The second SEO pass wrote a `note=` field into the lock**, reading
+`pass=seo-2026-11-29b status=running note=report-write-only-site-writes-complete`.
+That is the first lock here that says what its holder is still doing, and it
+is the only reason this pass could take the tree back without guessing. A lock
+that distinguishes "writing the tree" from "writing a report" removes the
+hardest judgement in this protocol. Write the field; read the field.
+
+### A sweep that reports only `violations` has not read half of what axe said
+
+2026-11-29 (QA pass). Every axe sweep in every report on this site has printed
+`violations` and none has printed `incomplete`, which is where axe files the
+nodes it could not measure. That bucket held **1,160 color-contrast nodes
+across 117 pages** and had never been opened. It decomposed cleanly, 725
+"content too short to determine" and 435 "background could not be determined
+due to a background gradient", and both turned out fine: the short ones are
+all inside `aria-hidden="true"` (checked against the live DOM, 0 outside, not
+assumed), and the gradient ones are the `<h1> <em>` highlighter band, measured
+by hand at **15.85:1 over the lime and 17.45:1 over the page background**
+against a 3:1 need.
+
+So the bucket cost nothing this time. That is not the lesson. The lesson is
+that **a green sweep on this site was green because a thousand nodes were
+filed under a heading nobody printed**, and one of them, the exposed
+`.quote-mark` glyph, was a real defect found by hand on the same page. Print
+the incomplete count, and account for it to zero, or the number is doing the
+`llms_full_link_stripped` trick of 11-26 at a thousand times the scale.
+
+### A no-op fallback is still a rendering change until you render it
+
+2026-11-29 (QA pass). `.nav` is `rgba(246,246,241,.72)` with
+`backdrop-filter: blur(14px)` on 119 pages and the site carried **no
+`@supports` block of any kind, anywhere**. With the blur disabled the article
+text scrolling under the sticky masthead runs straight through the wordmark
+and the nav links, which no contrast sweep can see because axe cannot resolve
+a translucent panel over arbitrary content.
+
+Two things had to be rendered, not reasoned about, and the first one was wrong
+on the first try. A fallback at `.97` alpha still left a readable ghost of the
+article behind the nav links; without the blur there is nothing for the
+transparency to do, so the right value is the page's own sand at full opacity.
+And the block's own no-op-ness has to be shown: Chromium reports the rule
+parsed and retained as a `CSSSupportsRule`, `CSS.supports` true, and the
+computed `.nav` background still `.72`. The fallback itself was rendered by
+flipping `@supports not` to `@supports` and killing the blur, because
+`@supports` tests support and not the computed value, so forcing
+`backdrop-filter: none` does **not** exercise the fallback.
+
+### A threshold that moves from 0 to 73 between passes is a definition, not a regression
+
+2026-11-29 (QA pass). The 11-26 report states "no page above 420 words per
+section". The same threshold measured in this pass finds 73 dispatch `<h2>`
+sections above it, the largest at 638. Neither report had written down its
+extraction, so the two numbers cannot be compared and neither can be trusted
+against the other. The method used on 11-29, recorded so the next pass can
+repeat it or replace it deliberately: dispatches only, card markup removed,
+prose words counted from `<p>` elements between consecutive `<h2>`s.
+**Any readability figure printed in a report needs its extraction written
+beside it**, or the next pass is comparing two different statistics and will
+read the difference as drift.
+
+### `html-validate@9.8.0` does not exist
+
+2026-11-29 (QA pass). Several reports name it. The 9.x line in the npm
+registry stops at 9.7.2. This pass ran 9.7.2 and the rule counts match 11-26
+exactly, so nothing turned on it, but a version in a report that cannot be
+installed is a verification step the next pass cannot repeat.

@@ -23,7 +23,6 @@ Somebody now does this nine times. Find the order. Work out what the buyer actua
 
 A merchant put this to the Shopify Community in April 2025. They were calculating the price difference after each promo and issuing partial refunds by hand, and they asked whether anyone had found a more efficient or automated way to manage these post-purchase refund requests. The single reply agreed the task sounds simple, pointed out that discount codes and dynamic offers make it harder, asked two clarifying questions, and that was that. The thread is still open. That is the state of the art.
 
-
 ## The short answer
 
 Shopify gives you the partial refund and nothing else: no price adjustment setting, no price protection window, no policy field, no price history, no Flow trigger for a price change and no Flow action that issues a refund. So the work is yours to build.
@@ -130,7 +129,7 @@ Then pull every partial refund from the last sixty days with no return attached 
 
 Then write the five numbers down and publish them. The automation is straightforward once a policy exists. It is impossible while one does not.
 
-> **◆ READING** Two companion pieces if this one landed: [The misprice that sells all night](https://blog.dugong.live/how-to-catch-pricing-errors-on-shopify-before-orders-flood-in.html), on catching the wrong price before it sells out, and [The discount code that double-dips your sale](https://blog.dugong.live/how-to-stop-discount-codes-applying-to-sale-items-on-shopify.html), on the stacking Shopify will happily allow during a promotion.
+> **◆ READING** Two companion pieces if this one landed: [The misprice that sells all night](https://blog.dugong.live/how-to-catch-pricing-errors-on-shopify-before-orders-flood-in.html), on catching the wrong price before it sells out, and [The discount code that double-dips your sale](https://blog.dugong.live/how-to-stop-discount-codes-applying-to-sale-items-on-shopify.html), on the stacking Shopify will happily allow during a promotion. Also new: [the refund you pay in cash when credit would do](https://blog.dugong.live/how-to-refund-to-store-credit-on-shopify-instead-of-cash.html), on sending the money back as store credit instead.
 
 Running a sale with a price adjustment story, the BFCM morning that ate a day of support, the sweep that cost more than the promo, the policy you have never written down? The inbox is open: `field-notes@dugong.live`. We are collecting case studies for the next issue.
 

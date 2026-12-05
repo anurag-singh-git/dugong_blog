@@ -100,7 +100,7 @@ If your inbox has a steady drip of "wrong size," "wrong address," "can you add o
 
 Describe it the way you'd brief a careful support hire on day one: here's how to find the right order, here's what you're allowed to change and for how long, here's how to settle the difference, here's what you confirm, and here's when you stop and flag it for me. That's the entire brief. The compiler does the reading, the editing, and the chasing; you keep your attention for the orders that truly need it.
 
-> **◆ READING** If this resonates, two companion pieces: our field study on [the Shopify automations no one builds](https://blog.dugong.live/best-shopify-automations-to-set-up.html), and the dispatch on [the overselling problem no one automates](https://blog.dugong.live/how-to-prevent-overselling-on-shopify-across-channels.html).
+> **◆ READING** If this resonates, two companion pieces: our field study on [the Shopify automations no one builds](https://blog.dugong.live/best-shopify-automations-to-set-up.html), and the dispatch on [the overselling problem no one automates](https://blog.dugong.live/how-to-prevent-overselling-on-shopify-across-channels.html). Also new: [the unit you took off the order and never got back](https://blog.dugong.live/how-to-catch-shopify-order-edits-that-never-restock-the-item.html), on the inventory half of the same edit, where the admin and the API default in opposite directions.
 
 If you're a Shopify merchant who's built an order-change playbook that finally tamed the inbox, or you've got a cancel-and-recreate horror story that cost you an afternoon, the inbox is open: `field-notes@dugong.live`. We're collecting case studies for the next issue.
 

@@ -93,7 +93,7 @@ If you've ever stared at a high-risk order and just… guessed, or worse, set Fl
 
 Describe it the way you'd brief a sharp operations hire on their first day: here's how we tell a real customer from a fraudster, here's when you decide on your own, and here's exactly when to stop and ask me. That's the whole brief. The compiler does the investigating; you keep the judgment for the orders that actually need it.
 
-> **◆ READING** If this resonates, two companion pieces: our field study on [the Shopify automations no one builds](https://blog.dugong.live/best-shopify-automations-to-set-up.html), and the dispatch on [the overselling problem no one automates](https://blog.dugong.live/how-to-prevent-overselling-on-shopify-across-channels.html).
+> **◆ READING** If this resonates, two companion pieces: our field study on [the Shopify automations no one builds](https://blog.dugong.live/best-shopify-automations-to-set-up.html), and the dispatch on [the overselling problem no one automates](https://blog.dugong.live/how-to-prevent-overselling-on-shopify-across-channels.html). Also new: [the COD parcel that comes back unopened](https://blog.dugong.live/how-to-verify-cod-orders-on-shopify.html), on the orders Shopify never scores at all.
 
 If you're a Shopify merchant who's built a fraud-review playbook that finally lets you stop guessing, or you've got a horror story about a flag that cost you a great customer, the inbox is open: `field-notes@dugong.live`. We're collecting case studies for the next issue.
 

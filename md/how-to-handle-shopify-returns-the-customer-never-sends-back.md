@@ -23,7 +23,6 @@ Each one is the same small story. A customer asked, you approved it because argu
 
 From inside the Shopify admin all four look exactly the same: a return, still open, no movement.
 
-
 ## The short answer
 
 Shopify can close a quiet return but it cannot notice one. All seven Flow return triggers fire on a status change somebody makes, so a return that simply stops moving fires nothing, and the cancel return action shipped on 16 August 2024 only works on returns that were never refunded, restocked, marked as returned or labeled, which excludes most of the ones you want to close. Build the watching yourself.

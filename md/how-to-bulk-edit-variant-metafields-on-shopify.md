@@ -25,7 +25,6 @@ On 18 July 2026 that merchant asked Shopify's community the question in its plai
 
 The thread filled with app recommendations. Nobody from Shopify answered it. Three weeks later another merchant asked whether the original poster had got anywhere, and there is no reply to that either.
 
-
 ## The short answer
 
 Shopify will not bulk edit variant metafields the way it bulk edits product ones. The product CSV carries product metafields and the documentation states plainly that variant metafields are not supported for product CSV import or export.

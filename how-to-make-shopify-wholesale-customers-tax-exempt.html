@@ -171,19 +171,46 @@
           "@type": "WebPage",
           "@id": "https://help.shopify.com/en/manual/taxes/tax-overrides",
           "name": "Shopify Help Center | Tax overrides and exemptions",
-          "url": "https://help.shopify.com/en/manual/taxes/tax-overrides"
+          "url": "https://help.shopify.com/en/manual/taxes/tax-overrides",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
         },
         {
           "@type": "WebPage",
           "@id": "https://shopify.dev/docs/api/admin-graphql/latest/enums/TaxExemption",
           "name": "Shopify GraphQL Admin API | TaxExemption enum",
-          "url": "https://shopify.dev/docs/api/admin-graphql/latest/enums/TaxExemption"
+          "url": "https://shopify.dev/docs/api/admin-graphql/latest/enums/TaxExemption",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
         },
         {
           "@type": "WebPage",
           "@id": "https://help.shopify.com/en/manual/shopify-flow/reference/actions",
           "name": "Shopify Help Center | Actions in Shopify Flow",
-          "url": "https://help.shopify.com/en/manual/shopify-flow/reference/actions"
+          "url": "https://help.shopify.com/en/manual/shopify-flow/reference/actions",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
         }
       ],
       "hasPart": [
@@ -287,24 +314,24 @@
           "@type": "Question",
           "@id": "https://blog.dugong.live/how-to-make-shopify-wholesale-customers-tax-exempt.html#faq-4",
           "url": "https://blog.dugong.live/how-to-make-shopify-wholesale-customers-tax-exempt.html#faq-4",
-          "name": "Can AI verify resale certificates for Shopify wholesale customers?",
+          "name": "Why is Shopify charging tax to my tax exempt wholesale customer?",
           "acceptedAnswer": {
             "@type": "Answer",
             "@id": "https://blog.dugong.live/how-to-make-shopify-wholesale-customers-tax-exempt.html#faq-4-answer",
             "url": "https://blog.dugong.live/how-to-make-shopify-wholesale-customers-tax-exempt.html#faq-4-answer",
-            "text": "It can do most of the work and should not do all of it. A model reads a crooked photo or a scanned PDF, extracts the state, form, number, business name, address, signature and dates, checks the form against the state it was written for, matches a trading name to the account, flags a blank signature or missing date, computes the expiry from that state's rule, and queries a state lookup where one is published. What it cannot honestly do is certify a position in a state that publishes no lookup, and New Jersey is the standard example, or query professional licensing boards that share no common interface. So the automation's job is to shrink the human queue to the genuinely ambiguous cases, set exemptions only after approval, and make sure no certificate expires in silence."
+            "text": "Usually because the order did not travel under the account you flagged. Shopify applies the exemption when the buyer checks out with the email on their customer account, so a guest checkout, a second work email, an express wallet carrying a relay address or a counter sale under a phone number can all be taxed in full. The other common cause is scope: an exemption selected for one state does nothing for an order shipping to another, which is correct rather than a bug. One more trap if your prices are tax inclusive: an exempt customer pays the same listed price, so the exemption shows up in your tax reporting rather than as a visible discount. The fix is a monthly reconciliation of exempt accounts charged tax and untaxed orders with no certificate on file."
           }
         },
         {
           "@type": "Question",
           "@id": "https://blog.dugong.live/how-to-make-shopify-wholesale-customers-tax-exempt.html#faq-5",
           "url": "https://blog.dugong.live/how-to-make-shopify-wholesale-customers-tax-exempt.html#faq-5",
-          "name": "Why is Shopify charging tax to my tax exempt wholesale customer?",
+          "name": "Can AI verify resale certificates for Shopify wholesale customers?",
           "acceptedAnswer": {
             "@type": "Answer",
             "@id": "https://blog.dugong.live/how-to-make-shopify-wholesale-customers-tax-exempt.html#faq-5-answer",
             "url": "https://blog.dugong.live/how-to-make-shopify-wholesale-customers-tax-exempt.html#faq-5-answer",
-            "text": "Usually because the order did not travel under the account you flagged. Shopify applies the exemption when the buyer checks out with the email on their customer account, so a guest checkout, a second work email, an express wallet carrying a relay address or a counter sale under a phone number can all be taxed in full. The other common cause is scope: an exemption selected for one state does nothing for an order shipping to another, which is correct rather than a bug. One more trap if your prices are tax inclusive: an exempt customer pays the same listed price, so the exemption shows up in your tax reporting rather than as a visible discount. The fix is a monthly reconciliation of exempt accounts charged tax and untaxed orders with no certificate on file."
+            "text": "It can do most of the work and should not do all of it. A model reads a crooked photo or a scanned PDF, extracts the state, form, number, business name, address, signature and dates, checks the form against the state it was written for, matches a trading name to the account, flags a blank signature or missing date, computes the expiry from that state's rule, and queries a state lookup where one is published. What it cannot honestly do is certify a position in a state that publishes no lookup, and New Jersey is the standard example, or query professional licensing boards that share no common interface. So the automation's job is to shrink the human queue to the genuinely ambiguous cases, set exemptions only after approval, and make sure no certificate expires in silence."
           }
         }
       ]
@@ -406,7 +433,9 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;450;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;450;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;450;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;450;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" /></noscript>
 <style>
 /* =========================================================
    DUGONG FIELD NOTES - matches dugong.live
@@ -519,6 +548,15 @@ em { font-style: italic; }
   background: rgba(246,246,241,.72);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
+}
+/* QA 2026-11-29: the frosted nav is rgba(246,246,241,.72) and leans entirely on
+   backdrop-filter to keep the article text scrolling beneath it unreadable. Rendered
+   at 390px with backdrop-filter disabled, that text runs straight through the wordmark
+   and the three nav links. Without the blur there is nothing for the transparency to do,
+   so the fallback paints the panel solid in the page's own sand. It is a no-op on every
+   browser that applies the blur, and was rendered at 390px to confirm both halves. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav { background: #f6f6f1; }
 }
 .brand { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--display); font-weight: 800; min-width: 0; }
 .brand-mark {
@@ -728,15 +766,20 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 
 /* QA 2026-10-21: the ticker's 12px floor, like the micro-label floor below,
    had been scoped to phones and left the marquee at 11px everywhere else. */
-@media (min-width: 561px) and (max-width: 1024px) {
+@media (min-width: 561px) {
   .ticker { font-size: 12px; letter-spacing: 0.13em; }
 }
 
 /* QA 2026-10-11: 12px legibility floor for micro-labels.
    QA 2026-10-21: raised from 560px to 1024px. Scoped to phones, the floor
    left every tablet rendering the tags at 10.24px and the card dates at
-   11.2px. */
-@media (max-width: 1024px) {
+   11.2px.
+   QA 2026-11-23: the width condition removed. Above 1024px the same rule was
+   still absent, so every rendered page painted 417 to 473 elements below 12px
+   at 1280 - the tags at 10.24px and the card dates at 11.2px, exactly the two
+   sizes the 10-21 note names. A legibility floor is not a layout rule and has
+   no width at which it stops applying. */
+@media all {
   .tag { font-size: 12px; letter-spacing: 0.05em; }
   .post-meta { font-size: 12px; }
   .post-read { font-size: 12px; }

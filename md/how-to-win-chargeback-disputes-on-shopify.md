@@ -40,7 +40,7 @@ The win rates are the part that stings. US merchants win only about fifty four p
 
 ## What Shopify actually does, and where it stops
 
-Shopify has a real disputes flow, and on paper it looks handled. The chargeback appears in your admin, there is an evidence form, and if you are on Shopify Payments the obvious fields are pre filled and sent automatically. The trouble, as always, is in the gap between the form and the win, and the gap is where the actual work lives.
+Shopify has a real disputes flow, and on paper it looks handled. The chargeback appears in your admin, there is an evidence form, and if you are on Shopify Payments the obvious fields are prefilled and sent automatically. The trouble, as always, is in the gap between the form and the win, and the gap is where the actual work lives.
 
 First, **the auto response is thin**. Shopify populates the available transaction data and submits it, but it does not read the reason code and assemble the specific evidence that beats it. A fraud claim is won with an address and card verification match plus the device and IP history. An item not received claim is won with carrier tracking and a delivery signature. A product not as described claim is won with the listing, the photos, and the refund policy the customer agreed to at checkout. Drop the same generic packet into all three and you answer none of them.
 
@@ -56,7 +56,7 @@ Once disputes start to bite, merchants reach for three coping strategies. Each b
 
 **"Just let Shopify handle it."** The auto response feels like the system has your back, so the dispute gets ignored. But the auto response is the floor, not the case. Leaning on it is how a store ends up with a win rate that tracks the seventeen percent fraud number instead of beating it. You did not fight and lose. You never really fought.
 
-**"Refund anything that looks risky."** To dodge the fee and the hassle, some merchants pre emptively refund any order that smells like a dispute. That trains the worst behavior, eats margin on orders that were perfectly good, and hands money back to the exact friendly fraud pattern that is already growing fastest. You cannot refund your way out of a problem that rewards the customer for filing.
+**"Refund anything that looks risky."** To dodge the fee and the hassle, some merchants pre-emptively refund any order that smells like a dispute. That trains the worst behavior, eats margin on orders that were perfectly good, and hands money back to the exact friendly fraud pattern that is already growing fastest. You cannot refund your way out of a problem that rewards the customer for filing.
 
 **A [Shopify Flow](https://help.shopify.com/en/manual/shopify-flow) rule or a one-off macro.** Flow is great at reacting to clean events, but a chargeback is not a clean event. It arrives as a reason code attached to a story, and the winning response depends on facts spread across your processor, your carrier, and your inbox. Flow can tag the order or send you a Slack ping, but it cannot read the reason code, pull the matching evidence from five systems, write the rebuttal, and file it before the deadline. The trigger exists. The judgment does not.
 

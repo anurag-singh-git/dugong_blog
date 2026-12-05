@@ -24,7 +24,9 @@
 <meta name="twitter:image" content="https://blog.dugong.live/og-image.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800;900&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800;900&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800;900&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800;900&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" /></noscript>
 <style>
   :root{
     --bg:#f6f6f1; --surface:#ffffff; --border:rgba(15,15,12,.10);
@@ -59,15 +61,20 @@
 
 /* QA 2026-10-21: the ticker's 12px floor, like the micro-label floor below,
    had been scoped to phones and left the marquee at 11px everywhere else. */
-@media (min-width: 561px) and (max-width: 1024px) {
+@media (min-width: 561px) {
   .ticker { font-size: 12px; letter-spacing: 0.13em; }
 }
 
 /* QA 2026-10-11: 12px legibility floor for micro-labels.
    QA 2026-10-21: raised from 560px to 1024px. Scoped to phones, the floor
    left every tablet rendering the tags at 10.24px and the card dates at
-   11.2px. */
-@media (max-width: 1024px) {
+   11.2px.
+   QA 2026-11-23: the width condition removed. Above 1024px the same rule was
+   still absent, so every rendered page painted 417 to 473 elements below 12px
+   at 1280 - the tags at 10.24px and the card dates at 11.2px, exactly the two
+   sizes the 10-21 note names. A legibility floor is not a layout rule and has
+   no width at which it stops applying. */
+@media all {
   .tag { font-size: 12px; letter-spacing: 0.05em; }
   .post-meta { font-size: 12px; }
   .post-read { font-size: 12px; }
@@ -171,16 +178,16 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 
   <h2>Latest dispatches</h2>
   <ul>
+    <li><a href="/how-to-catch-shopify-order-edits-that-never-restock-the-item.html">How to catch Shopify order edits that never restock the item</a></li>
+    <li><a href="/how-to-recover-shopify-checkouts-where-the-payment-was-declined.html">How to recover Shopify checkouts where the payment was declined</a></li>
+    <li><a href="/how-to-ship-shopify-orders-by-requested-delivery-date.html">How to ship Shopify orders by requested delivery date, not order date</a></li>
+    <li><a href="/how-to-stop-google-disapproving-your-shopify-products-when-you-run-a-sale.html">How to stop Google disapproving your Shopify products when you run a sale</a></li>
+    <li><a href="/how-to-refund-to-store-credit-on-shopify-instead-of-cash.html">How to refund to store credit on Shopify instead of cash</a></li>
+    <li><a href="/how-to-verify-cod-orders-on-shopify.html">How to verify COD orders on Shopify before you ship</a></li>
+    <li><a href="/how-to-rebalance-shopify-inventory-between-locations.html">How to rebalance Shopify inventory between locations</a></li>
+    <li><a href="/how-to-enforce-credit-limits-on-shopify-b2b-orders.html">How to enforce credit limits on Shopify B2B orders</a></li>
     <li><a href="/how-to-find-shopify-products-not-in-any-collection.html">How to find the Shopify products that are in no collection</a></li>
     <li><a href="/how-to-catch-shopify-orders-stuck-in-progress.html">How to catch the Shopify orders stuck in progress that never ship</a></li>
-    <li><a href="/how-to-catch-shopify-products-in-the-wrong-shipping-profile.html">How to catch the Shopify products in the wrong shipping profile</a></li>
-    <li><a href="/how-to-catch-shopify-payments-with-no-order.html">How to catch the Shopify payments that never became an order</a></li>
-    <li><a href="/how-to-spot-serial-returners-on-shopify.html">How to spot serial returners on Shopify before you refund them again</a></li>
-    <li><a href="/how-to-fix-shopify-orders-with-no-phone-number-before-the-label-fails.html">How to fix Shopify orders with no phone number before the label fails</a></li>
-    <li><a href="/how-to-fix-shopify-subscriptions-billing-the-old-price.html">How to fix Shopify subscriptions billing the old price</a></li>
-    <li><a href="/how-to-fix-shopify-flow-emails-that-never-send.html">How to fix Shopify Flow emails that never send</a></li>
-    <li><a href="/how-to-find-shopify-products-with-no-cost-per-item.html">How to find Shopify products with no cost per item</a></li>
-    <li><a href="/how-to-handle-wrong-item-shipped-claims-on-shopify.html">How to handle wrong item shipped claims on Shopify</a></li>
   </ul>
 
   <p class="foot">Looking for machine-readable copies? There is a

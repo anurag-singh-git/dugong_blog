@@ -69,7 +69,12 @@ EXCEPTIONS = {
     #   purchased online and picked up at a local store". No sitelinks.
     #   en.wikipedia.org/wiki/Click_and_collect is a disambiguation page
     #   (Q101423394) and was the target until this pass.
-    "wikidata_only_entity": {"Click and collect"},
+        #   Shipping label -> Q117208324, "label attached to a package
+    #   during transport". No sitelinks. Verified 2026-11-23 in both
+    #   directions: en.wikipedia.org/wiki/Shipping_label does not
+    #   exist, and the id this site had asserted for it since 11-17,
+    #   Q7498793, is "Shirley Manson discography".
+    "wikidata_only_entity": {"Click and collect", "Shipping label"},
     # Bare structural wrappers that group children and are never themselves
     # painted, plus one label that inherits its parent's type on purpose.
     # Verified 2026-10-31: each renders identically with and without a rule.
@@ -79,6 +84,24 @@ EXCEPTIONS = {
     # JSON-LD at all and is noindex by design, so there is nothing for a page
     # node to anchor. Every other rendered page must say what it is.
     "page_node_exempt": {"index.html", "404.html"},
+    # 2026-11-22. Two cited urls on one host ending in the same path segment
+    # is how one document cited under two addresses looks from inside the
+    # tree: three urls resolved to `Understanding inventory states` and two to
+    # `Managing orders with deferred payments` before this pass. Three pairs
+    # are intended and each is a different reason.
+    #   /conditions   collection conditions, and Flow's condition reference.
+    #   /metafields   the metafields manual, and Flow's metafield concepts.
+    #   /FulfillmentEventStatus  the pinned 2026-10 revision beside `latest`.
+    #     Both are cited on purpose: the prose of how-to-handle-return-to-
+    #     sender-orders links the pinned one with the anchor text "2026-10
+    #     Admin GraphQL" and reasons about that revision. Shopify's own
+    #     canonical for it is the `latest` url, so it is also the single
+    #     entry in NON_CANONICAL_CITATION that is deliberately not corrected.
+    "citation_shared_last_segment": {
+        ("help.shopify.com", "conditions"),
+        ("help.shopify.com", "metafields"),
+        ("shopify.dev", "FulfillmentEventStatus"),
+    },
 
     # .pb-node.muted .pb-icon is a single emoji in a bordered box, sitting
     # beside a text label that says the same thing, so dimming it moves no
@@ -113,6 +136,22 @@ EXCEPTIONS = {
     # rule was the defect that added the check. A selector goes in here only
     # with the other way a reader can reach the text written beside it.
     "ellipsis_ok": set(),
+    # The 2026-11-25 QA pass found four dispatches whose llms-full.txt segment
+    # heads sections the page does not carry as an <h2>, and one whose md twin
+    # drops an <h2> the page and llms-full both carry. The prose under every
+    # one of those headings is on the page, so nothing is stale or missing:
+    # what differs is where the section boundaries fall and what they are
+    # called. Which rendition is right is an editorial call, because
+    # "Nine emails before ten" reads like a section the page dropped rather
+    # than one llms-full invented, so the repair is a writer's decision and
+    # not a QA one. Listed here so rendition_section_headings can hold every
+    # other dispatch while this is decided. Remove a name when it is settled.
+    "rendition_section_structure": {
+        "how-to-make-shopify-wholesale-customers-tax-exempt.html",
+        "how-to-handle-price-adjustment-requests-on-shopify.html",
+        "how-to-handle-shopify-returns-the-customer-never-sends-back.html",
+        "how-to-bulk-edit-variant-metafields-on-shopify.html",
+    },
 }
 
 # Claimed words per minute. The 89 dispatches run 172 to 312; the band is
@@ -215,6 +254,33 @@ def expertise_line(entries):
             out.append(str(entry))
     return "; ".join(out)
 
+
+# The `Source citations:` paragraph of llms.txt, owned here so the two writers
+# that render it cannot drift apart. 2026-11-21 added the paragraph and
+# 2026-11-22 added its last two sentences, the publisher and the canonical
+# check; the 11-21 writer held its own copy, so whichever writer ran second
+# reverted the other without a word. Same reasoning as sources_line below.
+LLMS_SOURCE_NOTE = (
+    'Source citations: every dispatch lists the documents it cites in its '
+    'JSON-LD, and each cited document carries its own url as its `@id`, '
+    'so the same source referenced on two pages is one identified '
+    "document rather than two strings that happen to match. Shopify's "
+    'Flow manual is https://help.shopify.com/en/manual/shopify-flow on '
+    'all 50 pages that cite it. Every per-article Markdown rendition and '
+    'every llms-full.txt segment repeats the list on a `Sources:` line in '
+    'the same `Name (URL)` form as the `Entities:` line beside it, so you '
+    'do not have to read the HTML to see what a dispatch is built on. '
+    'Each cited document also names its publisher: 361 of the 371 '
+    'references are first-party Shopify documentation, carrying the same '
+    'https://www.wikidata.org/wiki/Q7501150 the site uses for Shopify in '
+    'every other entity list, and the other ten name their publisher '
+    'without an identifier. Every cited url was fetched on 2026-11-22 and '
+    "checked against that document's own rel=canonical, so a citation "
+    'addresses the document and not one of its superseded paths; the '
+    'single exception is the pinned 2026-10 revision of '
+    'FulfillmentEventStatus, which how-to-handle-return-to-sender-orders '
+    'cites on purpose because its prose reasons about that revision.'
+)
 
 def sources_line(entries):
     """A citation list in the house `Name (URL)` rendition.
@@ -1863,6 +1929,49 @@ def main():
                      f"{name}: {_n} use(s) of {_bad!r}; the house spelling is "
                      f"{_good!r}")
 
+    # ------------------------------------------ a claim that expires by itself
+    # Added 2026-11-29 (QA). Dispatch Nº 153 shipped "That is two days away"
+    # about the 1 December 2026 protected-customer-data deadline. It was true
+    # for the two days after publication and false on every day after that,
+    # and nothing in the file had any way to notice: every other date claim on
+    # the site is absolute, so no check had ever read for a relative one. The
+    # sentence had travelled into the md twin and llms-full.txt with the page,
+    # which is the 2026-11-04 shape again, one typed phrase and three
+    # published ones, except that this one rots on a timer rather than being
+    # wrong on arrival.
+    #
+    # The pattern is deliberately narrow. "this week", "last month" and
+    # "right now" are all over the corpus as ordinary rhetoric ("The workflow
+    # worth building this week" is a section heading on 90 dispatches) and a
+    # check that reads those cries wolf and gets switched off, per the
+    # "analyse" note above. What it reads is the shape that states a distance
+    # in time from the day of writing: "that is two days away", "three weeks
+    # from now", "as of today", "at the time of writing". Swept over the whole
+    # corpus when it was written: one hit, the one it was written for.
+    RELATIVE_DATE = re.compile(
+        r"\b(?:that|this|which)\s+is\s+(?:only\s+|just\s+|now\s+)?"
+        r"(?:a\s+few|one|two|three|four|five|six|seven|eight|nine|ten|"
+        r"eleven|twelve|\d+)\s+(?:day|week|month)s?\s+"
+        r"(?:away|from\s+now|out|off)\b"
+        r"|\bas\s+of\s+(?:today|this\s+writing)\b"
+        r"|\bat\s+the\s+time\s+of\s+writing\b"
+        r"|\b(?:days|weeks|months)\s+from\s+today\b",
+        re.I,
+    )
+    _relative_targets = []
+    for name in rendered:
+        _relative_targets.append((name, visible_text(read(name))))
+    for name in sorted(glob.glob("md/*.md")):
+        _relative_targets.append((name, re.sub(r"\s+", " ", read(name))))
+    for name in ("llms.txt", "llms-full.txt", "feed.xml"):
+        if os.path.exists(name):
+            _relative_targets.append((name, re.sub(r"\s+", " ", read(name))))
+    for name, _text in _relative_targets:
+        for _m in RELATIVE_DATE.finditer(_text):
+            fail("relative_date_claim",
+                 f"{name}: {_m.group(0)!r} states a distance from the day it "
+                 f"was written; write the date instead")
+
     # ------------------------------------------- a hyphen with a space after
     # Added 2026-11-20. A hyphenated compound that reaches the reader with a
     # space after the hyphen. Five on three dispatches that day, in three
@@ -1927,6 +2036,109 @@ def main():
                  f"{_name}: {_m.group(0)!r} renders with a space after the "
                  f"hyphen; close the compound, rewrap the line, or if it is a "
                  f"suspended hyphen follow it with and/or/to")
+
+    # ------------------- a bound prefix that reached the reader as a free word
+    # Added 2026-11-23 (QA pass). hyphen_space above reads "pre- emptively",
+    # where the hyphen is present and a space follows it. It is blind to the
+    # other half of the same defect: the hyphen absent altogether, so the
+    # compound reaches the reader as two words. Nine on eight dispatches that
+    # day - "pre emptively", "pre filled", "non event" twice, "non zero",
+    # "non personalized", "mid payment", "mid transit", "mid route" - each
+    # carried into the md twin and llms-full.txt with the page, and three of
+    # them into the JSON-LD as well, which is the 11-04 shape again: one typed
+    # character, up to four published defects.
+    #
+    # The prefixes listed are the ones that are never an English word standing
+    # in front of a lowercase word, which is what makes the pattern safe to run
+    # without a dictionary. "macro" and "micro" are deliberately absent: both
+    # are ordinary nouns and "a help-desk macro can send a tracking link" is
+    # correct as written. "de" is absent for "de minimis".
+    #
+    # Keyword lists are excluded, in every rendition. A keywords field carries
+    # search phrases as a shopper types them, and "shopify multi location
+    # inventory report" is a query, not prose: four of the six hits on the
+    # first run were keywords and all four were correct.
+    #
+    # The one defect this found that nothing else could see was a rendition
+    # drift: how-to-stop-your-shopify-inventory-changing-by-itself writes
+    # "pre-sale count" four times in the page and twice in its md, and the
+    # third md instance and the llms-full.txt segment wrote "pre sale". The
+    # page was right and the two renditions an answer engine is pointed at
+    # were not, which is the 11-20 feed.xml lesson once more.
+    PREFIX_SPACE = re.compile(
+        r"\b([Nn]on|[Mm]ulti|[Ss]emi|[Aa]nti|[Pp]seudo|[Qq]uasi|[Ii]ntra"
+        r"|[Pp]re|[Mm]id) ([a-z]{3,})\b")
+    PREFIX_SPACE_OK = {("non", "sequitur"), ("non", "compos")}
+    _KEYWORD_LINE = re.compile(r"(?mi)^- keywords:.*$")
+
+    def _no_keywords_ld(_text):
+        return re.sub(r'"keywords"\s*:\s*"[^"]*"', " ", _text)
+
+    _prefix_targets = []
+    for _name in rendered:
+        _raw = read(_name)
+        _prefix_targets.append((_name, _unfolded_visible(_raw)))
+        _prefix_targets.append((f"{_name} (JSON-LD)",
+                                _no_keywords_ld(_ld_json_text(_raw))))
+    for _name in sorted(glob.glob("md/*.md")):
+        _prefix_targets.append(
+            (_name, re.sub(r"\s+", " ", _KEYWORD_LINE.sub(" ", read(_name)))))
+    for _name in ("llms.txt", "llms-full.txt", "feed.xml"):
+        if os.path.exists(_name):
+            _prefix_targets.append(
+                (_name,
+                 re.sub(r"\s+", " ", _KEYWORD_LINE.sub(" ", read(_name)))))
+    for _name, _text in _prefix_targets:
+        for _m in PREFIX_SPACE.finditer(_text):
+            if (_m.group(1).lower(), _m.group(2)) in PREFIX_SPACE_OK:
+                continue
+            fail("prefix_space",
+                 f"{_name}: {_m.group(0)!r} reaches the reader as two words; "
+                 f"{_m.group(1).lower()}- is a bound prefix, so close the "
+                 f"compound with a hyphen")
+
+    # ---------------------------------- one dispatch presented under two names
+    # Added 2026-11-23 (QA pass). The site enforces one name per cited document
+    # (citation_url_two_names, 11-21) and enforced nothing at all on the names
+    # it gives its own dispatches. On 11-23 the card title "The reorder you
+    # always make too late" pointed at two different articles: 43 cards and the
+    # published tagline URL /the-reorder-you-always-make-too-late.html give it
+    # to how-to-set-inventory-reorder-points, and the transfers dispatch hung
+    # it on how-to-stop-reordering-shopify-stock-you-already-have-on-order in
+    # all three of its references - the prose link, the READING callout and the
+    # READ NEXT card - so a reader who knew the name landed on a different
+    # article, and the card itself carried the other dispatch's dek underneath
+    # the wrong title.
+    #
+    # This is the half that can be enforced without an editorial judgment: a
+    # name that resolves to two documents is wrong whichever document owns it.
+    # The other half, a document carrying two names, is left to the QA report,
+    # because the 82 tagline redirect stubs and the card grids disagree about
+    # which name is the name on four dispatches and only a person can settle
+    # that.
+    _card = re.compile(
+        r'<a href="([^"]+)" class="card">(.*?)</a>', re.S)
+    _card_title = re.compile(r'<h3 class="card-title">(.*?)</h3>', re.S)
+    _name_to_targets = {}
+    for _name in rendered:
+        for _href, _body in _card.findall(read(_name)):
+            _m = _card_title.search(_body)
+            if not _m:
+                continue
+            _title = re.sub(r"\s+", " ",
+                            html_unescape(re.sub(r"<[^>]+>", "", _m.group(1)))).strip()
+            _target = _href.split("#")[0].lstrip("/")
+            _name_to_targets.setdefault(_title, {}).setdefault(_target, []).append(_name)
+    for _title, _targets in sorted(_name_to_targets.items()):
+        if len(_targets) < 2:
+            continue
+        _detail = "; ".join(
+            f"{_t} (on {len(_pages)}: {', '.join(sorted(set(_pages))[:3])})"
+            for _t, _pages in sorted(_targets.items(),
+                                     key=lambda _kv: -len(_kv[1])))
+        fail("card_title_two_targets",
+             f"the card title {_title!r} is used for more than one dispatch: "
+             f"{_detail}")
 
     # ------------------------- a space before a punctuation mark, any rendition
     # Added 2026-11-21. Six in llms-full.txt, all on
@@ -2519,6 +2731,52 @@ def main():
     ENWIKI = "en.wikipedia.org/wiki/"
     SITE_NODE = "https://blog.dugong.live/#"
 
+    WD_BASE = "https://www.wikidata.org/wiki/"
+    WP_BASE = "https://en.wikipedia.org/wiki/"
+
+    # 2026-11-23. The 11-17 pass made each entity's Wikidata URI its own
+    # `@id`, which makes that IRI the concept's identity in this graph, and
+    # three reports in a row recorded that the claim could not be checked:
+    # wikidata.org is refused by the egress proxy on every network path a run
+    # has, and WebFetch cannot reach it either. It is reachable from the
+    # Claude desktop browser pane, so on 2026-11-23 both APIs were asked
+    # about all 111 items and all 110 Wikipedia targets the same question the
+    # 11-22 pass asked of the 253 cited urls: is this your address?
+    #
+    # **Ten of the 111 said no**, which is one in eleven, almost exactly the
+    # one in nine the citation sweep found the day before. Four Wikipedia URLs
+    # were redirects. Two Wikidata ids were not the item's own identifier:
+    # Q2516951 is a redirect to Q2108466, and Q1972241 is an empty item with
+    # no label, no description and no sitelink in any language. Three were
+    # grounded in a different thing altogether, and the worst of them was
+    # wrong twice over: `Shipping label` carried Q7498793, which is
+    # **'Shirley Manson discography'**, beside a Wikipedia URL for an article
+    # that does not exist. Two more named a Wikimedia **disambiguation page**,
+    # which the 11-17 pass already treats as not an entity, and one of those
+    # two was linked from the running prose of its dispatch, so a reader
+    # following it landed on the disambiguation page.
+    #
+    # Each row is `asserted -> what the API said`, so a later run cannot
+    # reintroduce one by copying an old dispatch. Offline this table is the
+    # whole of what can be enforced; finding the *next* one needs the browser
+    # pane again.
+    NON_CANONICAL_ENTITY = {
+        # Wikidata ids that are not the item's own identifier.
+        WD_BASE + "Q2516951": WD_BASE + "Q2108466",      # Pricing, a redirect
+        WD_BASE + "Q1972241": WD_BASE + "Q322948",       # empty item
+        # Grounded in the wrong thing.
+        WD_BASE + "Q7498793": WD_BASE + "Q117208324",    # Shirley Manson discography
+        WD_BASE + "Q2146483": WD_BASE + "Q4114630",      # disambiguation page
+        WD_BASE + "Q92796261": WD_BASE + "Q4959368",     # disambiguation page
+        # Wikipedia URLs the article does not use for itself.
+        WP_BASE + "Product_launch": WP_BASE + "New_product_development",
+        WP_BASE + "Natural-language_programming": WP_BASE + "Natural_language_programming",
+        WP_BASE + "Workflow_automation": WP_BASE + "Workflow",
+        WP_BASE + "Backorder": WP_BASE + "Stockout",
+        WP_BASE + "Return_to_sender": WP_BASE + "Dead_letter_mail",
+        WP_BASE + "Breakage": WP_BASE + "Breakage_(accounting)",
+    }
+
     ent_names = defaultdict(set)   # wikidata uri -> {name}
     ent_ids = defaultdict(set)     # name -> {wikidata uri}
     ent_wiki = defaultdict(set)    # name -> {wikipedia url}
@@ -2565,6 +2823,16 @@ def main():
                             f"{name}: '{label}' @id is "
                             f"{ent.get('@id') or 'absent'}, want {wd}",
                         )
+                    for asserted in (wd, wp):
+                        if asserted in NON_CANONICAL_ENTITY:
+                            fail(
+                                "entity_address_not_canonical",
+                                f"{name}: '{label}' is grounded in "
+                                f"{asserted}, which is not the address that "
+                                f"concept has; the APIs said "
+                                f"{NON_CANONICAL_ENTITY[asserted]} "
+                                "(read 2026-11-23)",
+                            )
                     ent_names[wd].add(label)
                     ent_ids[label].add(wd)
                     if wp:
@@ -2605,6 +2873,59 @@ def main():
             fail(
                 "entity_name_two_wikipedia",
                 f"'{label}' resolves to {sorted(urls)} on different pages",
+            )
+
+    # 2026-11-23. `knowsAbout` sits on #organization, #priya-singh and
+    # #aanya-rao, the three nodes an engine weighs authorship by. The 11-20
+    # pass grounded 13 of its 29 entries and left the rest as plain strings,
+    # and the entity loop above cannot see a plain string: it skips anything
+    # that is not a dict and then anything with no Wikidata URI. So the half
+    # of the property that is text was read by nothing, and it drifted in
+    # exactly the way 11-20 had just finished fixing for the other half:
+    # #organization said "E-commerce operations" and "Returns and refunds"
+    # while #priya-singh said "e-commerce operations" and "returns and
+    # refunds", both restated on index.html, and her lowercase spellings
+    # reached llms.txt's `Expertise:` line, which is where a model reads what
+    # she knows. Two rules, both read off the corpus: every entry leads with a
+    # capital, which all 13 grounded entries do because they carry the site's
+    # canonical label, and no two entries differ only by case, which is
+    # entity_id_two_names for the text half.
+    knowsabout_spellings = defaultdict(set)   # casefolded -> {spelling}
+    for name in sorted(rendered):
+        for node in nodes(docs[name]):
+            if not isinstance(node, dict):
+                continue
+            value = node.get("knowsAbout")
+            if value is None:
+                continue
+            for entry in value if isinstance(value, list) else [value]:
+                if isinstance(entry, str):
+                    label = entry
+                elif isinstance(entry, dict):
+                    label = entry.get("name") or ""
+                else:
+                    continue
+                if not label:
+                    continue
+                if not label[0].isupper():
+                    fail(
+                        "knowsabout_entry_not_house_case",
+                        f"{name}: {node.get('@id', '?')} knows about "
+                        f"'{label}', which does not lead with a capital; "
+                        "every other entry on the site does",
+                    )
+                knowsabout_spellings[label.casefold()].add(label)
+    # `claim` rather than `folded`, because this file already has a
+    # module-level folded() and the first version of this block shadowed it,
+    # which raised UnboundLocalError 2,900 lines away in a check that had
+    # been passing for weeks. Caught by running the checker after installing,
+    # which is the 11-16 rule.
+    for claim, spellings in sorted(knowsabout_spellings.items()):
+        if len(spellings) > 1:
+            fail(
+                "knowsabout_entry_two_spellings",
+                f"the expertise claim {claim!r} is written "
+                f"{sorted(spellings)} on different nodes",
             )
 
     # The grounding has to reach the two renditions the site tells a model to
@@ -3240,6 +3561,1367 @@ def main():
                     f"{(mine[at] if at < len(mine) else '(nothing)')!r}",
                 )
 
+    # ------------------------------------- citation address and publisher
+    # 2026-11-22. The 11-21 pass gave every citation an `@id` equal to its own
+    # url, which makes the url the document's identity in this graph. All 253
+    # cited urls were then fetched and each document's own `rel=canonical`
+    # read: every one answered 200, and **27 were not the address the document
+    # gives for itself**. A non-canonical url is therefore a second identifier
+    # for a document that already has one, which is the anonymous-node problem
+    # of 11-17 and 11-21 one level up, and it cannot be seen from inside the
+    # tree. The 26 corrected spellings are listed so a later run cannot
+    # reintroduce one by copying an old dispatch or following a stale link.
+    NON_CANONICAL_CITATION = {
+        # help.shopify.com moved its inventory manual into
+        # /manual/inventory-and-locations/ and 6 citations stayed behind.
+        "https://help.shopify.com/en/manual/products/inventory/fundamentals/inventory-states",
+        "https://help.shopify.com/en/manual/products/inventory/managing-inventory-quantities/inventory-states",
+        "https://help.shopify.com/en/manual/products/inventory/setup/selling-when-out-of-stock",
+        "https://help.shopify.com/en/manual/products/inventory/transfers/receive-inventory",
+        "https://help.shopify.com/en/manual/products/inventory/transfers",
+        "https://help.shopify.com/en/manual/fulfillment/setup/fulfillable-inventory",
+        # Five more help-centre documents that moved.
+        "https://help.shopify.com/en/manual/orders/deferred-payments",
+        "https://help.shopify.com/en/manual/orders/self-serve-returns",
+        "https://help.shopify.com/en/manual/shopify-flow/advanced-workflows",
+        "https://help.shopify.com/en/manual/promoting-marketing/create-marketing/create-marketing-automations",
+        "https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/profit-reports",
+        # Four urls with no /en/ locale segment, against 83 that carry one.
+        "https://help.shopify.com/manual/orders/self-serve-returns/managing-returns",
+        "https://help.shopify.com/manual/promoting-marketing/customer-emails",
+        "https://help.shopify.com/manual/b2b/catalogs/creating-catalogs",
+        "https://help.shopify.com/manual/checkout-settings/checkout-form-options",
+        # shopify.dev: /2026-10/ and /unstable/ reference pages canonicalize
+        # to /latest/, the API index to /latest, one guide lost a segment.
+        "https://shopify.dev/docs/api/admin-graphql/2026-10/enums/OrderDisplayFulfillmentStatus",
+        "https://shopify.dev/docs/api/admin-graphql/2026-10/objects/Abandonment",
+        "https://shopify.dev/docs/api/admin-graphql/unstable/connections/FulfillmentOrderConnection",
+        "https://shopify.dev/docs/api/admin-graphql/unstable/enums/PriceListCompareAtMode",
+        "https://shopify.dev/docs/apps/build/orders-fulfillment/inventory-management-apps/manage-quantities-states",
+        "https://shopify.dev/docs/api/admin-graphql",
+        # community.shopify.com: three pre-migration Khoros addresses and one
+        # slug spelled `fulfill` where the thread's own slug says `fulfil`.
+        "https://community.shopify.com/c/payments-shipping-and/no-products-under-the-general-shipping-profile/m-p/1310423",
+        "https://community.shopify.com/c/payments-shipping-and/why-are-new-products-missing-from-my-general-shipping-profile/m-p/1675492",
+        "https://community.shopify.com/c/shopify-discussions/newly-added-shipping-rates-not-showing-at-checkout/td-p/1648336",
+        "https://community.shopify.com/t/cannot-de-stock-item-from-location-because-of-unfulfilled-order-and-cannot-fulfill-the-order/19018",
+        # support.boldcommerce.com: the cited slug is truncated mid-word.
+        "https://support.boldcommerce.com/boldsubscriptions/why-don-t-shopify-price-updates-automatically-affe",
+    }
+
+    # The site's own entity nodes, by IRI, built the way the 11-20 knowsAbout
+    # loop builds them: a full definition carries a name and a sameAs list, and
+    # a dict holding nothing but an `@id` is a reference that cannot vouch for
+    # itself. Rebuilt here rather than shared, because the knowsAbout block
+    # below runs after this one and the order should not be load-bearing.
+    pub_canon = {}
+    for name in rendered:
+        for node in nodes(docs[name]):
+            if not isinstance(node, dict):
+                continue
+            for key in ("about", "mentions"):
+                value = node.get(key)
+                for ent in (value if isinstance(value, list) else [value]):
+                    if not isinstance(ent, dict) or ent.get("@type") != "Thing":
+                        continue
+                    ident = ent.get("@id")
+                    if not (isinstance(ident, str) and ident.startswith(WIKIDATA)):
+                        continue
+                    if isinstance(ent.get("sameAs"), list):
+                        pub_canon.setdefault(ident, ent)
+
+    host_publisher = defaultdict(set)   # citation host -> {publisher name}
+    publisher_ids = defaultdict(set)    # publisher name -> {@id or None}
+    last_segment = defaultdict(set)     # (host, final path segment) -> {url}
+
+    for name in sorted(page_citations):
+        for cite in page_citations[name]:
+            url = cite.get("url") or ""
+            label = cite.get("name", "?")
+
+            if url in NON_CANONICAL_CITATION:
+                fail(
+                    "citation_url_not_canonical",
+                    f"{name}: '{label}' cites {url}, which the document's own "
+                    "rel=canonical says is not its address (read 2026-11-22)",
+                )
+
+            parts = [p for p in url.split("/")[3:] if p]
+            if len(url.split("/")) > 2 and parts:
+                last_segment[(url.split("/")[2], parts[-1])].add(url)
+
+            # The publisher is stated twice on a citation: in the `publisher`
+            # node, and in the name's own `Publisher | Title` prefix, which is
+            # the only one of the two the md rendition and llms-full.txt show.
+            # 352 of 371 used the pipe; five used a colon and fifteen named no
+            # publication at all, so for those fifteen the two renditions the
+            # site tells a model to read instead of the page said who
+            # published nothing.
+            before, sep, after = label.partition(" | ")
+            if not sep or not before.strip() or not after.strip():
+                fail(
+                    "citation_name_without_publication",
+                    f"{name}: '{label}' does not name a publication; the "
+                    "house form is `Publisher | Title`",
+                )
+
+            pub = cite.get("publisher")
+            if pub is None:
+                fail("citation_without_publisher",
+                     f"{name}: '{label}' names no publisher")
+                continue
+            if not isinstance(pub, dict):
+                fail("citation_publisher_not_a_node",
+                     f"{name}: '{label}' publisher is {pub!r}, not a node")
+                continue
+            if pub.get("@type") != "Organization":
+                fail(
+                    "citation_publisher_not_an_org",
+                    f"{name}: '{label}' publisher is a "
+                    f"{pub.get('@type') or 'typeless node'}; schema.org's "
+                    "range for publisher is Organization or Person",
+                )
+            pub_name = pub.get("name")
+            if not pub_name:
+                fail("citation_publisher_without_name",
+                     f"{name}: '{label}' publisher names nothing")
+                continue
+            if url.split("/")[2:3]:
+                host_publisher[url.split("/")[2]].add(pub_name)
+            publisher_ids[pub_name].add(pub.get("@id"))
+
+            ident = pub.get("@id")
+            if ident is None:
+                continue
+            # A grounded publisher has to be the site's own node for that IRI
+            # and not a fresh assertion. wikidata.org is still refused from a
+            # run, so a publisher is the one place a pass would be tempted to
+            # invent an identifier it cannot check: the 10 third-party
+            # publishers are named and carry no `@id` on purpose.
+            if ident not in pub_canon:
+                fail(
+                    "citation_publisher_unknown_id",
+                    f"{name}: '{label}' is published by {pub_name!r} at "
+                    f"{ident}, which the site asserts nowhere else",
+                )
+                continue
+            want = pub_canon[ident]
+            for prop in ("name", "sameAs"):
+                if pub.get(prop) != want.get(prop):
+                    fail(
+                        "citation_publisher_not_canonical",
+                        f"{name}: '{label}' is published by {ident} with "
+                        f"{prop}={pub.get(prop)!r}, against "
+                        f"{want.get(prop)!r} where the site defines it",
+                    )
+
+    # One host publishes one publication, so a host given two publisher names
+    # is a drift rather than a distinction. Reported per host because the
+    # repair is to pick one.
+    for host, names_seen in sorted(host_publisher.items()):
+        if len(names_seen) > 1:
+            fail(
+                "citation_publisher_host_two_publishers",
+                f"{host} is published by {sorted(names_seen)} on different pages",
+            )
+    # And one publisher is one organization, grounded or not grounded, never
+    # both: a name that carries an IRI on one page and nothing on another
+    # leaves a consumer merging half the references.
+    for pub_name, ids in sorted(publisher_ids.items()):
+        if len(ids) > 1:
+            shown = sorted("none" if i is None else i for i in ids)
+            fail(
+                "citation_publisher_name_two_ids",
+                f"publisher {pub_name!r} is identified as {shown} "
+                "on different pages",
+            )
+
+    # llms.txt is the file a model reads first, and the 11-17, 11-19 and
+    # 11-21 rule is that whatever the site makes identifiable is said once
+    # there. Two facts are new today: the citations name their publisher, and
+    # every cited url has been checked against the document's own canonical.
+    # The paragraph is compared whole against LLMS_SOURCE_NOTE rather than
+    # searched for a phrase, because the 11-21 writer and the 11-22 writer
+    # both wrote this line from their own copy of it and the one that ran
+    # second reverted the other. Both now import the constant above, and this
+    # is what proves the file on disk agrees with it.
+    if os.path.exists("llms.txt"):
+        note = read("llms.txt")
+        got = re.search(r"^Source citations: .*$", note, re.M)
+        if not got:
+            fail("llms_without_source_note", "llms.txt: no 'Source citations:' line")
+        elif got.group(0) != LLMS_SOURCE_NOTE:
+            at = next((i for i, (a, b) in enumerate(
+                zip(got.group(0), LLMS_SOURCE_NOTE)) if a != b),
+                min(len(got.group(0)), len(LLMS_SOURCE_NOTE)))
+            fail(
+                "llms_source_note_mismatch",
+                "llms.txt: the Source citations paragraph differs from "
+                "LLMS_SOURCE_NOTE from character %d: %r against %r"
+                % (at, got.group(0)[at:at + 60], LLMS_SOURCE_NOTE[at:at + 60]),
+            )
+
+    # The offline half of the canonical finding, and the check that would have
+    # caught the inventory-states triple without a single fetch.
+    for (host, segment), group in sorted(last_segment.items()):
+        if len(group) > 1 and (host, segment) not in EXCEPTIONS["citation_shared_last_segment"]:
+            fail(
+                "citation_shared_last_segment",
+                f"{host} is cited at {len(group)} urls ending /{segment}: "
+                f"{sorted(group)}; one document under two addresses, or an "
+                "intended pair that belongs in EXCEPTIONS",
+            )
+
+    # ------------------------------------------ the card data line can wrap
+    # Added 2026-11-22 (QA pass). .art-coord is the data line under the lead
+    # card's artwork. The publishing run writes it with a non-breaking space
+    # between every word, so the string cannot wrap, and the card clips it:
+    # on 11-21 the reader was shown "PRODUCTS 1,482 . IN NO COLLECTION" with
+    # the number cut off at 320px. That pass relaxed one space in that one
+    # label; the run that shipped No 147 on 11-22 wrote the next label the
+    # same way and the defect came back the next morning. The invariant is
+    # that the label can break somewhere, which is one ordinary space.
+    for name in rendered:
+        for label in re.findall(r'<span class="art-coord">(.*?)</span>',
+                                read(name), re.S):
+            if " " not in html_unescape(label):
+                fail("art_coord_unbreakable",
+                     f"{name}: the .art-coord label {html_unescape(label)!r} "
+                     f"holds no ordinary space, so it cannot wrap and the "
+                     f"card clips it at the narrow widths")
+
+    # ------------------------------ one blank line before every "## " heading
+    # Added 2026-11-22 (QA pass). short_answer_tail above guards the
+    # zero-blank-line direction, which is the one that changes what pandoc
+    # renders. This guards the other direction, which changes nothing a parser
+    # sees and is still two scripts writing one block two ways: 12 of 101 md
+    # files opened "## The short answer" on two blank lines where 89 used one,
+    # and 5 llms-full.txt segments did the same for "## Common questions" and
+    # "## Read next".
+    def heading_gap(text, label):
+        for match in re.finditer(r"\n{3,}(## .+)", text):
+            blanks = len(match.group(0)) - len(match.group(1)) - 1
+            fail("rendition_heading_gap",
+                 f"{label}: {blanks} blank lines before {match.group(1)[:48]!r}, "
+                 f"where every other heading in the renditions has one")
+
+    for md_path in sorted(glob.glob(os.path.join("md", "*.md"))):
+        heading_gap(read(md_path), md_path)
+    if os.path.exists("llms-full.txt"):
+        for part in re.split(r"\n---\n", read("llms-full.txt")):
+            url = re.search(r"^URL: \S+/(\S+)$", part, re.M)
+            heading_gap(part, "llms-full.txt:" + (url.group(1) if url else "?"))
+
+    # -------------------------- the renditions carry the playbook verbatim
+    # Added 2026-11-22 (QA pass). The page's <pre id="playbook"> is the
+    # authority: the HowTo steps have been held to it since 10-18. Both
+    # renditions copy it into a fenced code block, and on 11-22 one md file
+    # and three llms-full.txt segments had lost the fence in three different
+    # ways, one of them swallowing 43% of the md file into a code block that
+    # never closed. A fence that does not close is invisible to every check
+    # that reads the text and obvious to every parser that renders it.
+    def _playbook_fence(text):
+        match = re.search(r"(?m)^```[a-zA-Z0-9]*\n(.*?)\n^```\s*$", text, re.S)
+        return match.group(1) if match else None
+
+    _llms_full_segments = {}
+    if os.path.exists("llms-full.txt"):
+        _full = read("llms-full.txt")
+        _marks = [(m.start(), m.group(1)) for m in
+                  re.finditer(r"^URL: " + re.escape(BASE) + r"(\S+)$", _full, re.M)]
+        for _i, (_pos, _slug) in enumerate(_marks):
+            _end = _marks[_i + 1][0] if _i + 1 < len(_marks) else len(_full)
+            _llms_full_segments[_slug] = _full[_pos:_end]
+
+    for name in rendered:
+        page = read(name)
+        block = re.search(r'<pre id="playbook"[^>]*>(.*?)</pre>', page, re.S)
+        if not block:
+            continue
+        want = html_unescape(re.sub(r"<[^>]+>", "", block.group(1))).strip("\n")
+        md_path = os.path.join("md", name[:-5] + ".md")
+        targets = []
+        if os.path.exists(md_path):
+            targets.append((md_path, read(md_path)))
+        if name in _llms_full_segments:
+            targets.append(("llms-full.txt:" + name, _llms_full_segments[name]))
+        for label, text in targets:
+            got = _playbook_fence(text)
+            if got is None:
+                opens = len([ln for ln in text.split("\n")
+                             if ln.strip().startswith("```")])
+                fail("playbook_rendition_mismatch",
+                     f"{label}: no closed ``` fence around the playbook "
+                     f"({opens} fence line(s) in the segment), so the block "
+                     f"the page shows as a playbook renders as prose or runs "
+                     f"to the end of the file as code")
+            elif got != want:
+                fail("playbook_rendition_mismatch",
+                     f"{label}: the fenced playbook is not the page's "
+                     f"<pre id=\"playbook\"> verbatim "
+                     f"({len(got.splitlines())} lines against "
+                     f"{len(want.splitlines())})")
+
+    # ------------------------ a page node names its document the way it does
+    # Added 2026-11-24. The 11-16 pass gave every dispatch a WebPage node and
+    # set its `name` from the page's <title>, which is capped at 60 characters
+    # for the search result and is written as a short keyword form. On 94 of
+    # 102 the two strings are equal and nothing showed; on 8 the page node
+    # named the document something the article, the visible <h1>, the
+    # og:title, the Markdown rendition and the feed all disagreed with
+    # ("Fix Shopify orders stuck in progress" against "How to catch the
+    # Shopify orders stuck in progress that never ship"). Two nodes on one
+    # page naming one document two ways is the drift of 10-25 and 11-17.
+    for name in rendered:
+        if name in EXCEPTIONS["page_node_exempt"]:
+            continue
+        page_nodes = list(nodes(docs[name]))
+        page = next((n for n in page_nodes if n.get("@type") in PAGE_TYPES), None)
+        if page is None:
+            continue
+        got = page.get("name")
+        if got and got.endswith(" | Dugong"):
+            fail("node_name_with_site_suffix",
+                 f"{name}: the {page['@type']} name is {got!r}, which is the "
+                 f"browser-tab title; the suffix belongs to the tab and not "
+                 f"to the document's own name")
+        article = next(
+            (n for n in page_nodes if n.get("@type") in ("BlogPosting", "Article")),
+            None,
+        )
+        if article is None or not article.get("headline") or not got:
+            continue
+        want = html_unescape(re.sub(r"\s+", " ", article["headline"])).strip()
+        if got != want:
+            fail("page_node_name_not_headline",
+                 f"{name}: page node name is {got!r}, article headline is "
+                 f"{want!r}")
+
+    # ------------------------------- every ItemList says what it collects
+    # Added 2026-11-24. Nine of the twelve ItemList nodes carry a description
+    # and on all nine it is the page's own description verbatim, so the
+    # convention existed and three lists sat outside it: the two author
+    # archives and the question index, which are the site's three largest.
+    # An ItemList is what an answer engine reads to decide what a collection
+    # is. Raised unchanged on six consecutive reports before this one.
+    for name in rendered:
+        for node in nodes(docs[name]):
+            if node.get("@type") == "ItemList" and not node.get("description"):
+                fail("itemlist_without_description",
+                     f"{name}: ItemList {node.get('name')!r} carries "
+                     f"{len(node.get('itemListElement', []))} items and no "
+                     f"description")
+
+    # ------------------- the question index's counts agree with its own list
+    # Added 2026-11-24. The 10-24 pass added "every count a page writes next
+    # to a list it owns agrees with that list" and read the mastheads and the
+    # guide headings. It did not read a dek or a sentence of body prose, so
+    # on the question index the masthead said "529 QUESTIONS . 101
+    # DISPATCHES" and was right while the dek said 88 dispatches and the body
+    # said 451 questions, both for a month. The dek is not only prose: it is
+    # also the meta description, the og: and twitter: descriptions and the
+    # description of the CollectionPage and of the ItemList, so one stale
+    # number was the string a search result shows for the one page whose
+    # purpose is to index every question the archive answers.
+    _qi = "shopify-automation-questions.html"
+    if _qi in rendered:
+        _page = read(_qi)
+        _dispatches = len(set(re.findall(r'href="/?([a-z0-9\-]+)\.html#faq-', _page)))
+        _questions = 0
+        for node in nodes(docs[_qi]):
+            if node.get("@type") == "ItemList":
+                _questions = len(node.get("itemListElement", []))
+        _body = re.sub(r"<script.*?</script>", " ", _page, flags=re.S)
+        _body = re.sub(r"<style.*?</style>", " ", _body, flags=re.S)
+        _prose = re.sub(r"\s+", " ", html_unescape(re.sub(r"<[^>]+>", " ", _body)))
+        _targets = [("visible page", _prose)]
+        for _prop in ("description", "og:description", "twitter:description"):
+            _m = re.search(
+                r'(?:name|property)="%s" content="([^"]*)"' % re.escape(_prop), _page
+            )
+            if _m:
+                _targets.append((_prop, html_unescape(_m.group(1))))
+        for node in nodes(docs[_qi]):
+            if node.get("description"):
+                _targets.append((node.get("@type", "node") + ".description",
+                                 node["description"]))
+        for _label, _text in _targets:
+            for _claim in re.findall(r"\b(\d[\d,]*)\s+(?:Dugong field )?dispatches\b",
+                                     _text):
+                if int(_claim.replace(",", "")) != _dispatches:
+                    fail("question_index_count_claim",
+                         f"{_qi} ({_label}): claims {_claim} dispatches, "
+                         f"its own #faq-N links reach {_dispatches}")
+            for _claim in re.findall(r"\ball (\d[\d,]*) of them\b", _text):
+                if int(_claim.replace(",", "")) != _questions:
+                    fail("question_index_count_claim",
+                         f"{_qi} ({_label}): claims all {_claim} of them, "
+                         f"its own ItemList holds {_questions}")
+
+
+    # --------------------------------------- section, range and guide naming
+    # A dispatch states its section in four renditions at once: the
+    # <meta property="article:section">, the BlogPosting articleSection, the
+    # <category> of its feed item and the "- Section:" line of its Markdown
+    # twin. Nothing had ever read any of them. On 2026-11-25 all four were read
+    # for the first time and 103 of 104 dispatches were right: "research" is
+    # the site's content-type pill and 6,437 cards carry it, so a uniform
+    # "Research" is the convention rather than drift. The exception was the one
+    # page where it mattered. the-death-of-the-drag-and-drop-builder.html is
+    # the site's lead essay, labelled "essay" by both cards that link to it and
+    # by the homepage tag filter, and all four of its machine-readable
+    # renditions filed it as Research. articleSection is what places a document
+    # in a publication's taxonomy, so the only non-research piece on the site
+    # was invisible as one to every engine that reads the field.
+    #
+    # The pill is the authority because it is the rendition a reader sees.
+    # The window is 20,000 characters because the longest card body carrying a
+    # pill on the site today is 2,780, and a 2,600 bound silently missed the
+    # homepage featured card during this pass's own planted-defect run. The
+    # match is still non-greedy to the first </a>, so a wider bound cannot
+    # reach into the next card.
+    _pill = {}
+    for _name in rendered:
+        _page = read(_name)
+        for _m in re.finditer(r'<a[^>]+href="([a-z0-9\-]+\.html)"[^>]*>(.{0,20000}?)</a>',
+                              _page, re.S):
+            _target = _m.group(1)
+            if _target not in posts:
+                continue
+            _tag = re.search(r'class="tag tag-([a-z]+)">([^<]+)<', _m.group(2))
+            if _tag:
+                _pill.setdefault(_target, {}).setdefault(_tag.group(2).strip(), set()).add(_name)
+    for _name in posts:
+        _labels = _pill.get(_name)
+        if not _labels:
+            fail("article_section_no_card_tag",
+                 f"{_name}: no card anywhere links to it with a content-type pill, "
+                 f"so its section field is grounded in nothing")
+            continue
+        if len(_labels) > 1:
+            _shown = []
+            for _k, _v in sorted(_labels.items()):
+                _pages = sorted(_v)
+                _where = ", ".join(_pages[:3]) + (
+                    f" and {len(_pages) - 3} more" if len(_pages) > 3 else "")
+                _shown.append(f"{_k!r} on {len(_pages)} card(s) ({_where})")
+            fail("card_tag_two_labels",
+                 f"{_name}: cards disagree about what it is: " + "; ".join(_shown))
+            continue
+        _label = next(iter(_labels))
+        _page = read(_name)
+        _said = {}
+        _meta = re.search(r'property="article:section" content="([^"]*)"', _page)
+        if _meta:
+            _said["meta article:section"] = _meta.group(1)
+        for _node in nodes(docs[_name]):
+            if _node.get("@type") in ("BlogPosting", "Article") and _node.get("articleSection"):
+                _said["articleSection"] = _node["articleSection"]
+        _md = "md/" + _name.replace(".html", ".md")
+        if os.path.exists(_md):
+            _line = re.search(r"^- Section: (.+)$", read(_md), re.M)
+            if _line:
+                _said["md Section line"] = _line.group(1).strip()
+        for _item in items:
+            _link = _item.find("link")
+            if _link is not None and (_link.text or "").endswith("/" + _name):
+                _cat = _item.find("category")
+                if _cat is not None:
+                    _said["feed category"] = (_cat.text or "").strip()
+        for _where, _value in sorted(_said.items()):
+            if _value.lower() != _label.lower():
+                fail("article_section_not_card_tag",
+                     f"{_name} ({_where}): says {_value!r}, every card that links to it "
+                     f"says {_label!r}")
+
+    # Nine pages write a date range beside a list of dispatches they own: the
+    # eight topic guides and the two author archives. On 2026-11-25 the ranges
+    # were read against those lists for the first time. The eight guides agreed
+    # exactly. priya-singh.html claimed MAY 28 2026 -> OCT 24 2026 while the
+    # first card ten lines below it was dated NOV 25 and 12 of her dispatches
+    # had shipped after the date the masthead named as her last. The publishing
+    # run had rewritten that page the same morning and updated the count beside
+    # the range without touching the range, which is the 2026-11-24 shape: a
+    # number written twice on one page disagreeing with itself. The 2026-10-24
+    # rule was "every count a page writes next to a list it owns agrees with
+    # that list"; a date range is a count of a different kind and was outside
+    # it.
+    _months = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
+    _published = {}
+    for _name in posts:
+        for _node in nodes(docs[_name]):
+            if _node.get("@type") == "BlogPosting" and _node.get("datePublished"):
+                _published[_name] = _node["datePublished"][:10]
+    for _name in rendered:
+        _page = read(_name)
+        for _m in re.finditer(r"([A-Z]{3} \d\d(?: \d{4})?) &rarr; ([A-Z]{3} \d\d \d{4})",
+                              _page):
+            _linked = [_u for _u in set(re.findall(r'href="([a-z0-9\-]+\.html)"', _page))
+                       if _u in _published]
+            if not _linked:
+                fail("archive_date_range_claim",
+                     f"{_name}: writes the range {_m.group(1)} -> {_m.group(2)} "
+                     f"and links no dated dispatch")
+                continue
+            _dates = sorted(_published[_u] for _u in _linked)
+            def _stamp(_iso):
+                _y, _mo, _d = _iso.split("-")
+                return f"{_months[int(_mo) - 1]} {_d} {_y}"
+            _want_start, _want_end = _stamp(_dates[0]), _stamp(_dates[-1])
+            _have_start = _m.group(1)
+            if len(_have_start) <= 6:
+                _have_start = f"{_have_start} {_want_start[-4:]}"
+            if _have_start != _want_start:
+                fail("archive_date_range_claim",
+                     f"{_name}: range starts {_have_start}, its own "
+                     f"{len(_dates)} dated dispatches start {_want_start}")
+            if _m.group(2) != _want_end:
+                fail("archive_date_range_claim",
+                     f"{_name}: range ends {_m.group(2)}, its own "
+                     f"{len(_dates)} dated dispatches end {_want_end}")
+
+    # A dispatch names its guide twice: the BlogPosting's isPartOf
+    # CollectionPage and the middle crumb of its BreadcrumbList. Both carry a
+    # name and a url. On 2026-11-25 all 103 filed dispatches agreed, and
+    # renaming one crumb in a scratch tree changed nothing the checker noticed.
+    # The 2026-11-24 pass found nine page nodes naming their document something
+    # the document does not call itself; this is the same hole one level up,
+    # where the thing being named is the guide rather than the article.
+    for _name in posts:
+        _art = None
+        _crumbs = []
+        for _node in nodes(docs[_name]):
+            if _node.get("@type") == "BlogPosting":
+                _art = _node
+            if _node.get("@type") == "BreadcrumbList":
+                _crumbs = _node.get("itemListElement", []) or []
+        if _art is None:
+            continue
+        _part = _art.get("isPartOf") or []
+        if isinstance(_part, dict):
+            _part = [_part]
+        _cols = [_p for _p in _part if isinstance(_p, dict)
+                 and _p.get("@type") == "CollectionPage"]
+        if not _cols:
+            continue
+        if len(_cols) > 1:
+            fail("breadcrumb_guide_not_collection",
+                 f"{_name}: isPartOf names {len(_cols)} CollectionPages")
+            continue
+        _col = _cols[0]
+        _col_url = (_col.get("url") or "").rstrip("/")
+        _hit = []
+        for _c in _crumbs:
+            _it = _c.get("item")
+            _url = _it if isinstance(_it, str) else (_it or {}).get("@id") or ""
+            if _url.rstrip("/") == _col_url:
+                _hit.append(_c)
+        if not _hit:
+            fail("breadcrumb_guide_not_collection",
+                 f"{_name}: isPartOf names the guide {_col.get('name')!r} at "
+                 f"{_col_url}, and no breadcrumb crumb points there")
+            continue
+        if _hit[0].get("name") != _col.get("name"):
+            fail("breadcrumb_guide_not_collection",
+                 f"{_name}: breadcrumb calls its guide {_hit[0].get('name')!r}, "
+                 f"isPartOf calls the same url {_col.get('name')!r}")
+
+
+    # ----------------------------------------------- 2026-11-25 QA pass
+    # Four invariants, one per defect that pass found, each of which the
+    # checker was blind to on the morning it ran.
+
+    # A FAQPage Question node is addressed at #faq-N. On 2026-11-25 the last
+    # two nodes on how-to-make-shopify-wholesale-customers-tax-exempt carried
+    # each other's anchors: #faq-4 named the AI-verification question and
+    # carried its answer while #faq-4 on the page is the tax-charging one, so
+    # an engine lifting the node landed on a different question than it
+    # quoted. The question index, the md twin and llms-full.txt all followed
+    # the page, which is why nothing else caught it. Both halves are checked
+    # because the name and the answer moved together.
+    _FAQ_ITEM = re.compile(
+        r'<div class="faq-item" id="(faq-\d+)">\s*<h2 class="faq-q"[^>]*>(.*?)'
+        r'</h2>\s*<p class="faq-a" id="([^"]+)">(.*?)</p>', re.S)
+
+    def _flat(chunk):
+        return re.sub(r"\s+", " ", html_unescape(re.sub(r"<[^>]+>", "", chunk))).strip()
+
+    for name in posts:
+        text = read(name)
+        on_page = {}
+        for anchor, question, answer_id, answer in _FAQ_ITEM.findall(text):
+            on_page[anchor] = (_flat(question), _flat(answer), answer_id)
+        if not on_page:
+            continue
+        for block in re.findall(
+                r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', text, re.S):
+            try:
+                data = json.loads(block)
+            except Exception:
+                continue  # jsonld_parse owns this
+
+            def _questions(node, out):
+                if isinstance(node, dict):
+                    if node.get("@type") == "Question":
+                        out.append(node)
+                    for value in node.values():
+                        _questions(value, out)
+                elif isinstance(node, list):
+                    for value in node:
+                        _questions(value, out)
+
+            found = []
+            _questions(data, found)
+            for node in found:
+                anchor = (node.get("@id") or "").split("#")[-1]
+                if anchor not in on_page:
+                    continue
+                want_q, want_a, answer_id = on_page[anchor]
+                got_q = re.sub(r"\s+", " ", node.get("name", "")).strip()
+                if got_q != want_q:
+                    fail("faqpage_anchor_text_mismatch",
+                         f"{name}: the Question addressed #{anchor} is named "
+                         f"{got_q!r} and #{anchor} on the page asks {want_q!r}")
+                answer = node.get("acceptedAnswer") or {}
+                got_a = re.sub(r"\s+", " ", answer.get("text", "")).strip()
+                if got_a and got_a != want_a:
+                    fail("faqpage_anchor_text_mismatch",
+                         f"{name}: the answer under #{anchor} is not the "
+                         f"<p class=\"faq-a\"> the page shows at #{answer_id}")
+
+    # llms-full.txt is the rendition answer engines are pointed at, and on
+    # 2026-11-25 it headed the FAQ three ways: 75 segments wrote
+    # "## Frequently asked questions", 8 wrote "## FAQ" and 20 wrote the
+    # "## Common questions" that the page, all 103 md twins and this file's
+    # own SECTION_BY_LABEL agree on. Every one of those segments advertised
+    # "Common questions (...#faq-heading)" in its own `Section anchors:`
+    # header line, so 83 headers named a section their body did not contain.
+    # The existing check reads that header line against the md and never
+    # reads the body, which is how four spellings survived. Nine of them also
+    # wrote each question as a bold run inside a paragraph instead of the
+    # `### ` heading the other 94 use, so the question stopped being a unit
+    # anything could address or lift.
+    _SEG = re.compile(r"(?m)(?=^URL: %s)" % re.escape(BASE))
+
+    def _unfenced(chunk):
+        out, fenced = [], False
+        for line in chunk.split("\n"):
+            if line.lstrip().startswith("```"):
+                fenced = not fenced
+                continue
+            if not fenced:
+                out.append(line)
+        return "\n".join(out)
+
+    if llms_full:
+        for segment in _SEG.split(llms_full):
+            if not segment.startswith("URL: "):
+                continue
+            seg_name = segment.split("\n", 1)[0][len(BASE) + 5:].strip()
+            header = segment.split("\n\n", 1)[0]
+            anchors = [ln for ln in header.split("\n")
+                       if ln.startswith("Section anchors: ")]
+            if not anchors or "Common questions (" not in anchors[0]:
+                continue
+            plain = _unfenced(segment)
+            heads = re.findall(r"(?m)^## (.+)$", plain)
+            if "Common questions" not in [h.strip() for h in heads]:
+                other = [h.strip() for h in heads
+                         if re.search(r"(?i)question|faq", h)]
+                fail("llms_full_faq_label",
+                     f"{seg_name}: the segment header advertises "
+                     f"'Common questions' and the body heads that section "
+                     f"{(other[0] if other else 'nothing')!r}")
+                continue
+            after = plain.split("\n## Common questions", 1)[1]
+            stop = re.search(r"(?m)^(## |---$)", after)
+            block = after[:stop.start()] if stop else after
+            if not re.search(r"(?m)^### ", block):
+                n_bold = len(re.findall(r"(?m)^\*\*[^*]+\?\*\*", block))
+                fail("llms_full_faq_question_level",
+                     f"{seg_name}: its {n_bold} questions are bold runs "
+                     f"inside a paragraph, not the '### ' headings the md "
+                     f"twin and the other segments give them")
+
+    # A dispatch's section structure is one thing said in three places. On
+    # 2026-11-25 four segments of llms-full.txt headed sections the page does
+    # not carry, and one md twin dropped one the page does. Both directions
+    # matter: section_anchor_pairs builds the advertised anchor list from the
+    # md, so a heading the md drops is a section of the page that no
+    # rendition gives an address to, and a heading llms-full adds is one an
+    # engine can cite and a reader cannot find. Furniture is excluded because
+    # the FAQ and Read next blocks are sections of the page without being
+    # <h2>s inside the article.
+    _FURNITURE = set(SECTION_BY_LABEL)
+    for name in posts:
+        if name in EXCEPTIONS["rendition_section_structure"]:
+            continue
+        md_path = os.path.join("md", name[:-5] + ".md")
+        if not os.path.exists(md_path):
+            continue
+        text = read(name)
+        start = re.search(r"<article\b", text)
+        if not start:
+            continue
+        article = text[start.start(): text.find("</article>", start.start())]
+        page_heads = [
+            _flat(inner) for attr, inner in
+            re.findall(r"<h2([^>]*)>(.*?)</h2>", article, re.S)
+            if not any(cls in attr for cls in NON_SECTION_H2)
+        ]
+        md_heads = [h.strip() for h in re.findall(
+            r"(?m)^## (.+)$", _unfenced(read(md_path)))
+            if h.strip() not in _FURNITURE]
+        if md_heads != page_heads:
+            missing = [h for h in page_heads if h not in md_heads]
+            extra = [h for h in md_heads if h not in page_heads]
+            fail("rendition_section_headings",
+                 f"{md_path}: md heads {len(md_heads)} sections and the page "
+                 f"carries {len(page_heads)}; missing from md {missing[:2]}, "
+                 f"not on the page {extra[:2]}")
+        if llms_full:
+            at = llms_full.find("URL: %s%s" % (BASE, name))
+            if at >= 0:
+                end = llms_full.find("\nURL: %s" % BASE, at + 10)
+                chunk = llms_full[at: end if end > 0 else len(llms_full)]
+                lf_heads = [h.strip() for h in re.findall(
+                    r"(?m)^## (.+)$", _unfenced(chunk))
+                    if h.strip() not in _FURNITURE]
+                if lf_heads != page_heads:
+                    missing = [h for h in page_heads if h not in lf_heads]
+                    extra = [h for h in lf_heads if h not in page_heads]
+                    fail("rendition_section_headings",
+                         f"{name}: its llms-full.txt segment heads "
+                         f"{len(lf_heads)} sections and the page carries "
+                         f"{len(page_heads)}; missing {missing[:2]}, "
+                         f"not on the page {extra[:2]}")
+
+    # The site quotes with straight marks: 1,125 quoted phrases in running
+    # prose and, before this pass, exactly one of 541 FAQ questions with
+    # curly ones, which travelled into the page, its JSON-LD, the question
+    # index twice, the md twin and llms-full.txt. The brand tagline is the
+    # one deliberate exception and is written with &ldquo;/&rdquo; entities
+    # on 98 pages, so a literal curly mark anywhere is the defect shape.
+    for name in sorted(glob.glob("*.html")) + sorted(glob.glob("md/*.md")) + [
+            "llms.txt", "llms-full.txt", "feed.xml"]:
+        if not os.path.exists(name):
+            continue
+        body = read(name)
+        hits = len(re.findall(r"[“”]", body))
+        if hits:
+            spot = re.search(r".{0,45}[“”].{0,45}", body, re.S)
+            fail("curly_double_quote",
+                 f"{name}: {hits} literal curly double quote(s) where the "
+                 f"site writes straight ones: "
+                 f"{re.sub(chr(10), ' ', spot.group(0)) if spot else ''!r}")
+
+    # A segment's `Section anchors:` header is its own table of contents, and
+    # until 2026-11-26 nothing read it against the body it describes. The
+    # 11-25 pass added llms_full_faq_label for the FAQ heading alone, which
+    # is one row of that table; this is the whole table, both directions.
+    # It is the check the 11-25 report's closing lesson asks for: a check
+    # that compares one file's index against another file has verified two
+    # summaries and zero content. On 2026-11-26 three segments advertised
+    # "Read next (...#related-heading)" and carried no "## Read next" body,
+    # while their md twins carried it, and nothing saw them: the FAQ check
+    # only reads the FAQ row, and rendition_section_headings excludes the
+    # FAQ and Read next blocks as furniture, which is exactly where the gap
+    # was. The one dispatch whose section structure is a live editorial
+    # question is exempt through the same set rendition_section_headings
+    # uses.
+    _ADVERTISED_EXEMPT = {"how-to-make-shopify-wholesale-customers-tax-exempt.html"}
+    if llms_full:
+        for segment in _SEG.split(llms_full):
+            if not segment.startswith("URL: "):
+                continue
+            seg_name = segment.split("\n", 1)[0][len(BASE) + 5:].strip()
+            header = segment.split("\n\n", 1)[0]
+            line = [ln for ln in header.split("\n")
+                    if ln.startswith("Section anchors: ")]
+            if not line:
+                continue
+            advertised = [
+                re.sub(r"\s*\(https?://[^)]*\)\s*$", "", part).strip()
+                for part in line[0][len("Section anchors: "):].split("; ")
+                if part.strip()
+            ]
+            body = [h.strip() for h in
+                    re.findall(r"(?m)^## (.+)$", _unfenced(segment))]
+            # The two directions do not share an exception set. A header
+            # that advertises a section the body does not contain is a
+            # defect on every dispatch but one: on
+            # how-to-make-shopify-wholesale-customers-tax-exempt.html the
+            # three names in question are the editorial renames the 11-25
+            # report left for a writer, and the sections themselves are
+            # present under other names. A body heading the header does not
+            # list is the other half of that same editorial question, so
+            # there the wider set applies.
+            if seg_name not in _ADVERTISED_EXEMPT:
+                for label in advertised:
+                    if label not in body:
+                        fail("llms_full_section_advertised_absent",
+                             f"{seg_name}: its header advertises the section "
+                             f"{label!r} and the body has no '## {label}'")
+            if seg_name not in EXCEPTIONS["rendition_section_structure"]:
+                for head in body:
+                    if head not in advertised:
+                        fail("llms_full_section_unadvertised",
+                             f"{seg_name}: the body heads {head!r} and its "
+                             f"own 'Section anchors:' line does not list it")
+
+    # Rendered prose writes "&" as "&amp;": 474 of them against, on
+    # 2026-11-26, two bare ones. Dispatch No 151 shipped "Google & YouTube"
+    # into two visible <p class="faq-a"> answers the morning this check was
+    # written. A bare ampersand in a text node is invalid HTML, html-validate
+    # flags it, and it is one following character away from being parsed as
+    # an entity reference. Script blocks are skipped because JSON-LD is not
+    # HTML text and writes the character raw and correctly.
+    _ENTITY = re.compile(r"&(?![a-zA-Z][a-zA-Z0-9]{1,8};|#[0-9]+;|#x[0-9a-fA-F]+;)")
+    for name in sorted(rendered):
+        body = read(name)
+        body = re.sub(r"(?s)<script\b.*?</script>", "", body)
+        body = re.sub(r"(?s)<style\b.*?</style>", "", body)
+        body = re.sub(r"(?s)<!--.*?-->", "", body)
+        text = re.sub(r"<[^>]+>", " ", body)
+        for hit in _ENTITY.finditer(text):
+            fail("raw_ampersand",
+                 f"{name}: a bare '&' in rendered prose where the site "
+                 f"writes '&amp;': "
+                 f"{re.sub(chr(10), ' ', text[max(0, hit.start() - 35):hit.start() + 35]).strip()!r}")
+        # Attribute values are text too, and a meta description or an href
+        # query string is the other half of the same defect. None today;
+        # the check is here so the half that is clean stays clean.
+        for tag in re.finditer(r"(?s)<[a-zA-Z][^>]*>", body):
+            for attr in re.finditer(r'([a-zA-Z-]+)="([^"]*)"', tag.group(0)):
+                if _ENTITY.search(attr.group(2)):
+                    fail("raw_ampersand",
+                         f"{name}: a bare '&' in the {attr.group(1)} "
+                         f"attribute: {attr.group(2)[:70]!r}")
+
+
+    # ------------------------------ claims about a field nobody has read
+    # Added 2026-11-29. Three fields the site writes on every page and no
+    # check had ever opened. All three hold on the tree they were written
+    # against, which is the point: a field that is never read is not thereby
+    # correct, it is unverified, and the 11-25 pass found the version of that
+    # where uniformity was itself the defect. These read the field against the
+    # thing it describes rather than against another rendition of itself.
+
+    def _png_size(path):
+        """(width, height) from a PNG IHDR, or None for anything else."""
+        try:
+            with open(path, "rb") as handle:
+                head = handle.read(24)
+        except OSError:
+            return None
+        if len(head) < 24 or head[:8] != b"\x89PNG\r\n\x1a\n":
+            return None
+        return (int.from_bytes(head[16:20], "big"),
+                int.from_bytes(head[20:24], "big"))
+
+    def _image_objects(node, path=""):
+        """Every ImageObject anywhere under a node. They are nested on this
+        site: a page's is at @graph[]/image, the publisher's at
+        @graph[]/publisher/logo, and the homepage carries one per blogPost."""
+        if isinstance(node, dict):
+            if node.get("@type") == "ImageObject":
+                yield path, node
+            for key, value in node.items():
+                yield from _image_objects(value, path + "/" + key)
+        elif isinstance(node, list):
+            for index, value in enumerate(node):
+                yield from _image_objects(value, path + "[%d]" % index)
+
+    # datePublished for every rendered page, keyed by filename, so an
+    # ItemList's order claim can be held against the dates of the pages it
+    # actually lists rather than against its own position integers.
+    _published = {}
+    for _name in rendered:
+        _hit = re.search(r'"datePublished":\s*"([^"]+)"', read(_name))
+        if _hit:
+            _published[_name] = _hit.group(1)
+
+    for name in rendered:
+        text = read(name)
+
+        # -- itemListOrder against the dates of the pages it lists.
+        # The two author archives and the eight topic guides declare
+        # ItemListOrderDescending and are newest-first; the question index and
+        # the automation round-up declare Ascending and list in-page anchors,
+        # which resolve to no page and are skipped rather than guessed at. A
+        # node where fewer than two items resolve is skipped: there is nothing
+        # for an order to be wrong about.
+        for node in nodes(docs[name]):
+            if node.get("@type") != "ItemList":
+                continue
+            declared = str(node.get("itemListOrder") or "")
+            if not declared:
+                continue
+            short = declared.rsplit("/", 1)[-1]
+            if short not in ("ItemListOrderAscending", "ItemListOrderDescending"):
+                fail("itemlist_order_claim",
+                     f"{name}: itemListOrder is {declared!r}, which this check "
+                     f"cannot evaluate; it reads Ascending and Descending only")
+                continue
+            # This holds a list of PAGES against those pages' dates. Two
+            # of the twelve lists index anchors inside pages instead: the
+            # question index carries 547 items at <page>.html#faq-N over 104
+            # distinct pages, and the automation round-up's four items name
+            # no page at all. A host page's datePublished is not the sort key
+            # of a list of sections within it, so a list whose items carry
+            # fragments is not this check's business. The two shapes are
+            # cleanly separated today, 10 lists with 0 fragments and fully
+            # distinct targets against 1 with 547 of 547, so a list that
+            # mixes them is a shape this check cannot read and says so rather
+            # than passing in silence.
+            elements = [e for e in (node.get("itemListElement") or [])
+                        if isinstance(e, dict)]
+            fragmented = [e for e in elements if "#" in str(e.get("url") or "")]
+            if fragmented and len(fragmented) != len(elements):
+                fail("itemlist_order_claim",
+                     f"{name}: {len(fragmented)} of {len(elements)} items in a "
+                     f"list claiming {short} carry a fragment and the rest do "
+                     f"not; this check reads a list of pages or a list of "
+                     f"anchors, not one that is both")
+                continue
+            if fragmented:
+                continue
+            dates = []
+            for element in elements:
+                url = element.get("url") or ""
+                target = url.rsplit("/", 1)[-1]
+                if target in _published:
+                    dates.append((target, _published[target]))
+            if len(dates) < 2:
+                continue
+            if len({target for target, _ in dates}) != len(dates):
+                fail("itemlist_order_claim",
+                     f"{name}: a list claiming {short} names the same page "
+                     f"more than once, so its order cannot be held against "
+                     f"those pages' dates")
+                continue
+            values = [value for _, value in dates]
+            ascending = all(values[i] <= values[i + 1] for i in range(len(values) - 1))
+            descending = all(values[i] >= values[i + 1] for i in range(len(values) - 1))
+            want_ascending = short == "ItemListOrderAscending"
+            if want_ascending and not ascending:
+                actual = "descending" if descending else "neither"
+                fail("itemlist_order_claim",
+                     f"{name}: the list claims {short} and its {len(values)} "
+                     f"resolved items run {actual} by datePublished "
+                     f"({values[0]} then {values[1]} ... {values[-1]})")
+            if not want_ascending and not descending:
+                actual = "ascending" if ascending else "neither"
+                fail("itemlist_order_claim",
+                     f"{name}: the list claims {short} and its {len(values)} "
+                     f"resolved items run {actual} by datePublished "
+                     f"({values[0]} then {values[1]} ... {values[-1]})")
+            if not want_ascending and not descending:
+                actual = "ascending" if ascending else "neither"
+                fail("itemlist_order_claim",
+                     f"{name}: the list claims {short} and its {len(values)} "
+                     f"resolved items run {actual} by datePublished "
+                     f"({values[0]} then {values[1]} ... {values[-1]})")
+
+        # -- every speakable cssSelector names an element on its own page.
+        # speakable is the field that tells a voice assistant and an answer
+        # engine which parts of the page to read out. A selector that matches
+        # nothing is not a degraded answer, it is no answer, and it fails
+        # silently because the field has no visible rendition. 104 dispatches
+        # name .article-title, .short-answer and .faq; the lead essay carries
+        # no FAQ and names .article-dek in its place. short_answer_not_speakable
+        # already holds the .short-answer entry; this holds the other two and
+        # any later addition.
+        for node in nodes(docs[name]):
+            speakable = node.get("speakable")
+            if not isinstance(speakable, dict):
+                continue
+            for selector in speakable.get("cssSelector") or []:
+                if not re.fullmatch(r"\.[A-Za-z][-\w]*", selector or ""):
+                    fail("speakable_selector_unsupported",
+                         f"{name}: speakable names {selector!r}, which is not a "
+                         f"single class selector; this check reads those only, "
+                         f"so it must not be left to pass in silence")
+                    continue
+                token = selector[1:]
+                if not re.search(r'class="[^"]*\b' + re.escape(token) + r'\b[^"]*"', text):
+                    fail("speakable_selector_unresolved",
+                         f"{name}: speakable names {selector} and no element on "
+                         f"the page carries that class")
+
+        # -- a declared width and height is the file's width and height.
+        # og-image.png is 1200x630 and apple-touch-icon.png is 180x180, and
+        # every ImageObject on the site states one of those pairs. A social
+        # card is laid out from the stated numbers before the bytes arrive, so
+        # a stated pair that the file contradicts is a broken card everywhere
+        # the page is shared, and nothing on the page would show it.
+        for where, node in _image_objects(docs[name]):
+            width, height = node.get("width"), node.get("height")
+            if width is None and height is None:
+                continue
+            url = str(node.get("url") or node.get("contentUrl") or "")
+            local = url.rsplit("/", 1)[-1].split("#")[0].split("?")[0]
+            if not local or not os.path.exists(local):
+                continue
+            size = _png_size(local)
+            if size is None:
+                fail("image_object_dims",
+                     f"{name}: {where} states {width}x{height} for {local}, "
+                     f"whose dimensions this check cannot read")
+                continue
+            if (width, height) != size:
+                fail("image_object_dims",
+                     f"{name}: {where} states {width}x{height} for {local}, "
+                     f"which is {size[0]}x{size[1]}")
+
+
+    # ------------------------------------------- head fields nothing read
+    # Added 2026-11-29 (second pass). Eight fields stated on every page that
+    # none of the then 148 categories opened. Each was measured before its
+    # check was written and each held, so none of this is a repair; it is the
+    # 11-25 lesson applied, that an unread field is unverified however
+    # uniform it looks, and the 11-29 one, that a claim checked only against
+    # copies of itself is unverified in a worse way. Every comparison below
+    # therefore terminates somewhere outside the field's own renditions: the
+    # PNG on disk, the <html lang> attribute, the sitemap, or the graph.
+    _FONT_HOST = "fonts.googleapis.com"
+    _FONT_MARK = "onload=\"this.media='all'\""
+    for name in rendered:
+        page = read(name)
+        # ---- the font stylesheet must not block first paint
+        # Measured 2026-11-29 in the container with the font response delayed
+        # 2s: blocking first contentful paint 2172ms on index.html against
+        # 172ms for the non-blocking triple, and the sheet applies either way.
+        # It is the site's only external resource, so this one link is the
+        # whole of its render-blocking cost. The pattern is pinned here rather
+        # than in a template because each publishing run types the <head> as a
+        # literal inside its own throwaway builder.
+        # The noscript fallback is a stylesheet link with no media="print",
+        # and that is correct: it is what a reader with JavaScript off gets.
+        # It has to come out of the page before the blocking scan, or the
+        # pattern this check exists to require is what it reports. The first
+        # version of this check did exactly that and fired on all 120 pages.
+        _outside_ns = re.sub(r"<noscript>.*?</noscript>", " ", page, flags=re.S)
+        _font_links = re.findall(r'<link[^>]*%s[^>]*>' % re.escape(_FONT_HOST),
+                                 _outside_ns)
+        _sheets = [l for l in _font_links if 'rel="stylesheet"' in l]
+        _blocking = [l for l in _sheets if 'media="print"' not in l]
+        if not re.search(r'<link[^>]*%s' % re.escape(_FONT_HOST), page):
+            pass
+        elif _blocking:
+            fail("font_css_blocking",
+                 f"{name}: the Google Fonts stylesheet blocks first paint: "
+                 f"{_blocking[0][:120]}")
+        else:
+            _preload = [l for l in _font_links
+                        if 'rel="preload"' in l and 'as="style"' in l]
+            _async = [l for l in _sheets if _FONT_MARK in l]
+            _noscript = re.findall(
+                r'<noscript><link rel="stylesheet" href="[^"]*%s[^"]*" /></noscript>'
+                % re.escape(_FONT_HOST), page)
+            if not (len(_preload) == 1 and len(_async) == 1 and len(_noscript) == 1):
+                fail("font_css_pattern",
+                     f"{name}: expected one preload, one non-blocking "
+                     f"stylesheet and one noscript fallback for the font CSS, "
+                     f"found {len(_preload)}, {len(_async)} and {len(_noscript)}")
+            else:
+                _urls = set(re.findall(
+                    r'href="(https://%s/css2\?[^"]+)"' % re.escape(_FONT_HOST), page))
+                if len(_urls) != 1:
+                    fail("font_css_pattern",
+                         f"{name}: the font links name {len(_urls)} different "
+                         f"URLs; a reader would fetch each of them")
+        # ---- the rest need a page node and a graph, which 404.html has not
+        if name in EXCEPTIONS["noindex_allowed"]:
+            continue
+        _graph = nodes(docs[name])
+        _post = [n for n in _graph
+                 if n.get("@type") in ("BlogPosting", "Article")]
+
+        def _meta_of(_key, _attr="property", _page=page):
+            _m = re.search(r'<meta %s="%s" content="([^"]*)"'
+                           % (_attr, re.escape(_key)), _page)
+            return _m.group(1) if _m else None
+
+        # ---- article:published_time / article:modified_time
+        _pairs = (("article:published_time", "datePublished"),
+                  ("article:modified_time", "dateModified"))
+        for _key, _field in _pairs:
+            _said = _meta_of(_key)
+            if _said is None:
+                continue
+            _held = [n[_field][:10] for n in _post if n.get(_field)]
+            if _held and _said[:10] != _held[0]:
+                fail("article_time_claim",
+                     f"{name}: <meta {_key}> says {_said} and its "
+                     f"{_field} says {_held[0]}")
+            if _key == "article:modified_time":
+                _lm = lastmod.get(expected_url(name))
+                if _lm and _said[:10] != _lm[:10]:
+                    fail("article_time_claim",
+                         f"{name}: <meta {_key}> says {_said} and its "
+                         f"sitemap lastmod says {_lm}")
+        # ---- article:author / meta name=author
+        _author_names = []
+        for _node in _post:
+            _a = _node.get("author")
+            for _one in (_a if isinstance(_a, list) else [_a]):
+                if isinstance(_one, dict) and _one.get("name"):
+                    _author_names.append(_one["name"])
+                elif isinstance(_one, dict) and _one.get("@id"):
+                    for _cand in _graph:
+                        if _cand.get("@id") == _one["@id"] and _cand.get("name"):
+                            _author_names.append(_cand["name"])
+        _channels = {"meta name=author": _meta_of("author", "name"),
+                     "meta article:author": _meta_of("article:author")}
+        for _where, _value in sorted(_channels.items()):
+            if _value is None:
+                continue
+            if _author_names and _value != _author_names[0]:
+                fail("article_author_claim",
+                     f"{name}: {_where} says {_value!r} and the "
+                     f"BlogPosting author is {_author_names[0]!r}")
+        if (_channels["meta name=author"] and _channels["meta article:author"]
+                and _channels["meta name=author"] != _channels["meta article:author"]):
+            fail("article_author_claim",
+                 f"{name}: the two author meta tags disagree: "
+                 f"{_channels['meta name=author']!r} and "
+                 f"{_channels['meta article:author']!r}")
+        # ---- og:locale against <html lang> and every inLanguage
+        _locale = _meta_of("og:locale")
+        _lang = re.search(r'<html lang="([^"]+)"', page)
+        if _locale is None:
+            fail("og_locale_claim",
+                 f"{name}: no og:locale, so a share card has no language")
+        else:
+            _base = _locale.split("_")[0]
+            if _lang and _base != _lang.group(1).split("-")[0]:
+                fail("og_locale_claim",
+                     f"{name}: og:locale says {_locale} and <html lang> says "
+                     f"{_lang.group(1)}")
+            _in = sorted({n["inLanguage"] for n in _graph
+                          if isinstance(n.get("inLanguage"), str)})
+            for _value in _in:
+                if _value.split("-")[0] != _base:
+                    fail("og_locale_claim",
+                         f"{name}: og:locale says {_locale} and an inLanguage "
+                         f"on the same page says {_value}")
+            if len(_in) > 1:
+                fail("og_locale_claim",
+                     f"{name}: the graph states {len(_in)} different "
+                     f"inLanguage values: {', '.join(_in)}")
+        # ---- og:image:width / height against the PNG on disk
+        _w, _h = _meta_of("og:image:width"), _meta_of("og:image:height")
+        if _w or _h:
+            _src = _meta_of("og:image") or ""
+            _local = _src.rsplit("/", 1)[-1].split("#")[0].split("?")[0]
+            if not _local or not os.path.exists(_local):
+                fail("og_image_meta_dims",
+                     f"{name}: og:image names {_src!r}, which is not a file "
+                     f"in this tree, so its stated size is unverifiable")
+            else:
+                _size = _png_size(_local)
+                if _size is None:
+                    fail("og_image_meta_dims",
+                         f"{name}: og:image:width/height state {_w}x{_h} for "
+                         f"{_local}, whose dimensions this check cannot read")
+                elif (_w, _h) != (str(_size[0]), str(_size[1])):
+                    fail("og_image_meta_dims",
+                         f"{name}: og:image:width/height state {_w}x{_h} for "
+                         f"{_local}, which is {_size[0]}x{_size[1]}")
+        # ---- the two image alt channels
+        _oga, _twa = _meta_of("og:image:alt"), _meta_of("twitter:image:alt", "name")
+        if (_oga is None) != (_twa is None):
+            fail("image_alt_channel_mismatch",
+                 f"{name}: one of og:image:alt and twitter:image:alt is "
+                 f"present and the other is not")
+        elif _oga is not None and _oga != _twa:
+            fail("image_alt_channel_mismatch",
+                 f"{name}: og:image:alt and twitter:image:alt differ")
+
+    # ---- keywords, in the renditions that are one writer's output
+    # The md line and the JSON-LD field agree on all 107 dispatches, so they
+    # are locked to each other. The meta tag is a different list on 86 pages
+    # and is deliberately NOT locked: see the 11-29-2 report, open item on
+    # which list is authoritative. What holds regardless of that answer is
+    # that a list exists, says something, and is this page's own.
+    _kw_meta, _kw_ld, _kw_md = {}, {}, {}
+
+    def _split_kw(_value):
+        if isinstance(_value, list):
+            return [str(_x).strip() for _x in _value]
+        return [_x.strip() for _x in str(_value).split(",")]
+
+    for name in rendered:
+        page = read(name)
+        _m = re.search(r'<meta name="keywords" content="([^"]*)"', page)
+        if _m:
+            _kw_meta[name] = _split_kw(_m.group(1))
+        elif name not in EXCEPTIONS["noindex_allowed"]:
+            fail("keywords_missing",
+                 f"{name}: no <meta name=\"keywords\">, which every other "
+                 f"rendered page carries")
+        for _node in nodes(docs[name]):
+            if _node.get("@type") in ("BlogPosting", "Article") and _node.get("keywords"):
+                _kw_ld[name] = _split_kw(_node["keywords"])
+    for name in posts:
+        _md = "md/" + name.replace(".html", ".md")
+        if not os.path.exists(_md):
+            continue
+        _line = re.search(r"(?mi)^- keywords:\s*(.*)$", read(_md))
+        if _line:
+            _kw_md[name] = _split_kw(_line.group(1))
+        if name not in _kw_ld:
+            fail("keywords_missing",
+                 f"{name}: a dispatch with no keywords in its BlogPosting")
+        if name not in _kw_md:
+            fail("keywords_missing",
+                 f"{name}: a dispatch whose md twin states no keywords")
+    for name in sorted(set(_kw_ld) & set(_kw_md)):
+        if _kw_ld[name] != _kw_md[name]:
+            _only_ld = [k for k in _kw_ld[name] if k not in _kw_md[name]]
+            _only_md = [k for k in _kw_md[name] if k not in _kw_ld[name]]
+            fail("keywords_rendition_divergence",
+                 f"{name}: the BlogPosting keywords and the md twin's "
+                 f"keywords line differ: "
+                 f"{len(_only_ld)} only in the JSON-LD ({', '.join(_only_ld[:3])}), "
+                 f"{len(_only_md)} only in the md ({', '.join(_only_md[:3])})"
+                 if (_only_ld or _only_md) else
+                 f"{name}: the BlogPosting keywords and the md twin's "
+                 f"keywords line hold the same phrases in a different order")
+    _seen = {}
+    for _where, _lists in (("meta", _kw_meta), ("JSON-LD", _kw_ld)):
+        for name, _list in sorted(_lists.items()):
+            _clean = [k for k in _list if k]
+            if not _clean:
+                fail("keywords_missing",
+                     f"{name}: its {_where} keywords list is empty")
+                continue
+            # A stray or trailing comma leaves an empty phrase in the list.
+            # Found by a planted defect that this check's first version let
+            # through: it dropped empty entries before counting, so a list
+            # reading ", scheduled price change, ..." passed in silence.
+            # 0 of the 333 lists on the site carry one today.
+            if len(_clean) != len(_list):
+                fail("keywords_empty_entry",
+                     f"{name}: its {_where} keywords list holds "
+                     f"{len(_list) - len(_clean)} empty phrase(s), so a comma "
+                     f"is stray or trailing")
+            _dupes = sorted({k for k in _clean if _clean.count(k) > 1})
+            if _dupes:
+                fail("keywords_duplicate_within_page",
+                     f"{name}: its {_where} keywords list repeats "
+                     f"{', '.join(repr(d) for d in _dupes)}")
+            _key = (_where, tuple(sorted(_clean)))
+            if _key in _seen:
+                fail("keywords_shared_between_pages",
+                     f"{name}: its {_where} keywords list is identical to "
+                     f"{_seen[_key]}'s, so neither page's topic is its own")
+            else:
+                _seen[_key] = name
+
+    # A frosted panel is a legibility device only while the blur applies.
+    # `.nav` is rgba(246,246,241,.72) over whatever article text happens to be
+    # scrolling beneath it, and nothing else holds that text back. Rendered at
+    # 390px on 2026-11-29 with backdrop-filter disabled, the text ran straight
+    # through the wordmark and all three nav links. The site carried no
+    # @supports block of any kind at the time, on any page. This check is the
+    # pairing rule: a selector that leans on backdrop-filter for contrast must
+    # ship a fallback for the browsers that do not apply it.
+    for name in sorted(rendered):
+        body = read(name)
+        if "backdrop-filter" not in body:
+            continue
+        if "@supports not ((backdrop-filter" not in body:
+            fail("backdrop_filter_without_fallback",
+                 f"{name}: uses backdrop-filter for a translucent panel and "
+                 f"carries no '@supports not ((backdrop-filter ...' fallback, "
+                 f"so the content behind it is legible wherever the blur is not")
+
+    # Decorative glyphs the site paints as typography are furniture, not
+    # content, and every one of them is aria-hidden so a screen reader does
+    # not read it out: the byline and hero dividers, the author avatar. On
+    # 2026-11-29 one was not. index.html carried
+    # <span class="quote-mark">"</span>, a 52px lime quote glyph above a
+    # pull-quote heading, exposed to assistive technology while its four
+    # siblings on the same page were hidden. The exposed one is the one
+    # nobody reads, which is the shape this site keeps producing.
+    _DECORATIVE = ("quote-mark", "hero-divider", "byline-divider",
+                   "author-ava", "card-rule", "dot")
+    for name in sorted(rendered):
+        body = read(name)
+        # The predicate is a glyph, not a class: an empty <span class="dot">
+        # is a CSS circle with no text node and a screen reader reads nothing
+        # from it. The class stays on the list so the day someone puts a
+        # character inside one, this fires.
+        for tag in re.finditer(r'<span\b([^>]*)>([^<]*)</span>', body):
+            attrs, inner = tag.group(1), tag.group(2)
+            if not inner.strip():
+                continue
+            cls = re.search(r'class="([^"]*)"', attrs)
+            if not cls:
+                continue
+            classes = cls.group(1).split()
+            if not any(c in _DECORATIVE for c in classes):
+                continue
+            if 'aria-hidden="true"' not in attrs:
+                fail("decorative_glyph_not_hidden",
+                     f"{name}: <span class={cls.group(1)!r}> is decorative "
+                     f"typography and is not aria-hidden=\"true\", so a screen "
+                     f"reader reads the glyph out as content")
+
+
+    # ------------------------------------------------- claims that rot on a
+    # ------------------------------------------------- calendar boundary
+    # Added 2026-12-04. `ticker_month` above was the only member of this
+    # class the checker held, and it was the pass's one red invariant on
+    # arrival: November held 16 dispatches, the span said 16, and it had been
+    # false since 00:00 on 2026-12-01 because the month turned rather than
+    # because anything broke. These two are the rest of the class. Both are
+    # true today and both are false on 2027-01-01, on every page at once, and
+    # no publishing run goes back over a footer or a masthead.
+    #
+    # The predicate is "behind the current year", not "not equal to", because
+    # a page published in June legitimately keeps saying 2026 for the rest of
+    # 2026, and because a range adopted later ("(c) 2024-2026") should pass on
+    # its last year. Years ahead of the current one are left alone: that is a
+    # different defect and this check has never seen one.
+    _this_year = datetime.now().year
+    # Two spellings on the site, 46 literal and 73 as the entity, both
+    # rendering identically; the numeric forms are read too so a later run
+    # cannot reintroduce the blind spot in a third spelling.
+    _YEAR_CLAIM = re.compile(
+        r"(?:©|&copy;|&#169;|&#x0*a9;)\s*"
+        r"(?:(\d{4})\s*[-–—]\s*)?(\d{4})", re.I)
+    _year_targets = sorted(rendered) + sorted(stubs)
+    for _extra in ("feed.xml",):
+        if os.path.exists(_extra):
+            _year_targets.append(_extra)
+    for _name in _year_targets:
+        for _m in _YEAR_CLAIM.finditer(read(_name)):
+            _stated = int(_m.group(2))
+            if _stated < _this_year:
+                fail("copyright_year_stale",
+                     f"{_name}: the copyright notice says {_m.group(0).strip()!r} "
+                     f"and the year is {_this_year}; one sed over the tree "
+                     f"moves every notice at once")
+
+    # The masthead's volume label carries the year beside the volume number.
+    # Only the year is read here: the volume number is an editorial series
+    # label and nothing on the site says what increments it.
+    if "index.html" in rendered:
+        _home = read("index.html")
+        _vol = re.findall(r"VOL\.\s*(\d+)\s*\S{0,4}?\s*(\d{4})", _home)
+        if not _vol:
+            fail("masthead_year_stale", "index.html: no parseable VOL. label")
+        else:
+            for _num, _year in _vol:
+                if int(_year) < _this_year:
+                    fail("masthead_year_stale",
+                         f"index.html: the masthead says VOL. {_num} "
+                         f"· {_year} and the year is {_this_year}; the "
+                         f"label appears twice because the ticker duplicates "
+                         f"its track")
     # --------------------------------------------------------------- report
     print(f"seo-check: {len(rendered)} rendered pages, {len(stubs)} redirect stubs, "
           f"{len(posts)} dispatches, {len(locs)} sitemap URLs, {len(items)} feed items")

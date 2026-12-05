@@ -21,7 +21,6 @@ The bill arrives before the explanation. Your Shopify invoice is heavier than la
 
 Every one of those charges has a story, and every story is sitting in a place you will never look: the timeline of a single order you fulfilled and stopped thinking about weeks ago.
 
-
 ## The short answer
 
 The price you pay at label purchase is only a quote. Shopify's billing documentation says that after you ship, the carrier verifies the correct label price and debits or credits the difference, and the parcel is usually delivered anyway, so nothing fails and nobody looks. The adjustment and the carrier's reason land in one order's timeline while the money lands aggregated on your next Shopify bill, and nothing joins them.

@@ -1,0 +1,143 @@
+# Every entity the site is `about`, `mentions` or `knowsAbout`, asked of both
+# APIs on 2026-11-23 through the Claude desktop browser pane, which reaches
+# wikidata.org where curl and WebFetch do not. Three reports in a row recorded
+# the Wikidata half of this grounding as unverifiable; it is not.
+#
+# 111 distinct Wikidata items, 1173 references, 110 English Wikipedia targets.
+# Wikipedia: action=query&prop=pageprops&ppprop=wikibase_item|disambiguation
+#            &redirects=1, 50 titles per request, 3 requests.
+# Wikidata:  action=wbgetentities&props=sitelinks&sitefilter=enwiki, 111 ids.
+#
+# **9 of the 111 entities carry at least one address that is not the concept's.**
+# One in twelve, against one in nine for the 253 cited urls on 2026-11-22.
+#     4  Wikipedia URL is a redirect; the id is right
+#     2  Wikipedia URL is a Wikimedia disambiguation page, and so is the id
+#     1  Wikipedia article does not exist, and the id is a different thing
+#     2  Wikidata id is not the item's own identifier: one is a redirect to
+#        another item, one is an empty item with no label, description or
+#        sitelink in any language
+#
+# 11 distinct addresses were corrected and 1 dead URL dropped. Every
+# replacement is an IRI one of the two APIs returned, so nothing is invented:
+# each new item's own label and description name the concept the page is about.
+# The one entity the site already documented as Wikidata-only, Click and
+# collect, was the single unverified claim this pass confirmed as correct.
+#
+# Wikidata reported exactly two anomalies over the 111 ids: Q2516951 is a
+# redirect to Q2108466, and Q1972241 is an empty item. Every other id returned
+# an enwiki sitelink equal to the canonical title the Wikipedia request
+# returned for that same id, which is the agreement column below.
+#
+# columns: site name | site @id | site enwiki title | item the article carries | verdict
+
+Affiliate marketing            Q382453      Affiliate marketing                Q382453      ok
+Alt attribute                  Q1067764     Alt attribute                      Q1067764     ok
+Authorization hold             Q4347441     Authorization hold                 Q4347441     ok
+B2B e-commerce                 Q22906601    B2B e-commerce                     Q22906601    ok
+Backorder                      Q962928      Backorder                          Q962928      redirect -> Stockout; url corrected to /Stockout
+Bank reconciliation            Q332836      Reconciliation (accounting)        Q332836      ok
+Batch processing               Q661613      Batch processing                   Q661613      ok
+Bookkeeping                    Q3707847     Bookkeeping                        Q3707847     ok
+Breakage                       Q92796261    Breakage                           Q92796261    DISAMBIGUATION PAGE; corrected to Q4959368; url corrected to /Breakage_(accounting)
+Build to order                 Q1003004     Build to order                     Q1003004     ok
+Business process automation    Q5001911     Business process automation        Q5001911     ok
+Business-to-business           Q325421      Business-to-business               Q325421      ok
+CAPTCHA                        Q484598      CAPTCHA                            Q484598      ok
+Capacity planning              Q1456934     Capacity planning                  Q1456934     ok
+Carding                        Q21822514    Carding (fraud)                    Q21822514    ok
+Chargeback                     Q3307525     Chargeback                         Q3307525     ok
+Click and collect              Q15794580    (none)                             -            wikidata-only by design, no enwiki sitelink; CONFIRMED
+Comma-separated values         Q935809      Comma-separated values             Q935809      ok
+Consumer protection            Q664183      Consumer protection                Q664183      ok
+Copywriting                    Q624896      Copywriting                        Q624896      ok
+Coupon                         Q11034548    Coupon                             Q11034548    ok
+Credit CARD Act of 2009        Q3002419     Credit CARD Act of 2009            Q3002419     ok
+Credit card                    Q161380      Credit card                        Q161380      ok
+Credit card fraud              Q83873       Credit card fraud                  Q83873       ok
+Customer lifetime value        Q1146253     Customer lifetime value            Q1146253     ok
+Customer relationship management Q485643      Customer relationship management   Q485643      ok
+Customer review                Q5196473     Customer review                    Q5196473     ok
+Customer service               Q1060653     Customer service                   Q1060653     ok
+Customs                        Q182290      Customs                            Q182290      ok
+DMARC                          Q3011385     DMARC                              Q3011385     ok
+Data deduplication             Q1182260     Data deduplication                 Q1182260     ok
+De minimis                     Q287088      De minimis                         Q287088      ok
+Dimensional weight             Q2532935     Dimensional weight                 Q2532935     ok
+Discounts and allowances       Q291046      Discounts and allowances           Q291046      ok
+Distribution center            Q1229659     Distribution center                Q1229659     ok
+Drop shipping                  Q1542702     Drop shipping                      Q1542702     ok
+E-commerce                     Q484847      E-commerce                         Q484847      ok
+Electronic data interchange    Q690189      Electronic data interchange        Q690189      ok
+Email spam                     Q13512320    Email spam                         Q13512320    ok
+Engraving                      Q139106      Engraving                          Q139106      ok
+Freight audit                  Q5501370     Freight audit                      Q5501370     ok
+Freight consolidation          Q3050847     Consolidation (business)           Q3050847     ok
+Freight rate                   Q927345      Freight rate                       Q927345      ok
+Gift                           Q184303      Gift                               Q184303      ok
+Gift card                      Q554910      Gift card                          Q554910      ok
+Gift wrapping                  Q1516291     Gift wrapping                      Q1516291     ok
+Google Ads                     Q271982      Google Ads                         Q271982      ok
+Gross margin                   Q11157999    Gross margin                       Q11157999    ok
+HTTP 404                       Q404         HTTP 404                           Q404         ok
+Harmonized System              Q2294130     Harmonized System                  Q2294130     ok
+Internet bot                   Q191865      Internet bot                       Q191865      ok
+Inventory                      Q815410      Inventory                          Q815410      ok
+Inventory management           Q3761396     Inventory management (business)    Q3761396     ok
+Inventory management software  Q6059927     Inventory management software      Q6059927     ok
+Inventory turnover             Q1800351     Inventory turnover                 Q1800351     ok
+Invoice                        Q190581      Invoice                            Q190581      ok
+Last mile (transportation)     Q6494801     Last mile (transportation)         Q6494801     ok
+Low-code development platform  Q30589910    Low-code development platform      Q30589910    ok
+Market segmentation            Q363057      Market segmentation                Q363057      ok
+Merchandising                  Q740777      Merchandising                      Q740777      ok
+Meta element                   Q251684      Meta element                       Q251684      ok
+Natural language programming   Q17081452    Natural-language programming       Q17081452    redirect -> Natural language programming; url corrected to /Natural_language_programming
+Observability (software)       Q115800581   Observability (software)           Q115800581   ok
+Onboarding                     Q7091744     Onboarding                         Q7091744     ok
+Online advertising             Q624902      Online advertising                 Q624902      ok
+Online shopping                Q212930      Online shopping                    Q212930      ok
+Order fulfillment              Q1473552     Order fulfillment                  Q1473552     ok
+Order processing               Q7100700     Order processing                   Q7100700     ok
+Package theft                  Q85791740    Package theft                      Q85791740    ok
+Package tracking               Q7122894     Package tracking                   Q7122894     ok
+Payment processor              Q12738586    Payment processor                  Q12738586    ok
+Personalization                Q1000371     Personalization                    Q1000371     ok
+Phantom inventory              Q7180610     Phantom inventory                  Q7180610     ok
+Point of sale                  Q386147      Point of sale                      Q386147      ok
+Pre-order                      Q4376555     Pre-order                          Q4376555     ok
+Price                          Q160151      Price                              Q160151      ok
+Price adjustment               Q7242607     Price adjustment (retail)          Q7242607     ok
+Pricing                        Q2516951     Pricing                            Q2108466     wikidata redirect -> Q2108466; corrected to Q2108466
+Product bundling               Q1020767     Product bundling                   Q1020767     ok
+Product launch                 Q1395034     Product launch                     Q1395034     redirect -> New product development; url corrected to /New_product_development
+Product return                 Q166778      Product return                     Q166778      ok
+Promotion (marketing)          Q353163      Promotion (marketing)              Q353163      ok
+Proof of delivery              Q322385      Proof of delivery                  Q322385      ok
+Purchase order                 Q643327      Purchase order                     Q643327      ok
+Regulatory compliance          Q626741      Regulatory compliance              Q626741      ok
+Reseller                       Q15080920    Reseller                           Q15080920    ok
+Return fraud                   Q7317165     Return fraud                       Q7317165     ok
+Return to sender               Q2146483     Return to sender                   Q2146483     DISAMBIGUATION PAGE; corrected to Q4114630; url corrected to /Dead_letter_mail
+Reverse logistics              Q1345498     Reverse logistics                  Q1345498     ok
+Sales                          Q194189      Sales                              Q194189      ok
+Sales tax                      Q11055488    Sales tax                          Q11055488    ok
+Search engine optimization     Q180711      Search engine optimization         Q180711      ok
+Shelf life                     Q1689021     Shelf life                         Q1689021     ok
+Shipping                       Q651658      Freight transport                  Q651658      ok
+Shipping label                 Q7498793     Shipping label                     -            NO SUCH ARTICLE; corrected to Q117208324
+Shopify                        Q7501150     Shopify                            Q7501150     ok
+Small business                 Q1109680     Small business                     Q1109680     ok
+Social proof                   Q2993355     Social proof                       Q2993355     ok
+Spambot                        Q2306702     Spambot                            Q2306702     ok
+Stock keeping unit             Q399757      Stock keeping unit                 Q399757      ok
+Subscription business model    Q1972241     Subscription business model        Q322948      EMPTY ITEM, no label/description/sitelink; article is Q322948; corrected to Q322948
+Tag (metadata)                 Q658349      Tag (metadata)                     Q658349      ok
+Third-party logistics          Q1500317     Third-party logistics              Q1500317     ok
+Track and trace                Q446087      Track and trace                    Q446087      ok
+URL redirection                Q1236807     URL redirection                    Q1236807     ok
+Value-added tax                Q128635      Value-added tax                    Q128635      ok
+Warehouse                      Q181623      Warehouse                          Q181623      ok
+Warehouse management system    Q278660      Warehouse management system        Q278660      ok
+Web accessibility              Q808932      Web accessibility                  Q808932      ok
+Wholesale                      Q220695      Wholesaling                        Q220695      ok
+Workflow automation            Q627335      Workflow automation                Q627335      redirect -> Workflow; url corrected to /Workflow

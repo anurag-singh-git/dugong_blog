@@ -23,7 +23,6 @@ Somebody on your team now spends eleven minutes on this. They squint at the form
 
 Do that forty times across twelve states and you have built something that looks like a wholesale program and functions like an unlabeled box of paper. Merchants ask about this in the open: a recent Shopify community thread, titled roughly *how are you verifying tax exempt certificates or professional licenses for B2B customers*, describes exactly this process, reading the PDF, checking a state website, approving the customer by hand, and asks the obvious question of what happens when the account count grows.
 
-
 ## The short answer
 
 Shopify's tax exemption is a switch, not a record. Store the certificate itself, its number and a computed expiry date in customer metafields, set the per-state exemption rather than the blanket one, keep new accounts on taxed checkout until a human approves the document, and sweep the expiry dates on a schedule. Shopify Flow has no action to set tax exemption, and the reading and judging is the part that actually takes the time, which is why this belongs with an agent rather than a condition builder.

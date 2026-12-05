@@ -1,0 +1,109 @@
+knowsAbout grounding candidates, verified 2026-12-04
+====================================================
+
+Why this file exists
+--------------------
+Open item 5 has been raised in ten reports: the bare-string entries on the
+two author nodes and the Organization node are the only concepts on this site
+that are not grounded in Wikidata. Every report said the same two things: the
+lookups cannot be done from here because wikidata.org is not on the egress
+allow list in either shell, and the decision needs a yes or no to one
+question, "may a concept introduce an IRI the site does not otherwise use?"
+
+Both of those turned out to be answerable.
+
+The lookups were done through the browser pane, which reaches hosts neither
+shell nor WebFetch can (README, 2026-10-24). Everything below marked VERIFIED
+was read from wikidata.org's own wbgetentities API, label, description and
+enwiki sitelink together, not from a search result title.
+
+And the question was close to the wrong one. Of the 12 bare strings, NINE can
+be grounded in IRIs this site already uses on other pages. Only two need an
+IRI that is new to the site, and one of those has no good target at all. The
+blocker was never mostly the new-IRI policy. It was that nobody had compared
+the bare list against the 112 concepts the site had already identified.
+
+The 12 bare strings, and what is already on the site
+----------------------------------------------------
+"already on site" means the IRI appears in an `about` entity on some page and
+is therefore already covered by the existing invariant that every `about`
+entity carries a live Wikidata and Wikipedia sameAs.
+
+  bare string                  closest concept the site already identifies
+  ---------------------------  ------------------------------------------------
+  E-commerce operations        E-commerce                     Q484847   on site
+  Returns and refunds          Product return                 Q166778   on site
+  Payment fraud                Credit card fraud              Q83873    on site
+  Order management             Order processing               Q7100700  on site
+  Shipping and fulfillment     Shipping            Q651658  + Order fulfillment
+                               Q1473552                                 on site
+  E-commerce fraud and risk    Credit card fraud              Q83873    on site
+  Discounts and promotions     Discounts and allowances Q291046 + Promotion
+                               (marketing) Q353163                      on site
+  Wholesale and B2B commerce   Wholesale Q220695 + B2B e-commerce Q22906601
+                                                                        on site
+  Shopify automation           Shopify Q7501150 + Workflow automation Q627335
+                                                                        on site
+  No-code development          Low-code development platform  Q30589910 on site
+                               (near miss: the site's own entity is the
+                               low-code platform, not the no-code practice)
+  AI agents                    nothing on the site            NEW IRI needed
+  Product catalog operations   nothing on the site            no good target
+
+The two that would need an IRI new to this site
+-----------------------------------------------
+  AI agents
+    VERIFIED  Q132451509  label "AI agent"
+                          description "class of artificial intelligence"
+                          enwiki sitelink "AI agent"            present
+    Clean match, singular against the site's plural. Carries both a Wikidata
+    item and an English Wikipedia article, so it satisfies the existing
+    `about` entity rule without needing a wikidata_only_entity exception.
+
+  No-code development
+    VERIFIED  Q60741440   label "no-code development platform"
+                          description "software development graphical user
+                          interfaces and configuration only, i.e. no code
+                          writing"
+                          enwiki sitelink "No-code development platform"
+                                                                  present
+    Both Wikidata and Wikipedia present. The label names a class of PLATFORM
+    and the bare string names a PRACTICE, so this is a near miss in the same
+    direction as the site's existing Q30589910.
+
+  Product catalog operations
+    NOT VERIFIED and not recommended. wbsearchentities returns Q2038458
+    ("product catalog") and Q1735582 ("Product catalogue management"), both
+    with no English description and neither showing a Wikipedia article.
+    Nothing here is worth pointing at.
+
+Rejected on the way, and why it matters
+---------------------------------------
+  Order management -> Order management system  Q7100437
+    VERIFIED and REJECTED. The item has no English description and NO enwiki
+    sitelink, so it would need a wikidata_only_entity exception, and its label
+    names a software category rather than the practice the author node means.
+    The site already carries Order processing Q7100700 for the practice.
+
+  "credit card fraud" exists as at least two items, Q83873 and Q31324651.
+    The site already uses Q83873. Worth knowing before anyone grounds
+    "Payment fraud" from a search result rather than from the site.
+
+What is still a decision, and it is now a small one
+---------------------------------------------------
+Not one of the twelve is a pure identity, which is why no pass should apply
+this unattended and why ten passes were right to leave it:
+
+  * Five are compounds. `knowsAbout` is a list, so the honest grounding of
+    "Shipping and fulfillment" is two identified entities rather than one,
+    which changes the list's length and not only its contents.
+  * Four narrow or widen the claim. "Payment fraud" grounded in Credit card
+    fraud says something narrower than the author node means; "E-commerce
+    operations" grounded in E-commerce says something wider.
+  * One, Product catalog operations, has nothing to point at and should stay
+    a bare string whatever is decided for the rest.
+
+So the question to answer is no longer the policy one. It is: for each row
+above, ground it, split it into the two entities it names, or leave it a bare
+string? Three of the twelve answer themselves if the answer to the policy
+question is no, because nine of them never needed it.
