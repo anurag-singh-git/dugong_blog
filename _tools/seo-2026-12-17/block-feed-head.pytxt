@@ -1,0 +1,193 @@
+    # ------------------------------------------- feed and head field claims
+    # Added 2026-12-17. Found by inventorying every head-level meta/link
+    # channel and every feed/sitemap element against this file's own source,
+    # which is the 12-16 "dump the inventory, do not count the field you
+    # already know about" rule applied one level out from the graph.
+    #
+    # The feed states the article's name, its author, its section and its
+    # identity, and seo-check.py named none of those four anywhere: `guid`,
+    # `dc:creator` and `category` appeared in this file zero times, and the
+    # item `title` only as part of the channel-level title. The feed is
+    # documented here (11-20) as the one rendition that is written rather
+    # than copied, so it is the one that can drift on its own, and these are
+    # the four fields of it that nothing read.
+    #
+    # What that cost: on `how-to-handle-return-to-sender-orders-on-shopify`
+    # the feed item's title was the page's <title> minus the ` | Dugong`
+    # suffix, a 48-character form, while the h1, og:title, twitter:title,
+    # WebPage.name, BlogPosting.headline and the md twin's `# ` line all
+    # carried the full 84-character headline. That is the 10-25 defect
+    # exactly - a list built from <title> rather than from the headline, the
+    # one 404.html shipped - in the one rendition a reader subscribes to.
+    # It survived because <title> and headline are the same string on the 55
+    # dispatches whose headline fits under the 60-character cap, so more than
+    # half the corpus agrees with either source and no sample would show it.
+    _DC = "{http://purl.org/dc/elements/1.1/}creator"
+
+    def _feed_article(rel):
+        for _n in nodes(docs.get(rel, [])):
+            if _n.get("@type") == "BlogPosting":
+                return _n
+        return None
+
+    def _feed_author_name(rel, article):
+        _a = article.get("author")
+        if isinstance(_a, dict):
+            if _a.get("name"):
+                return _a["name"]
+            _ref = _a.get("@id")
+            for _n in nodes(docs.get(rel, [])):
+                if _n.get("@id") == _ref and _n.get("name"):
+                    return _n["name"]
+        return None
+
+    _feed_read = [0, 0, 0, 0]
+    for item in items:
+        _link = item.find("link")
+        _rel = (_link.text or "").replace(BASE, "") if _link is not None else ""
+        if _rel not in on_disk:
+            continue
+        _title = item.find("title")
+        _title = (_title.text or "").strip() if _title is not None else ""
+        _guid = item.find("guid")
+        _guid = (_guid.text or "").strip() if _guid is not None else None
+        _creator = item.find(_DC)
+        _creator = (_creator.text or "").strip() if _creator is not None else None
+        _category = item.find("category")
+        _category = (_category.text or "").strip() if _category is not None else None
+
+        # The identity half. `guid isPermaLink="true"` says this string is the
+        # item's address, so an item whose guid is not its own link publishes
+        # two addresses for one article and an aggregator may file it twice.
+        if _guid is None:
+            fail("feed_guid_missing", f"{_rel}: feed item carries no guid")
+        else:
+            _feed_read[0] += 1
+            if _guid != (_link.text or "").strip():
+                fail("feed_guid_not_link",
+                     f"{_rel}: guid {_guid} against link {(_link.text or '').strip()}")
+
+        # The site-name suffix belongs to the browser tab and never to a
+        # headline rendered anywhere else, which is the 10-25 rule. Checked
+        # ahead of the headline comparison because it names the cause rather
+        # than the symptom when a writer has read <title> instead.
+        if _title.endswith(TITLE_SUFFIX):
+            fail("feed_title_site_suffix",
+                 f"{_rel}: feed item title ends in the site-name suffix, so it "
+                 f"was built from <title> rather than from the headline: {_title!r}")
+
+        _article = _feed_article(_rel)
+        if _article is None:
+            continue
+        _headline = _article.get("headline")
+        if _headline is not None:
+            _feed_read[1] += 1
+            if _title != _headline:
+                fail("feed_title_not_headline",
+                     f"{_rel}: feed title {_title!r} against headline {_headline!r}")
+
+        _want_author = _feed_author_name(_rel, _article)
+        if _want_author is not None:
+            if _creator is None:
+                fail("feed_creator_missing",
+                     f"{_rel}: feed item names no dc:creator, while the page's "
+                     f"article is by {_want_author}")
+            else:
+                _feed_read[2] += 1
+                if _creator != _want_author:
+                    fail("feed_creator_not_author",
+                         f"{_rel}: dc:creator {_creator!r} against the article's "
+                         f"author {_want_author!r}")
+
+        _want_section = _article.get("articleSection")
+        if isinstance(_want_section, list):
+            _want_section = _want_section[0] if _want_section else None
+        if _want_section is not None and _category is not None:
+            _feed_read[3] += 1
+            if _category != _want_section:
+                fail("feed_category_not_section",
+                     f"{_rel}: feed category {_category!r} against articleSection "
+                     f"{_want_section!r}")
+
+    notes.append(
+        "feed item claims: %d guids, %d titles, %d dc:creator and %d category "
+        "values read against the page's own graph" % tuple(_feed_read))
+
+    # The feed states the site's language a fifth time, beside og:locale, the
+    # html lang attribute and every inLanguage in the graph, which 11-29 pinned
+    # to each other and which this one was not part of. It is read by its
+    # primary subtag only: RSS `<language>` draws on its own value list, where
+    # `en-us` is a legitimate narrowing of the `en` the graph states, and which
+    # of the two the feed should carry is editorial. What cannot be true is the
+    # feed naming a different language from the page, which is the 11-29
+    # keywords precedent: enforce what holds whatever the editorial call is.
+    _feed_lang = feed.find("./channel/language")
+    _feed_lang = (_feed_lang.text or "").strip() if _feed_lang is not None else None
+    if _feed_lang is None:
+        fail("feed_language_missing", "feed.xml declares no <language>")
+    else:
+        _graph_langs = set()
+        for _n in nodes(docs.get("index.html", [])):
+            _one = _n.get("inLanguage")
+            if isinstance(_one, str):
+                _graph_langs.add(_one.split("-")[0].lower())
+        if _graph_langs and _feed_lang.split("-")[0].lower() not in _graph_langs:
+            fail("feed_language_claim",
+                 "feed.xml says language %r and the homepage graph says %s"
+                 % (_feed_lang, ", ".join(sorted(_graph_langs))))
+        notes.append("feed language: %r against the graph's %s"
+                     % (_feed_lang, ", ".join(sorted(_graph_langs)) or "nothing"))
+
+    # og:type and twitter:title, on 130 of 130 pages each and named nowhere in
+    # this file until today. og:type is the field that tells every social and
+    # several answer-engine crawlers what kind of thing the page is, and the
+    # site already states that in its own page node; twitter:title is the
+    # fourth rendition of the headline in the head, and og:title, the second,
+    # has been pinned since 10-16 while this one was not. Both agree today on
+    # all 130, which is what makes them a convention worth holding rather than
+    # a defect worth reporting.
+    def _head_meta(_text, _kind, _key):
+        """A meta tag's content, whichever order its two attributes are in."""
+        _pat = r'<meta[^>]*\b%s="%s"[^>]*>' % (_kind, re.escape(_key))
+        _tag = re.search(_pat, _text, re.I)
+        if _tag is None:
+            return None
+        _content = re.search(r'\bcontent="([^"]*)"', _tag.group(0), re.I)
+        return _content.group(1) if _content else None
+
+    _ogtype_read = [0, 0]
+    for name in rendered:
+        _text = read(name)
+        # Read tolerantly of attribute order, which is the 12-07 tag_open
+        # lesson: a check that matches one spelling of a tag reads zero pages
+        # the day the writer swaps two attributes, and its output is
+        # byte-identical to a pass. The coverage note below is the other half
+        # of that guard - it counts what was read rather than inferring it.
+        _ogtype = _head_meta(_text, "property", "og:type")
+        _ogt = _head_meta(_text, "property", "og:title")
+        _twt = _head_meta(_text, "name", "twitter:title")
+        if _ogt is not None and _twt is not None:
+            _ogtype_read[1] += 1
+            if _ogt != _twt:
+                fail("twitter_title_not_og",
+                     f"{name}: twitter:title {_twt!r} against og:title {_ogt!r}")
+        if _ogtype is None:
+            fail("og_type_missing", f"{name}: no og:type")
+            continue
+        _ogtype_read[0] += 1
+        if name in posts:
+            _want = "article"
+        elif any(_n.get("@type") == "ProfilePage"
+                 and _n.get("url") == expected_url(name)
+                 for _n in nodes(docs[name])):
+            _want = "profile"
+        else:
+            _want = "website"
+        if _ogtype != _want:
+            fail("og_type_wrong",
+                 f"{name}: og:type is {_ogtype!r} and this page's own "
+                 f"node makes it {_want!r}")
+    notes.append("og:type read on %d of %d rendered pages, twitter:title "
+                 "against og:title on %d" % (_ogtype_read[0], len(rendered),
+                                             _ogtype_read[1]))
+

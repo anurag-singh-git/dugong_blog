@@ -1,0 +1,30 @@
+# Two new entities, asked of the Wikidata wbgetentities API on 2026-12-08 through
+# the Claude desktop browser pane, which reaches wikidata.org where curl and
+# WebFetch do not. Added for dispatch Nº 158, on translations going stale after a
+# product edit, which is the site's first localization topic.
+#
+# Request: action=wbgetentities&sites=enwiki&titles=<title>|<title>
+#          &props=info|labels|sitelinks&languages=en&sitefilter=enwiki&format=json
+#
+# Both ids returned their own item, their own English label, and an enwiki
+# sitelink equal to the title the dispatch cites. Neither is a redirect and
+# neither is a Wikimedia disambiguation page, so both are clean by the same test
+# the 2026-11-23 pass applied to the other 111.
+#
+# columns: site name | site @id | enwiki sitelink the API returned | verdict
+
+Internationalization and localization  Q41271   Internationalization and localization  ok
+Machine translation                    Q79798   Machine translation                    ok
+
+# Raw, trimmed to the fields that matter:
+#   Q41271  labels.en.value = "internationalization and localization"
+#           sitelinks.enwiki.title = "Internationalization and localization"
+#           lastrevid 2523278736, modified 2026-07-27T06:51:46Z
+#   Q79798  labels.en.value = "machine translation"
+#           sitelinks.enwiki.title = "Machine translation"
+#           lastrevid 2567668574, modified 2026-11-10T19:31:00Z
+#
+# The site's running total goes from 111 distinct Wikidata items to 113.
+# The other two entities on dispatch Nº 158, Shopify Q7501150 and Business
+# process automation Q5001911, were already verified ok on 2026-11-23 and were
+# not re-asked.

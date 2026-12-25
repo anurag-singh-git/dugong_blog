@@ -47,7 +47,11 @@
       "@type": "WebPage",
       "@id": "https://blog.dugong.live/how-to-find-shopify-products-with-no-cost-per-item.html#webpage",
       "url": "https://blog.dugong.live/how-to-find-shopify-products-with-no-cost-per-item.html",
-      "name": "How to find Shopify products with no cost per item",
+      "name": "How to find Shopify products with no cost per item before your profit report lies",
+      "description": "Shopify leaves every order with no cost per item out of your profit reports, and offers no filter for the blanks. The AI playbook that keeps cost complete.",
+      "publisher": {
+        "@id": "https://blog.dugong.live/#organization"
+      },
       "inLanguage": "en",
       "isPartOf": {
         "@type": "WebSite",
@@ -75,7 +79,13 @@
           "@type": "Blog",
           "@id": "https://blog.dugong.live/#blog",
           "name": "Dugong Field Notes",
-          "url": "https://blog.dugong.live/"
+          "url": "https://blog.dugong.live/",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://blog.dugong.live/#website",
+            "name": "Dugong Field Notes",
+            "url": "https://blog.dugong.live/"
+          }
         },
         {
           "@type": "CollectionPage",
@@ -88,7 +98,7 @@
         "@id": "https://blog.dugong.live/how-to-find-shopify-products-with-no-cost-per-item.html#webpage"
       },
       "url": "https://blog.dugong.live/how-to-find-shopify-products-with-no-cost-per-item.html",
-      "headline": "How to find Shopify products with no cost per item",
+      "headline": "How to find Shopify products with no cost per item before your profit report lies",
       "abstract": "Shopify's profit reports only include items that had a cost recorded at the moment they sold. The help page is explicit: profit is reported only for products and variants that had a cost recorded at the time they were sold, and if orders are missing from the report then it is likely those variants have no cost information. So a blank cost field does not make a product look unprofitable. It makes the sale invisible.",
       "description": "Shopify leaves every order with no cost per item out of your profit reports, and offers no filter for the blanks. The AI playbook that keeps cost complete.",
       "datePublished": "2026-11-02",
@@ -562,12 +572,15 @@
 
   --text:         #11110e;
   --text-dim:     #56564e;
-  --text-faint:   #71716a;
+  --text-faint:   #64645d;
 
   --lime:         #c6fe1e;
   --lime-deep:    #4f7000;
   --lime-line:    rgba(168,224,0,.55);
   --lime-tint:    rgba(198,254,30,.22);
+  --tag-lime:     #455f00;   /* 12px label on the .22-alpha lime pill, over any surface */
+  --tag-green:    #095c35;   /* 12px label on the .12-alpha green pill, over any surface */
+  --tag-pink:     #93156b;   /* 12px label on the .10-alpha pink pill, over any surface */
   --green:        #0b6f41;
   --pink:         #ae1b81;
 
@@ -719,11 +732,11 @@ em { font-style: italic; }
   font-family: var(--display); font-weight: 700;
   padding: 0.28rem 0.65rem; border-radius: 100px;
   font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase;
-  background: var(--lime-tint); color: var(--lime-deep); border: 1px solid var(--lime-line);
+  background: var(--lime-tint); color: var(--tag-lime); border: 1px solid var(--lime-line);
 }
-.tag-research   { background: var(--lime-tint); color: var(--lime-deep); border-color: var(--lime-line); }
-.tag-essay      { background: rgba(10,143,84,.12); color: var(--green); border-color: rgba(10,143,84,.30); }
-.tag-postmortem { background: rgba(198,31,147,.10); color: var(--pink); border-color: rgba(198,31,147,.30); }
+.tag-research   { background: var(--lime-tint); color: var(--tag-lime); border-color: var(--lime-line); }
+.tag-essay      { background: rgba(10,143,84,.12); color: var(--tag-green); border-color: rgba(10,143,84,.30); }
+.tag-postmortem { background: rgba(198,31,147,.10); color: var(--tag-pink); border-color: rgba(198,31,147,.30); }
 .tag-tactics    { background: #11110e; color: #fff; border-color: #11110e; }
 .tag-interview  { background: var(--surface); color: var(--text-dim); border-color: var(--border-strong); }
 .post-read { color: var(--text-faint); text-transform: uppercase; }
@@ -1508,13 +1521,16 @@ plus product created
     <div class="callout">
       <span class="callout-mark">&#9670; READING</span>
       <span>
-        Two companion pieces if this one landed: <a
+        Three companion pieces if this one landed: <a
         href="how-to-bulk-edit-product-prices-on-shopify.html">the price
         change you make one product at a time</a>, on the other half of the
-        margin equation, and <a
+        margin equation, <a
         href="how-to-automatically-clear-dead-stock-on-shopify.html">the dead
         stock your dashboard never mentions</a>, on the stock whose value you
-        are being quietest about.
+        are being quietest about, and <a
+        href="how-to-get-landed-cost-into-shopify-cost-per-item.html">the freight that never reaches your
+        margin</a>, on the cost that is filled in and wrong because the
+        shipping invoice never reached it.
       </span>
     </div>
 

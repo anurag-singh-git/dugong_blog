@@ -1,0 +1,29 @@
+# One new entity, asked of the Wikidata wbgetentities API on 2026-12-17 through
+# the Claude desktop browser pane, which reaches wikidata.org where curl and
+# WebFetch do not. Added for dispatch Nº 163, on filing shipping claims for lost
+# and damaged parcels, which is the site's first topic about recovering money
+# from a carrier rather than from a customer or a platform.
+#
+# Request: action=wbgetentities&sites=enwiki&titles=Insurance|Cargo insurance
+#          &props=info|labels|sitelinks&languages=en&sitefilter=enwiki&format=json
+#
+# columns: site name | site @id | enwiki sitelink the API returned | verdict
+
+Insurance                              Q43183   Insurance                              ok
+
+# Raw, trimmed to the fields that matter:
+#   Q43183  labels.en.value = "insurance"
+#           sitelinks.enwiki.title = "Insurance"
+#           lastrevid 2559253506, modified 2026-10-20T14:41:10Z
+#
+# Asked and rejected in the same call: "Cargo insurance" returned
+# {"site":"enwiki","title":"Cargo insurance","missing":""}, so there is no
+# enwiki article behind it and therefore no clean Wikidata item to ground. The
+# dispatch uses the general "Insurance" item instead, which is the accurate one
+# for a Shipsurance policy sold per label anyway.
+#
+# The other three entities on dispatch Nº 163, Shopify Q7501150, Package
+# tracking Q7122894 and Proof of delivery Q322385, were already verified ok on
+# 2026-11-23 and were not re-asked.
+#
+# The site's running total goes from 113 distinct Wikidata items to 114.

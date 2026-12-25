@@ -1,4 +1,4 @@
-# How to handle wrong item shipped claims on Shopify
+# How to handle wrong item shipped claims on Shopify when nothing records what you packed
 
 > Shopify stores what was ordered twice and what was packed never, so a wrong item claim has no second record to check. The AI playbook that catches it first.
 

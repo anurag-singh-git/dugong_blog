@@ -1,4 +1,4 @@
-# How to chase overdue Shopify B2B invoices by company
+# How to chase overdue Shopify B2B invoices without emailing one order at a time
 
 > Four unpaid invoices from one account means four reminder emails and no single number. Overdue is not a status in Shopify, and there is no company balance to read.
 

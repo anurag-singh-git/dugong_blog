@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Require approval for Shopify staff refunds | Dugong</title>
+<meta name="description" content="Shopify's refund permission is on or off. No amount cap, no approval step, no export. The AI playbook that moves the refund button behind a policy." />
+<link rel="canonical" href="https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html" />
+<meta name="author" content="Priya Singh" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta name="keywords" content="shopify limit staff refund permission, shopify refund approval workflow, restrict staff refunds shopify, shopify refund orders permission, shopify pos approval required refunds, shopify staff discount limit, who issued this refund shopify, shopify store activity log refunds, shopify flow refund created trigger, prevent staff cancelling orders shopify, Dugong" />
+<meta name="theme-color" content="#c6fe1e" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="alternate" type="application/rss+xml" title="Dugong Field Notes RSS" href="/feed.xml" />
+<link rel="alternate" type="text/markdown" href="/md/how-to-stop-staff-refunding-shopify-orders-without-approval.md" title="Markdown version for answer engines" />
+<meta property="article:published_time" content="2026-12-06" />
+<meta property="article:modified_time" content="2026-12-06" />
+<meta property="article:author" content="Priya Singh" />
+<meta property="article:section" content="Research" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Dugong Field Notes" />
+<meta property="og:title" content="How to stop staff refunding Shopify orders without approval" />
+<meta property="og:description" content="Shopify's refund permission is on or off. No amount cap, no approval step, no export. The AI playbook that moves the refund button behind a policy." />
+<meta property="og:url" content="https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html" />
+<meta property="og:image" content="https://blog.dugong.live/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Dugong Field Notes" />
+<meta property="og:locale" content="en_US" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How to stop staff refunding Shopify orders without approval" />
+<meta name="twitter:description" content="Shopify's refund permission is on or off. No amount cap, no approval step, no export. The AI playbook that moves the refund button behind a policy." />
+<meta name="twitter:image" content="https://blog.dugong.live/og-image.png" />
+<meta name="twitter:image:alt" content="Dugong Field Notes" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#webpage",
+      "url": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html",
+      "name": "How to stop staff refunding Shopify orders without approval",
+      "description": "Shopify's refund permission is on or off. No amount cap, no approval step, no export. The AI playbook that moves the refund button behind a policy.",
+      "publisher": {
+        "@id": "https://blog.dugong.live/#organization"
+      },
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://blog.dugong.live/#website",
+        "name": "Dugong Field Notes",
+        "url": "https://blog.dugong.live/"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#primaryimage"
+      },
+      "mainEntity": {
+        "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#article"
+      },
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "breadcrumb": {
+        "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#article",
+      "isPartOf": [
+        {
+          "@type": "Blog",
+          "@id": "https://blog.dugong.live/#blog",
+          "name": "Dugong Field Notes",
+          "url": "https://blog.dugong.live/",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://blog.dugong.live/#website",
+            "name": "Dugong Field Notes",
+            "url": "https://blog.dugong.live/"
+          }
+        },
+        {
+          "@type": "CollectionPage",
+          "@id": "https://blog.dugong.live/shopify-returns-and-refunds-automation.html#collection",
+          "name": "Shopify returns and refunds automation",
+          "url": "https://blog.dugong.live/shopify-returns-and-refunds-automation.html"
+        }
+      ],
+      "mainEntityOfPage": {
+        "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#webpage"
+      },
+      "url": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html",
+      "headline": "How to stop staff refunding Shopify orders without approval",
+      "abstract": "Shopify's refund controls are grants, not limits. Under Orders you can give or withhold Refund to original payment method, Refund to store credit, Cancel, Apply discounts and Waive order balances, and each one is simply on or off for that staff account. There is no amount cap, no approval step and no request queue in the admin.",
+      "description": "Shopify's refund permission is on or off. No amount cap, no approval step, no export. The AI playbook that moves the refund button behind a policy.",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "articleSection": "Research",
+      "keywords": "shopify limit staff refund permission, shopify refund approval workflow, restrict staff refunds shopify, shopify refund orders permission, shopify pos approval required refunds, shopify staff discount limit, who issued this refund shopify, shopify store activity log refunds, shopify flow refund created trigger, prevent staff cancelling orders shopify",
+      "wordCount": 2941,
+      "timeRequired": "PT10M",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#primaryimage",
+        "url": "https://blog.dugong.live/og-image.png",
+        "width": 1200,
+        "height": 630
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "@id": "https://www.wikidata.org/wiki/Q7501150",
+          "name": "Shopify",
+          "sameAs": [
+            "https://en.wikipedia.org/wiki/Shopify",
+            "https://www.wikidata.org/wiki/Q7501150"
+          ]
+        },
+        {
+          "@type": "Thing",
+          "@id": "https://www.wikidata.org/wiki/Q166778",
+          "name": "Product return",
+          "sameAs": [
+            "https://en.wikipedia.org/wiki/Product_return",
+            "https://www.wikidata.org/wiki/Q166778"
+          ]
+        },
+        {
+          "@type": "Thing",
+          "@id": "https://www.wikidata.org/wiki/Q484847",
+          "name": "E-commerce",
+          "sameAs": [
+            "https://en.wikipedia.org/wiki/E-commerce",
+            "https://www.wikidata.org/wiki/Q484847"
+          ]
+        },
+        {
+          "@type": "Thing",
+          "@id": "https://www.wikidata.org/wiki/Q5001911",
+          "name": "Business process automation",
+          "sameAs": [
+            "https://en.wikipedia.org/wiki/Business_process_automation",
+            "https://www.wikidata.org/wiki/Q5001911"
+          ]
+        }
+      ],
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          ".article-title",
+          ".short-answer",
+          ".faq"
+        ]
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://blog.dugong.live/#priya-singh",
+        "name": "Priya Singh",
+        "url": "https://blog.dugong.live/priya-singh.html",
+        "jobTitle": "Commerce Research, Dugong",
+        "worksFor": {
+          "@id": "https://blog.dugong.live/#organization"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://blog.dugong.live/#organization",
+        "name": "Dugong",
+        "url": "https://dugong.live",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://blog.dugong.live/apple-touch-icon.png",
+          "width": 180,
+          "height": 180,
+          "caption": "Dugong"
+        }
+      },
+      "citation": [
+        {
+          "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/your-account/users/roles/permissions/store-permissions",
+          "name": "Shopify Help Center | Store permissions",
+          "url": "https://help.shopify.com/en/manual/your-account/users/roles/permissions/store-permissions",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/your-account/users/roles/permissions/pos-permissions",
+          "name": "Shopify Help Center | POS permissions",
+          "url": "https://help.shopify.com/en/manual/your-account/users/roles/permissions/pos-permissions",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/fulfillment/managing-orders/refunding-orders",
+          "name": "Shopify Help Center | Refund, cancel, or archive orders",
+          "url": "https://help.shopify.com/en/manual/fulfillment/managing-orders/refunding-orders",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/fulfillment/managing-orders/canceling-orders",
+          "name": "Shopify Help Center | Canceling orders",
+          "url": "https://help.shopify.com/en/manual/fulfillment/managing-orders/canceling-orders",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/shopify-admin/activity-logs",
+          "name": "Shopify Help Center | Store activity log",
+          "url": "https://help.shopify.com/en/manual/shopify-admin/activity-logs",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/sell-in-person/shopify-pos/staff-management/pos-activity-log",
+          "name": "Shopify Help Center | POS activity log",
+          "url": "https://help.shopify.com/en/manual/sell-in-person/shopify-pos/staff-management/pos-activity-log",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/shopify-flow/reference/triggers/refund-created",
+          "name": "Shopify Help Center | Refund created",
+          "url": "https://help.shopify.com/en/manual/shopify-flow/reference/triggers/refund-created",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/shopify-flow/reference/triggers",
+          "name": "Shopify Help Center | Triggers in Shopify Flow",
+          "url": "https://help.shopify.com/en/manual/shopify-flow/reference/triggers",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://shopify.dev/docs/api/admin-graphql/latest/mutations/refundCreate",
+          "name": "Shopify.dev | refundCreate mutation, Admin GraphQL API",
+          "url": "https://shopify.dev/docs/api/admin-graphql/latest/mutations/refundCreate",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://changelog.shopify.com/posts/new-permission-to-refund-orders",
+          "name": "Shopify Changelog | New permission to refund orders",
+          "url": "https://changelog.shopify.com/posts/new-permission-to-refund-orders",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://changelog.shopify.com/posts/flow-new-triggers-action-and-templates-for-managing-returns",
+          "name": "Shopify Changelog | Flow: new triggers, action and templates for managing returns",
+          "url": "https://changelog.shopify.com/posts/flow-new-triggers-action-and-templates-for-managing-returns",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://community.shopify.com/t/get-approval-for-refunds-and-cancel-orders/421684",
+          "name": "Shopify Community | Get approval for refunds and cancel orders",
+          "url": "https://community.shopify.com/t/get-approval-for-refunds-and-cancel-orders/421684",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://community.shopify.com/t/customer-service-refunds/391894",
+          "name": "Shopify Community | Customer service refunds",
+          "url": "https://community.shopify.com/t/customer-service-refunds/391894",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://community.shopify.com/t/how-can-i-set-maximum-discount-limits-by-user-or-brand/197677",
+          "name": "Shopify Community | How can I set maximum discount limits by user or brand?",
+          "url": "https://community.shopify.com/t/how-can-i-set-maximum-discount-limits-by-user-or-brand/197677",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://community.shopify.com/t/how-to-prevent-a-return-from-processing-on-pos-system-after-x-days/288284",
+          "name": "Shopify Community | How to prevent a return from processing on POS system after X days?",
+          "url": "https://community.shopify.com/t/how-to-prevent-a-return-from-processing-on-pos-system-after-x-days/288284",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        }
+      ],
+      "hasPart": [
+        {
+          "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#howto"
+        },
+        {
+          "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Field Notes",
+          "item": "https://blog.dugong.live/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Shopify returns and refunds automation",
+          "item": "https://blog.dugong.live/shopify-returns-and-refunds-automation.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The refund nobody approved",
+          "item": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq",
+      "url": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq-heading",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#article"
+      },
+      "about": [
+        {
+          "@id": "https://www.wikidata.org/wiki/Q7501150"
+        },
+        {
+          "@id": "https://www.wikidata.org/wiki/Q166778"
+        },
+        {
+          "@id": "https://www.wikidata.org/wiki/Q484847"
+        },
+        {
+          "@id": "https://www.wikidata.org/wiki/Q5001911"
+        }
+      ],
+      "author": {
+        "@id": "https://blog.dugong.live/#priya-singh"
+      },
+      "publisher": {
+        "@id": "https://blog.dugong.live/#organization"
+      },
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq-1",
+          "url": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq-1",
+          "name": "Can you limit how much a staff member can refund on Shopify?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq-1-answer",
+            "url": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq-1-answer",
+            "text": "No. Shopify's Orders permissions are grants rather than limits: an account either has Refund to original payment method and Refund to store credit or it does not, and once it has them it can refund any order for any amount at any time. The only related setting is the optional Over-refund orders previously refunded to store credit permission, which widens what an account can do rather than capping it. A merchant asking for per user caps on the discount side got the same answer, that Shopify's built-in discount system does not offer user-based limits. If you need a ceiling, the workable approach is to remove the permission from the accounts that handle requests and hold it in one credential an automation uses, so the ceiling lives in the automation."
+          }
+        },
+        {
+          "@type": "Question",
+          "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq-2",
+          "url": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq-2",
+          "name": "Can you require approval before a refund on Shopify?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq-2-answer",
+            "url": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq-2-answer",
+            "text": "In Shopify POS, yes. Return and exchange orders, Return ineligible items, Create unverified returns, Complete in-progress returns, Manage item restock, Remove unfulfilled items, Apply custom discounts and Apply discount codes can each be set to Allowed, Denied or Approval required, and a separate Manager approval permission lets a staff member clear another person's action with a PIN. Two limits matter. The setting is on the action rather than the amount, so it applies to every refund that staff member touches or none of them, and it covers the till rather than the admin. A merchant on 24 January 2024 was told to use it and replied that an approver with permissions would need to be on site at all times. In the Shopify admin there is no approval step at all."
+          }
+        },
+        {
+          "@type": "Question",
+          "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq-3",
+          "url": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq-3",
+          "name": "Does Shopify log who issued a refund?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq-3-answer",
+            "url": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq-3-answer",
+            "text": "Per order, yes: the refund appears on that order's Timeline with the staff member's name. Store wide, not usefully. The store activity log keeps eighteen months of admin changes with the actor, action and resource, but it states that not every action in your Shopify admin is recorded and it points order actions at the order Timeline instead, you cannot search it by keyword, you can page through only the first ten thousand matching entries, and entries can't be exported. The POS activity log does record voids, refunds and manual discounts with the staff member and location, keeps one year, shows manager approvals inside an event's details rather than as events, and also cannot be exported. A merchant who wanted to isolate goodwill refunds in reporting said they can't seem to figure out a way to isolate those in reporting, and the answers were a note prefix typed by hand and an app that only attributes refunds from the day it is installed."
+          }
+        },
+        {
+          "@type": "Question",
+          "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq-4",
+          "url": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq-4",
+          "name": "Can Shopify Flow stop a refund before it goes out?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq-4-answer",
+            "url": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq-4-answer",
+            "text": "No. Flow has eighty four Shopify-built triggers and every one of them fires on something that has already happened. The relevant one is Refund created, which starts a workflow when a user in your organization or a third party app partially or completely refunds an order, and by then the money has left. Flow is genuinely good on the return side, where six triggers landed on 16 August 2024 covering Return requested, approved, declined, cancelled, closed and reopened, plus a Cancel return action. There is also a trap worth knowing: returns can't be created after an order is refunded, so a workflow reacting to a refund cannot retroactively open the return it should have gone through."
+          }
+        },
+        {
+          "@type": "Question",
+          "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq-5",
+          "url": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq-5",
+          "name": "If I remove the refund permission, can staff still refund through an app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq-5-answer",
+            "url": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq-5-answer",
+            "text": "Often, yes, and this is the part most merchants miss. The changelog that introduced the separate refund permission on 15 August 2022 says the new permission applies in the Shopify admin and mobile app, but not in other Shopify or third party apps. A returns portal, a helpdesk integration or any app holding a token with the orders scope can call refundCreate, which asks for that scope and nothing else and accepts an order ID, line items, transactions, an optional shipping amount, refund methods and a note, with no approver field and no limit. So each app is a separate door with its own permissions, and the only way to know they agree with your policy is to reconcile the refunds that landed against the requests that were approved."
+          }
+        },
+        {
+          "@type": "Question",
+          "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq-6",
+          "url": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq-6",
+          "name": "Can AI approve Shopify refunds within policy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq-6-answer",
+            "url": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#faq-6-answer",
+            "text": "It can do the reading and the routing, which is the part that stalls. A model takes your policy as you wrote it, in prose, reads the ticket, the photos, the carrier scan and the customer's purchase and return history, and returns one line naming which clause applies and why, so a request inside policy is issued in seconds and anything outside it reaches a named approver with the evidence attached. Two things should stay with people. The written policy, not the model, decides what counts as inside, and a human signs every exception. Concentrating the refund credential in one automation also concentrates the risk, so it needs a kill switch, a complete exportable log, and two or three named humans who keep the permission for the days the automation is down."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#howto",
+      "url": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#playbook",
+      "name": "The refund nobody approved",
+      "description": "The AI playbook for Shopify stores where any account that may refund may refund anything: writing the refund policy down as numbers instead of prose, moving the refund and cancel permissions off the accounts that handle requests and into one credential a playbook holds, approving and issuing whatever sits inside policy in seconds so the new path is faster than the admin button, sending every exception to a named approver with the evidence already assembled, reconciling the refunds that landed through apps the permission does not reach, keeping an exportable ledger of who asked and who approved, and reading the refund rate by agent every week so the concentration shows up before the quarter does.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#article"
+      },
+      "about": [
+        {
+          "@id": "https://www.wikidata.org/wiki/Q7501150"
+        },
+        {
+          "@id": "https://www.wikidata.org/wiki/Q166778"
+        },
+        {
+          "@id": "https://www.wikidata.org/wiki/Q484847"
+        },
+        {
+          "@id": "https://www.wikidata.org/wiki/Q5001911"
+        }
+      ],
+      "author": {
+        "@id": "https://blog.dugong.live/#priya-singh"
+      },
+      "publisher": {
+        "@id": "https://blog.dugong.live/#organization"
+      },
+      "image": {
+        "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#primaryimage"
+      },
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "totalTime": "PT10M",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Write the policy down as numbers",
+          "text": "Write the policy down as numbers",
+          "url": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#playbook"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Move the button behind the playbook",
+          "text": "Move the button behind the playbook",
+          "url": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#playbook"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Decide inside policy in seconds",
+          "text": "Decide inside policy in seconds",
+          "url": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#playbook"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Send exceptions up with the evidence attached",
+          "text": "Send exceptions up with the evidence attached",
+          "url": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#playbook"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Watch the doors the permission misses",
+          "text": "Watch the doors the permission misses",
+          "url": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#playbook"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "Keep a ledger you can export",
+          "text": "Keep a ledger you can export",
+          "url": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#playbook"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 7,
+          "name": "Read the refund rate by agent every week",
+          "text": "Read the refund rate by agent every week",
+          "url": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#playbook"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;450;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;450;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;450;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" /></noscript>
+<style>
+/* =========================================================
+   DUGONG FIELD NOTES - matches dugong.live
+   Lime + warm off-white · Hanken Grotesk / Inter · easy to read
+   ========================================================= */
+
+:root {
+  --bg:           #f6f6f1;
+  --bg-2:         #ffffff;
+  --surface:      #ffffff;
+  --surface-2:    #fbfbf7;
+  --border:       rgba(15,15,12,.10);
+  --border-strong:rgba(15,15,12,.18);
+
+  --text:         #11110e;
+  --text-dim:     #56564e;
+  --text-faint:   #64645d;
+
+  --lime:         #c6fe1e;
+  --lime-deep:    #4f7000;
+  --lime-line:    rgba(168,224,0,.55);
+  --lime-tint:    rgba(198,254,30,.22);
+  --tag-lime:     #455f00;   /* 12px label on the .22-alpha lime pill, over any surface */
+  --tag-green:    #095c35;   /* 12px label on the .12-alpha green pill, over any surface */
+  --tag-pink:     #93156b;   /* 12px label on the .10-alpha pink pill, over any surface */
+  --green:        #0b6f41;
+  --pink:         #ae1b81;
+
+  /* legacy aliases so any stray var() still resolves */
+  --ink: var(--text); --ink-2: var(--text-dim); --muted: var(--text-dim);
+  --dim: var(--text-faint); --line: var(--border); --line-2: var(--border-strong);
+  --teal: var(--lime-deep); --sand: var(--pink);
+  --cream-dim: var(--text-dim); --gold: #8d6a22;
+
+  --display: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+  --body:    "Inter", system-ui, -apple-system, sans-serif;
+  --mono:    "JetBrains Mono", ui-monospace, monospace;
+
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --maxw:   1180px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 105px; }
+@media (min-width: 821px) { html { scroll-padding-top: 78px; } }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  position: relative;
+}
+::selection { background: var(--lime); color: #11110e; }
+
+/* atmospheric background - lime glow + faint grid (from dugong.live) */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(900px 520px at 78% -12%, rgba(198,254,30,.30), transparent 60%),
+    radial-gradient(720px 520px at 3% 8%, rgba(198,254,30,.12), transparent 58%);
+}
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; opacity: .55; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(15,15,12,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15,15,12,.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
+          mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
+}
+.grain { display: none; }
+
+a { color: inherit; text-decoration: none; cursor: pointer; }
+em { font-style: italic; }
+
+/* ---- buttons (shared, dugong.live) ---- */
+.btn {
+  font-family: var(--display); font-weight: 700; font-size: 14.5px;
+  border-radius: 10px; padding: 10px 18px;
+  display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+  border: 1px solid transparent; white-space: nowrap;
+  transition: transform .15s ease, background .2s, box-shadow .2s, border-color .2s;
+}
+.btn-primary { background: var(--lime); color: #11110e !important; }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 28px -8px rgba(168,224,0,.7); }
+.btn-ghost { background: var(--surface); color: var(--text) !important; border-color: var(--border-strong); }
+.btn-ghost:hover { background: #fff; transform: translateY(-1px); border-color: var(--text); }
+.btn-lg { padding: 14px 26px; font-size: 16px; border-radius: 12px; }
+
+/* TICKER */
+.ticker {
+  position: relative; z-index: 2;
+  border-bottom: 1px solid var(--border);
+  background: rgba(246,246,241,.6);
+  overflow: hidden;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em;
+  color: var(--text-faint); padding: 9px 0;
+}
+.ticker-track { display: inline-flex; white-space: nowrap; gap: 3rem; animation: ticker 55s linear infinite; }
+.ticker-track span { flex-shrink: 0; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+/* NAV */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding: 0 var(--gutter); min-height: 66px;
+  background: rgba(246,246,241,.72);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+/* QA 2026-11-29: the frosted nav is rgba(246,246,241,.72) and leans entirely on
+   backdrop-filter to keep the article text scrolling beneath it unreadable. Rendered
+   at 390px with backdrop-filter disabled, that text runs straight through the wordmark
+   and the three nav links. Without the blur there is nothing for the transparency to do,
+   so the fallback paints the panel solid in the page's own sand. It is a no-op on every
+   browser that applies the blur, and was rendered at 390px to confirm both halves. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav { background: #f6f6f1; }
+}
+.brand { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--display); font-weight: 800; min-width: 0; }
+.brand-mark {
+  width: 26px; height: 26px; border-radius: 8px; background: #11110e;
+  display: inline-grid; place-items: center; flex: none; color: #fff; font-size: 0;
+}
+.brand-mark svg { width: 16px; height: 16px; }
+.brand-mark.big { width: 40px; height: 40px; border-radius: 11px; }
+.brand-mark.big svg { width: 24px; height: 24px; }
+.brand-name { font-size: 21px; letter-spacing: -0.02em; color: var(--text); }
+.brand-slash { color: var(--text-faint); font-size: 18px; font-weight: 500; }
+.brand-section { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.02em; color: var(--text-dim); text-transform: lowercase; font-weight: 400; }
+
+.nav-links { display: flex; align-items: center; gap: 30px; font-size: 14.5px; color: var(--text-dim); font-family: var(--body); }
+.nav-links a { color: var(--text-dim); transition: color 0.2s; }
+.nav-links a:hover { color: var(--text); }
+.nav-cta {
+  font-family: var(--display); font-weight: 700; font-size: 14.5px;
+  background: var(--lime); color: #11110e !important;
+  border: 1px solid var(--lime); padding: 10px 18px; border-radius: 10px;
+  white-space: nowrap; flex-shrink: 0;
+  transition: transform .15s ease, box-shadow .2s;
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 10px 28px -8px rgba(168,224,0,.7); }
+/* superseded by the QA 2026-10-18 wrapping nav below */
+@media (max-width: 480px) {
+  .brand-slash, .brand-section { display: none; }
+  .nav-cta { font-size: 12.5px; padding: 8px 12px; }
+}
+@media (max-width: 360px) {
+  .nav-cta { font-size: 11.5px; padding: 7px 10px; }
+}
+
+/* QA 2026-10-12: 24px minimum tap target for the standalone topic-guide link */
+@media (max-width: 560px) {
+  .hub-more { padding-top: 5px; padding-bottom: 5px; }
+}
+
+/* SECTION HEAD */
+.section-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 2.25rem; flex-wrap: wrap; }
+.section-eyebrow {
+  font-family: var(--display); font-weight: 700; font-size: 12.5px; letter-spacing: 0.08em;
+  color: var(--lime-deep); text-transform: uppercase; flex-shrink: 0;
+}
+.section-rule { flex: 1; height: 1px; background: linear-gradient(to right, var(--border-strong), transparent); min-width: 40px; }
+
+.post-meta { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.1rem; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em; }
+
+.tag {
+  font-family: var(--display); font-weight: 700;
+  padding: 0.28rem 0.65rem; border-radius: 100px;
+  font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase;
+  background: var(--lime-tint); color: var(--tag-lime); border: 1px solid var(--lime-line);
+}
+.tag-research   { background: var(--lime-tint); color: var(--tag-lime); border-color: var(--lime-line); }
+.tag-essay      { background: rgba(10,143,84,.12); color: var(--tag-green); border-color: rgba(10,143,84,.30); }
+.tag-postmortem { background: rgba(198,31,147,.10); color: var(--tag-pink); border-color: rgba(198,31,147,.30); }
+.tag-tactics    { background: #11110e; color: #fff; border-color: #11110e; }
+.tag-interview  { background: var(--surface); color: var(--text-dim); border-color: var(--border-strong); }
+.post-read { color: var(--text-faint); text-transform: uppercase; }
+
+/* GRID (for related cards) */
+.card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; cursor: pointer; transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s; }
+.card:hover { transform: translateY(-3px); border-color: var(--lime-line); box-shadow: 0 16px 40px -30px rgba(15,15,12,.4); }
+.card:hover .card-title { color: var(--lime-deep); }
+.card-body { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
+.card-title { font-family: var(--display); font-weight: 700; font-size: 1.35rem; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); margin-bottom: 0.7rem; transition: color 0.25s; }
+.card-dek { font-family: var(--body); font-size: 0.95rem; line-height: 1.6; color: var(--text-dim); margin-bottom: 1.2rem; flex: 1; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 0.85rem; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.04em; }
+.card-date { color: var(--text-faint); }
+.card-author { color: var(--text-dim); }
+
+/* FOOTER */
+.foot { position: relative; z-index: 2; margin-top: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--border); background: var(--surface-2); }
+.foot-top { display: grid; grid-template-columns: 1.4fr 2fr; gap: clamp(2rem, 5vw, 5rem); max-width: var(--maxw); margin: 0 auto; padding: clamp(2.5rem, 5vw, 3.5rem) var(--gutter) 2rem; }
+@media (max-width: 760px) { .foot-top { grid-template-columns: 1fr; } }
+.foot-brand { display: flex; flex-direction: column; gap: 1rem; }
+.foot-tag { font-family: var(--body); font-weight: 400; font-size: 0.95rem; color: var(--text-dim); max-width: 22em; line-height: 1.45; }
+.foot-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+@media (max-width: 560px) { .foot-cols { grid-template-columns: repeat(2, 1fr); gap: 1.5rem 1.25rem; } }
+@media (max-width: 340px) { .foot-cols { grid-template-columns: 1fr; } }
+.foot-cols > div { display: flex; flex-direction: column; gap: 0.55rem; }
+.foot-h { font-family: var(--display); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 0.5rem; }
+.foot-cols a { font-family: var(--body); font-size: 0.92rem; color: var(--text-dim); transition: color 0.2s; }
+.foot-cols a:hover { color: var(--lime-deep); }
+.foot-bot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; max-width: var(--maxw); margin: 0 auto; padding: 1.5rem var(--gutter); border-top: 1px solid var(--border); font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.03em; color: var(--text-faint); }
+
+/* POST PAGE */
+.article { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter); }
+.article-back { font-family: var(--display); font-weight: 600; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 2.5rem; display: inline-block; min-height: 24px; padding: 0.15rem 0; }
+.article-back:hover { color: var(--lime-deep); }
+.article-meta { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.4rem; font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.04em; flex-wrap: wrap; }
+.article-meta .meta-pair { display: inline-flex; align-items: center; gap: 0.75rem; }
+.article-title { font-family: var(--display); font-weight: 800; font-size: clamp(2.2rem, 5.2vw, 3.5rem); line-height: 1.04; letter-spacing: -0.035em; color: var(--text); margin-bottom: 1.35rem; overflow-wrap: break-word; }
+/* highlight wraps at every width: nowrap overflowed the text column on long phrases */
+.article-title em { font-style: normal; position: relative; color: var(--text); background: linear-gradient(transparent 57%, var(--lime) 57%, var(--lime) 81%, transparent 81%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.article-title em::after { content: none; }
+.article-dek { font-family: var(--body); font-weight: 400; font-size: clamp(1.15rem, 2vw, 1.3rem); line-height: 1.55; color: var(--text-dim); margin-bottom: 2.25rem; }
+.article-byline { display: flex; align-items: center; gap: 0.75rem; padding: 1.2rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 2.75rem; font-family: var(--mono); font-size: 0.85rem; }
+.byline-avatar { width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 0.68rem; font-weight: 700; color: #fff; letter-spacing: 0; }
+.byline-name { color: var(--text); font-family: var(--display); font-weight: 600; }
+.byline-divider { color: rgba(15,15,12,.45); } /* QA 2026-10-12 */
+.byline-role { color: var(--text-faint); }
+
+.article-body { font-family: var(--body); font-weight: 400; font-size: 1.2rem; line-height: 1.8; color: var(--text); }
+.article-body p { margin-bottom: 1.5rem; }
+.article-body h2 { font-family: var(--display); font-weight: 800; font-size: 1.8rem; line-height: 1.15; letter-spacing: -0.03em; margin: 2.85rem 0 1.1rem; color: var(--text); }
+.article-body h3 { font-family: var(--display); font-weight: 700; font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.02em; margin: 2.25rem 0 0.9rem; color: var(--text); }
+.article-body blockquote { font-family: var(--display); font-weight: 600; font-size: 1.35rem; line-height: 1.4; letter-spacing: -0.02em; padding: 0.3rem 0 0.3rem 1.5rem; border-left: 4px solid var(--lime); margin: 2rem 0; color: var(--text); }
+.article-body blockquote em { font-style: normal; color: var(--text-faint); }
+.article-body code { font-family: var(--mono); font-size: 0.88em; background: var(--lime-tint); padding: 0.12em 0.4em; border-radius: 5px; color: var(--lime-deep); }
+/* QA 2026-11-17: white-space/overflow-wrap added. 6 playbooks ran 8px past the
+   content box, making an unreachable-by-keyboard scroll region (WCAG 2.1.1).
+   The <=820px rule below has wrapped these since they were written. */
+.article-body pre { background: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid var(--border-strong); border-radius: 10px; padding: 1.25rem; margin: 2rem 0; overflow-x: auto; white-space: pre-wrap; overflow-wrap: break-word; font-family: var(--mono); font-size: 0.86rem; line-height: 1.65; color: var(--text-dim); }
+
+@media (max-width: 560px) {
+  .article-body pre { font-size: 0.78rem; padding: 1rem; white-space: pre-wrap; overflow-wrap: break-word; }
+}
+.article-body pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+.article-body pre .k { color: var(--lime-deep); font-weight: 600; }
+.article-body pre .s { color: var(--pink); }
+.article-body pre .c { color: var(--text-faint); font-style: italic; }
+.article-body ul, .article-body ol { margin: 1.5rem 0 1.5rem 1.4rem; }
+.article-body li { margin-bottom: 0.65rem; padding-left: 0.25rem; }
+.article-body li::marker { color: var(--lime-deep); }
+.article-body strong { font-weight: 700; color: var(--text); }
+.article-body a { color: var(--lime-deep); border-bottom: 1px solid var(--lime-line); transition: background 0.2s, border-color 0.2s; }
+.article-body a:hover { background: var(--lime-tint); border-color: var(--lime-deep); }
+.article-body hr { border: none; height: 1px; background: var(--border-strong); margin: 2.85rem 0; }
+
+.callout { display: flex; gap: 1rem; padding: 1.2rem 1.4rem; background: var(--lime-tint); border: 1px solid var(--lime-line); border-left: 3px solid var(--lime-deep); border-radius: 12px; margin: 2rem 0; font-family: var(--body); font-size: 1rem; line-height: 1.6; color: var(--text-dim); }
+.callout strong { color: var(--text); }
+.callout-mark { font-family: var(--display); font-weight: 700; font-size: 0.68rem; letter-spacing: 0.08em; color: var(--lime-deep); text-transform: uppercase; flex-shrink: 0; padding-top: 0.2rem; }
+.callout-sand { background: rgba(198,31,147,.08); border-color: rgba(198,31,147,.28); border-left-color: var(--pink); }
+.callout-sand .callout-mark { color: var(--pink); }
+.short-answer { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--lime-deep); border-radius: 12px; padding: 1.5rem 1.75rem; margin: 2.25rem 0 2.75rem; }
+.article-body .short-answer h2 { font-family: var(--display); font-weight: 700; font-size: 0.8rem; line-height: 1.2; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lime-deep); margin: 0 0 1rem; }
+.article-body .short-answer p:last-child { margin-bottom: 0; }
+.callout a { color: var(--lime-deep); border-bottom: 1px solid var(--lime-line); }
+
+.article-end { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.article-end-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.article-end-share { font-family: var(--mono); font-size: 0.78rem; color: var(--text-dim); letter-spacing: 0.04em; }
+
+.faq { max-width: 720px; margin: 0 auto; padding: clamp(2rem, 5vw, 3.5rem) var(--gutter); position: relative; z-index: 2; border-top: 1px solid var(--border); }
+.faq .section-head { margin-bottom: 2rem; }
+.faq-item { padding: 1.5rem 0; border-bottom: 1px solid var(--border); }
+.faq-item:last-child { border-bottom: none; }
+.faq-q { font-family: var(--display); font-weight: 700; font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.02em; color: var(--text); margin: 0 0 0.7rem; }
+.faq-a { font-family: var(--body); font-weight: 400; font-size: 1.08rem; line-height: 1.7; color: var(--text-dim); margin: 0; }
+.related { max-width: 1080px; margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter); position: relative; z-index: 2; }
+.related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(248px, 1fr)); gap: 1.5rem; }
+@media (max-width: 760px) { .related-grid { grid-template-columns: 1fr; } }
+
+/* ---- CTA band (to dugong.live) - mirrors the site's final card ---- */
+.cta-band { position: relative; z-index: 2; max-width: var(--maxw); margin: clamp(2.5rem,6vw,4.5rem) auto; padding: 0 var(--gutter); }
+.cta-band-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+  padding: clamp(2.25rem,4vw,3.25rem) clamp(1.75rem,4vw,3.25rem);
+  border-radius: 26px; border: 1px solid var(--lime-line);
+  background: linear-gradient(135deg, rgba(198,254,30,.4), rgba(198,254,30,.12));
+  position: relative; overflow: hidden;
+}
+.cta-band-inner::before { content: ""; position: absolute; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(198,254,30,.7), transparent 70%); top: -160px; right: -90px; pointer-events: none; }
+.cta-band-copy { max-width: 32em; position: relative; }
+.cta-eyebrow { font-family: var(--display); font-weight: 700; font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lime-deep); margin-bottom: 0.7rem; display: block; }
+.cta-title { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem,3.4vw,2.5rem); line-height: 1.05; letter-spacing: -0.03em; color: var(--text); margin-bottom: 0.55rem; }
+.cta-title em { font-style: normal; color: var(--text-faint); }
+.cta-sub { font-size: 1rem; line-height: 1.55; color: var(--text-dim); }
+.cta-actions { display: flex; flex-direction: column; gap: 0.6rem; align-items: flex-start; position: relative; }
+.cta-band .btn-primary { background: #11110e; color: #fff !important; border-color: #11110e; }
+.cta-band .btn-primary:hover { box-shadow: 0 12px 30px -10px rgba(15,15,12,.5); }
+.cta-fine { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.03em; color: var(--text-dim); }
+@media (max-width: 640px) { .cta-band-inner { flex-direction: column; align-items: flex-start; } }
+
+/* ANIMATIONS */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+
+/* ACCESSIBILITY */
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--lime-deep); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+
+/* QA 2026-09-21: keep byline on one line; drop dangling meta dots when the row wraps on phones */
+.byline-avatar { flex-shrink: 0; }
+.byline-name { white-space: nowrap; }
+@media (max-width: 520px) {
+  .article-meta > span[style*="--line-2"], .hero-meta .hero-divider { display: none; }
+}
+
+/* QA 2026-10-10: mobile tap targets + ticker legibility */
+@media (max-width: 560px) {
+  .ticker { font-size: 12px; letter-spacing: 0.13em; }
+  .foot-cols > div { gap: 0.1rem; }
+  .foot-cols a { padding: 0.45rem 0; }
+  .article-back { min-height: 40px; padding: 0.55rem 0; }
+  .pill { padding: 0.6rem 1rem; }
+  .nav-links a:not(.nav-cta) { padding: 0.35rem 0; }
+}
+
+/* QA 2026-10-21: the ticker's 12px floor, like the micro-label floor below,
+   had been scoped to phones and left the marquee at 11px everywhere else. */
+@media (min-width: 561px) {
+  .ticker { font-size: 12px; letter-spacing: 0.13em; }
+}
+
+/* QA 2026-10-11: 12px legibility floor for micro-labels.
+   QA 2026-10-21: raised from 560px to 1024px. Scoped to phones, the floor
+   left every tablet rendering the tags at 10.24px and the card dates at
+   11.2px.
+   QA 2026-11-23: the width condition removed. Above 1024px the same rule was
+   still absent, so every rendered page painted 417 to 473 elements below 12px
+   at 1280 - the tags at 10.24px and the card dates at 11.2px, exactly the two
+   sizes the 10-21 note names. A legibility floor is not a layout rule and has
+   no width at which it stops applying. */
+@media all {
+  .tag { font-size: 12px; letter-spacing: 0.05em; }
+  .post-meta { font-size: 12px; }
+  .post-read { font-size: 12px; }
+  .card-foot { font-size: 12px; }
+  .card-date, .card-author { font-size: 12px; }
+  .byline-avatar { font-size: 12px; }
+  .callout-mark { font-size: 12px; }
+  .cta-fine { font-size: 12px; }
+  .foot-h { font-size: 12px; }
+  .stat-label { font-size: 12px; }
+  .pb-status, .pb-tag, .pb-node-sub, .pb-branch-arm { font-size: 12px; }
+  .foot-bot, .foot-bot span, .foot-bot a { font-size: 12px; }
+  .art-coord { font-size: 12px; }
+  .signup-label { font-size: 12px; }
+  .signup-fine { font-size: 12px; }
+  .arch-date { font-size: 12px; }
+  .author-role { font-size: 12px; }
+}
+@media (max-width: 360px) {
+  .nav-cta { font-size: 12px; padding: 7px 9px; }
+}
+
+/* QA 2026-10-19 */
+:root { color-scheme: light; }
+
+/* QA 2026-10-19: a skip link, so a keyboard or screen-reader visitor does not
+   walk the ticker, the brand and four nav links on every page (WCAG 2.4.1). */
+.skip-link {
+  position: absolute; left: -9999px; top: 0; z-index: 200;
+  font-family: var(--display); font-weight: 700; font-size: 14px;
+  background: var(--lime); color: #11110e; border: 1px solid #11110e;
+  padding: 10px 18px; border-radius: 0 0 10px 0;
+}
+.skip-link:focus { left: 0; }
+
+/* QA 2026-10-19: the 2026-10-18 pass gave .nav-cta `order: 2` so the button
+   would ride on the brand's row below 820px, but the button was a child of
+   .nav-links, where `order` means nothing and margin-left:auto pushed it past
+   the gutter. It is a child of .nav now. These rules keep the old look. */
+.nav > .nav-cta { flex-shrink: 0; }
+@media (min-width: 821px) { .nav > .nav-cta { margin-left: 0; } }
+
+/* QA 2026-10-19: .callout is a flex row with a flex-shrink:0 label of
+   79-149px. On a 390px phone that left the quote a 136px column, ~20
+   characters a line, 25 lines for a single paragraph; at 320px, 96px and 41
+   lines, and one callout ran the page 7px wide. Stack below 700px. */
+@media (max-width: 700px) {
+  .callout { flex-direction: column; gap: 0.55rem; }
+  .short-answer { padding: 1.2rem 1.25rem; margin: 2rem 0 2.25rem; border-radius: 10px; }
+  .callout-mark { padding-top: 0; }
+}
+</style>
+<style>
+/* SEO 2026-10-12 topic guide link */
+.hub-more { display: inline-block; margin-top: 1.5rem; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.04em; color: var(--text-dim); text-decoration: none; border-bottom: 1px solid var(--line-2); line-height: 22px; padding-bottom: 2px; } /* SEO 2026-10-14: 24px tap target */
+.hub-more:hover { color: var(--ink); border-bottom-color: var(--ink); }
+/* SEO 2026-10-14: author byline link, 24px tap target */
+.byline-name a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(15,15,12,.28); display: inline-block; line-height: 22px; padding-bottom: 2px; }
+.byline-name a:hover { border-bottom-color: currentColor; }
+</style>
+
+<style>
+/* SEO 2026-10-12 long inline code must break rather than widen the page */
+.article-body p code, .article-body li code, .article-body td code { overflow-wrap: anywhere; }
+/* QA 2026-10-21: long API identifiers are written as prose, not just in
+   <code>, and overflowed the viewport at 320-390px. */
+.article-body p, .article-body li, .article-body td, .article-body dd { overflow-wrap: anywhere; }
+</style>
+
+<style>
+/* 2026-10-13 long API identifiers in FAQ answers must break rather than widen the page */
+.faq-a, .article-dek, .card-dek { overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  /* decorative separators strand at the end of a wrapped line on phones */
+  .article-meta span[aria-hidden="true"] { display: none; }
+  .article-meta { column-gap: 1rem; }
+}
+
+/* QA-2026-10-18-CSS
+   QA 2026-10-18: 24px minimum target size at every width, not only phones.
+   The 2026-10-10 pass put this inside @media (max-width:560px), so header and
+   footer links stayed at 23.2-23.5px on tablet and desktop. */
+.nav-links a:not(.nav-cta), .foot-cols a, .foot-bot a {
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+
+/* QA 2026-10-18: the header nav used to vanish below 820px with nothing in its
+   place, so phone and tablet readers had no way back to Latest, Topics or the
+   Archive. Wrap it onto a second row instead of hiding it. */
+@media (max-width: 820px) {
+  .nav { flex-wrap: wrap; padding-top: 0.55rem; padding-bottom: 0.55rem; row-gap: 0.1rem; }
+  .brand { order: 1; }
+  .nav-cta { order: 2; margin-left: auto; }
+  .nav-links { order: 3; width: 100%; gap: 1.5rem; justify-content: flex-start;
+               font-size: 13.5px; padding-bottom: 0.1rem; }
+  .nav-links a:not(.nav-cta) { display: inline-flex; }
+}
+@media (max-width: 380px) { .nav-links { gap: 1.1rem; font-size: 13px; } }
+
+/* QA 2026-10-18: long API identifiers in deks and FAQ answers must break
+   rather than widen the page. Added 2026-10-13 to 5 pages only. */
+.faq-a, .article-dek, .card-dek { overflow-wrap: anywhere; }
+
+/* QA 2026-10-18: READ NEXT had grown to 79 cards on the oldest dispatches,
+   ~28,000px of card grid on a phone. The overflow now sits behind a
+   disclosure, so every link is still in the page and crawlable. */
+.related-more { max-width: var(--maxw); margin: 1.5rem auto 0; }
+.related-more > summary {
+  font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--text-dim); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 24px;
+  padding: 0.4rem 0.9rem; border: 1px solid var(--border-strong); border-radius: 999px;
+  list-style: none; transition: color .2s, border-color .2s, background .2s;
+}
+.related-more > summary::-webkit-details-marker { display: none; }
+.related-more > summary::after { content: "\002B"; font-size: 1rem; line-height: 1; }
+.related-more[open] > summary::after { content: "\2212"; }
+.related-more > summary:hover { color: var(--text); border-color: var(--text); background: var(--surface); }
+.related-more > .related-grid { margin-top: 1.5rem; }
+/* cards inside a closed disclosure never meet the IntersectionObserver that
+   clears .reveal, so they would open at opacity 0. */
+.related-more .reveal { opacity: 1; transform: none; }
+
+</style>
+</head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>&#9670; DISPATCH N&ordm; 156 &middot; DEC 6, 2026</span>
+    <span>&#9670; FILED UNDER: RESEARCH &middot; SHOPIFY</span>
+    <span>&#9670; 10 MIN READ &middot; 2,941 WORDS</span>
+    <span>&#9670; BY PRIYA SINGH</span>
+    <span>&#9670; DISPATCH N&ordm; 156 &middot; DEC 6, 2026</span>
+    <span>&#9670; FILED UNDER: RESEARCH &middot; SHOPIFY</span>
+    <span>&#9670; 10 MIN READ &middot; 2,941 WORDS</span>
+    <span>&#9670; BY PRIYA SINGH</span>
+  </div>
+</div>
+
+<header class="nav">
+  <a href="index.html" class="brand">
+    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3C7 3 3 7 3 12s4 9 9 9 9-4 9-9"></path><path d="M12 3c2 3 3 6 3 9s-1 6-3 9"></path><path d="M3 12h18"></path></svg></span>
+    <span class="brand-name">dugong</span>
+    <span class="brand-slash">/</span>
+    <span class="brand-section">field&nbsp;notes</span>
+  </a>
+  <nav class="nav-links">
+    <a href="index.html#latest">Latest</a>
+    <a href="index.html#tags">Topics</a>
+    <a href="index.html#archive">Archive</a>
+  </nav>
+  <a href="https://dugong.live" class="nav-cta">Try Dugong free &rarr;</a>
+</header>
+
+
+<article class="article" id="main" role="main">
+
+  <a href="index.html" class="article-back">&larr; back to field notes</a>
+
+  <div class="article-meta">
+<span class="tag tag-research">research</span>
+<span style="color: var(--cream-dim);">DISPATCH N&ordm; 156</span>
+<span class="meta-pair"><span style="color: rgba(15,15,12,.45);" aria-hidden="true">&middot;</span><time datetime="2026-12-06" style="color: var(--cream-dim);">DEC 6, 2026</time></span>
+<span class="meta-pair"><span style="color: rgba(15,15,12,.45);" aria-hidden="true">&middot;</span><span style="color: var(--cream-dim);">10 MIN READ</span></span>
+</div>
+
+  <h1 class="article-title">
+    How to stop staff refunding Shopify orders <em>without</em> approval
+  </h1>
+
+  <p class="article-dek">
+    Shopify asks one question before it lets somebody refund an order: is
+    this account allowed to refund. Not how much, not how old the order is,
+    and not whether a second person looked.
+  </p>
+
+  <div class="article-byline">
+    <span class="byline-avatar" style="background: var(--gold);">PS</span>
+    <span class="byline-name"><a href="priya-singh.html" rel="author">Priya Singh</a></span>
+    <span class="byline-divider" aria-hidden="true">&middot;</span>
+    <span class="byline-role">Commerce Research, Dugong</span>
+  </div>
+
+  <div class="article-body">
+
+    <p>
+      A customer writes in on Saturday about a jacket that arrived with a
+      mark on the sleeve. Your agent refunds the order in full, 340 dollars,
+      shipping included, and tells the customer to keep the jacket. Maybe
+      that was the right call. You find out at the end of the month, in a
+      payouts spreadsheet, next to eleven others like it.
+    </p>
+
+    <p>
+      Nobody broke a rule. The rule lived in your head and in a shared doc,
+      and the software that moved the money had never heard of it. Shopify
+      asked exactly one question before releasing 340 dollars, and the
+      question was whether that account is allowed to refund at all.
+    </p>
+
+    <p>
+      That is the whole of the control. Not how much. Not how old the order
+      is. Not whether the item came back. Not whether anyone else agreed.
+      One switch, checked once, and then an unlimited button on every order
+      in the store.
+    </p>
+
+    <div class="short-answer" id="short-answer">
+      <h2 id="h-the-short-answer">The short answer</h2>
+
+      <p>
+        Shopify's refund controls are grants, not limits. Under Orders you
+        can give or withhold Refund to original payment method, Refund to
+        store credit, Cancel, Apply discounts and Waive order balances, and
+        each one is simply on or off for that staff account. There is no
+        amount cap, no approval step and no request queue in the admin.
+      </p>
+
+      <p>
+        Shopify POS has the approval step the admin does not. Return and
+        exchange actions can be set to Allowed, Denied or Approval required,
+        and a manager clears each one with a PIN. The gate sits on the
+        action though, not on the amount or the age, so either every return
+        in the store waits for a manager or none of them does, and it only
+        covers the till.
+      </p>
+
+      <p>
+        Flow sees refunds in the past tense: its Refund created trigger
+        starts a workflow when a user in your organization or a third party
+        app partially or completely refunds an order, which is to say after
+        the money has gone. So the working answer is not a gate in front of
+        the button. It is to move the button. Take the refund grant off the
+        people who handle refund requests, give it to a playbook that holds
+        your policy, and let the playbook issue what is inside policy in
+        seconds and route the rest to a named person with the evidence
+        already attached.
+      </p>
+
+    </div>
+
+    <h2 id="h-shopify-gives-you-grants-not-limits">Shopify gives you grants, not limits</h2>
+
+    <p>
+      Open Users and permissions and read what is actually on offer under
+      Orders. View. Manage order information. Edit orders. Apply discounts.
+      Set payment terms. Charge credit card. Charge vaulted card. Record
+      payments. Capture payments. Waive order balances. Fulfill and ship.
+      Buy shipping labels. Return. Refund to original payment method. Refund
+      to store credit. Cancel. Export. Delete.
+    </p>
+
+    <p>
+      Eighteen switches, and every one of them has the same shape: this
+      account may do this thing, to any order, for any amount, at any hour.
+      The closest Shopify comes to a limit is the optional Over-refund
+      orders previously refunded to store credit permission, and look at
+      what that is. Another grant, sitting on top of the first, widening
+      what an account can do rather than narrowing it.
+    </p>
+
+    <p>
+      The refund grant did not always stand on its own. Shopify split it out
+      on 15 August 2022, and the changelog is worth quoting because it draws
+      the boundary of the whole feature. Now staff can initiate refunds only
+      if the Refund orders permission is explicitly granted to their staff
+      account. Then comes the sentence that undoes half of it: the new
+      permission applies in the Shopify admin and mobile app, but not in
+      other Shopify or third party apps.
+    </p>
+
+    <p>
+      So the permission guards one door. Your returns portal, your helpdesk,
+      your subscription app and anything else holding a token with the
+      orders scope walk through a different one. The refundCreate mutation
+      asks for the orders scope and nothing else. It takes an order ID, line
+      items, transactions, an optional shipping amount, refund methods and
+      an optional note. There is no approver field, no ceiling field, and no
+      state between requested and done.
+    </p>
+
+    <h2 id="h-the-till-has-the-approval-step-your-admin-does-not">The till has the approval step your admin does not</h2>
+
+    <p>
+      Shopify POS, on a Pro subscription, has the thing merchants keep
+      asking the admin for. Return and exchange orders, Return ineligible
+      items, Create unverified returns, Complete in-progress returns, Manage
+      item restock, Remove unfulfilled items, Apply custom discounts and
+      Apply discount codes can each be set to Allowed, Denied or Approval
+      required, and a separate Manager approval permission is what lets a
+      staff member clear somebody else's action with a PIN.
+    </p>
+
+    <p>
+      That is a real control and it is worth knowing it exists before you go
+      shopping for an app. It is also narrow in two ways that decide whether
+      it helps you. It stops at the till, so it does nothing about the agent
+      refunding from a laptop. And the gate is per action, never per amount.
+    </p>
+
+    <p>
+      A merchant ran into the second one on 24 January 2024. Thirty day
+      return window, some items not eligible for return at all, staff
+      missing the receipt date and processing returns that should have been
+      refused. Their words: they don't see a way to enforce return and
+      refund policies on the POS device. The community answer was accurate
+      and useless, set refunds to Approval required for those staff. The
+      reply is the whole problem with an all or nothing gate: an approver
+      with permissions would need to be on site at all times, which they
+      cannot staff.
+    </p>
+
+    <p>
+      Approval required on everything is not a policy, it is a queue, and a
+      queue at a till gets switched off inside a week.
+    </p>
+
+    <h2 id="h-flow-watches-returns-closely-and-money-loosely">Flow watches returns closely and money loosely</h2>
+
+    <p>
+      Flow publishes eighty four Shopify-built triggers. Returns got six of
+      them on 16 August 2024: Return requested, Return approved, Return
+      declined, Return cancelled, Return closed and Return reopened, plus a
+      Cancel return action. That is a properly modeled lifecycle and you can
+      build real automation on it.
+    </p>
+
+    <p>
+      Money out has one trigger. Refund created starts a workflow when a
+      user in your organization or a third party app partially or completely
+      refunds an order. It hands your workflow the order. It does not hand
+      you a decision, because by the time it fires there is nothing left to
+      decide.
+    </p>
+
+    <p>
+      There is a second reason not to lean on it. Shopify's own note on that
+      trigger is that returns can't be created after an order is refunded,
+      so a workflow reacting to a refund cannot open the return that the
+      refund should have gone through. The record of what came back is
+      already gone when your automation wakes up.
+    </p>
+
+    <p>
+      None of the eighty four fires before an action, because that is not
+      what a trigger is. Flow is an observer. Asking it to hold a refund is
+      asking the smoke alarm to put the fire out.
+    </p>
+
+    <h2 id="h-the-audit-trail-you-would-review-cannot-be-exported">The audit trail you would review cannot be exported</h2>
+
+    <p>
+      Suppose you accept that refunds will go out unchecked and decide to
+      review them every Monday instead. Shopify keeps two logs and neither
+      one is a report.
+    </p>
+
+    <p>
+      The store activity log covers changes made in the admin, with the
+      date, the actor, the surface, the action and the resource, and it
+      holds eighteen months. It says plainly that not every action in your
+      Shopify admin is recorded, and it sends order actions somewhere else,
+      to the order's own Timeline. You can filter by actor and action but
+      you cannot search by keyword, you can page through only the first ten
+      thousand matching entries, and entries can't be exported.
+    </p>
+
+    <p>
+      The POS activity log is better aimed and smaller. It records voids,
+      refunds, manual discounts and customer record access, each with the
+      date, the location and the staff member, and it keeps one year.
+      Manager approvals do not appear as events of their own, they sit
+      inside an event's details. It cannot be exported either.
+    </p>
+
+    <p>
+      A merchant asking for exactly this report got the honest answer. They
+      wanted to see the partial refunds their support team hands out as
+      goodwill, separated from ordinary returns and from checkout discounts,
+      and said they can't seem to figure out a way to isolate those in
+      reporting. The suggestions were a note prefix typed by hand on every
+      refund, and an app whose own description says staff attribution begins
+      on the day you install it.
+    </p>
+
+    <p>
+      The discount half of the admin has the same hole, and a merchant
+      trying to cap what staff could give away put it best: anyone can give
+      any discount up to 100 percent which is basically losing money. The
+      reply confirmed that Shopify's built-in discount system does not offer
+      user-based limits.
+    </p>
+
+    <h2 id="h-cancel-is-the-button-with-no-undo">Cancel is the button with no undo</h2>
+
+    <p>
+      One of these switches is worse than the others, and it is not the
+      refund one.
+    </p>
+
+    <p>
+      A Plus merchant working with outsourced support agents asked in public
+      whether those agents should hold refund and cancel rights at all, and
+      what happens when it goes wrong: if someone were to mass cancel dozens
+      of orders would we be able to undo it. The thread drifted into tagging
+      suggestions and never answered the question.
+    </p>
+
+    <p>
+      Here is the answer. Cancelling an order whose payment was never
+      captured voids that payment, and Shopify's own page is unambiguous: if
+      the payment wasn't captured, then the payment status changes to
+      Voided. Restock inventory is selected by default, so stock moves too.
+      And nowhere on that page is there a way to reverse a cancellation,
+      because there is not one. A voided authorization cannot be captured
+      later. You go back to the customer and ask them to pay again, and on a
+      store that captures at fulfillment that is every open order in the
+      queue.
+    </p>
+
+    <p>
+      So the action that is hardest to walk back carries the least
+      protection in the admin. That is usually the fact that moves this up a
+      founder's list.
+    </p>
+
+    <h2 id="h-the-only-lever-you-have-is-who-holds-the-button">The only lever you have is who holds the button</h2>
+
+    <p>
+      You cannot put a condition in front of a button Shopify ships, and no
+      app can either. What you can change is who the button belongs to.
+    </p>
+
+    <p>
+      Take Refund to original payment method and Cancel off every staff
+      account that does not need them, which is most of them, and give them
+      to one credential that a playbook holds. Your agents stop issuing
+      refunds and start requesting them, inside the ticket they were already
+      working in.
+    </p>
+
+    <p>
+      Speed is what makes this survive contact with a support team. If a
+      request takes four hours to come back, agents will route around it
+      within a week and you are back where you started. If a request inside
+      policy comes back approved and already issued in ten seconds, the new
+      path is faster than opening the order in the admin, and the policy
+      holds because it is the easy route rather than the rule nobody likes.
+    </p>
+
+    <p>
+      Write the policy down first, as numbers rather than sentiments. Full
+      refund under 60 dollars on a damaged item with a photo, automatic.
+      Store credit after the return window closes unless the item was
+      faulty. Shipping never refunded on a change of mind. Anything over 300
+      dollars, any second refund to the same customer inside ninety days,
+      and any cancellation of a captured order, to a person with a name.
+    </p>
+
+    <h2 id="h-the-playbook-worth-building-this-week">The playbook worth building this week</h2>
+
+    <p>
+      Seven steps. The first two change who holds the button, the next three
+      run the decision, and the last two keep the record.
+    </p>
+
+    <pre id="playbook"><code><span class="c"># trigger</span>
+<span class="k">On</span> refund requested,
+and on every refund that lands anyway
+
+<span class="c"># steps</span>
+1. <span class="k">Write</span> the policy down
+   as numbers
+2. <span class="k">Move</span> the button behind
+   the playbook
+3. <span class="k">Decide</span> inside policy
+   in seconds
+4. <span class="k">Send</span> exceptions up with
+   the evidence attached
+5. <span class="k">Watch</span> the doors the
+   permission misses
+6. <span class="k">Keep</span> a ledger you
+   can export
+7. <span class="k">Read</span> the refund rate by
+   agent every week
+</code></pre>
+
+    <p>
+      <strong>Write the policy down as numbers.</strong> An approval
+      workflow cannot be built on a policy nobody has written. Thresholds by
+      amount, by order age, by reason code, by how many refunds that
+      customer has already had, and by who is asking. Most teams discover at
+      this step that three people have three different policies and that the
+      generous one has been winning.
+    </p>
+
+    <p>
+      <strong>Move the button behind the playbook.</strong> Remove Refund to
+      original payment method and Cancel from the accounts that request
+      refunds, and hold them in one credential the playbook uses. This is
+      the only real gate available, because Shopify checks the grant and
+      nothing else. Leave the grant in place for two or three named people
+      so a human can always act when the automation is down.
+    </p>
+
+    <p>
+      <strong>Decide inside policy in seconds.</strong> A request that
+      satisfies the policy is approved, issued and written back to the
+      ticket without waiting for anybody. This step is not a convenience, it
+      is what keeps the rest of the design alive. An approval process slower
+      than the admin button gets bypassed, and the bypass is somebody
+      quietly keeping their old permission.
+    </p>
+
+    <p>
+      <strong>Send exceptions up with the evidence attached.</strong>
+      Anything outside policy goes to a named approver with the work already
+      done: order value, what the customer has spent and returned before,
+      the photo, the carrier scan, the clause it breaches and the amount
+      being asked for. An approver who has to go and look things up approves
+      on instinct, which is the same as no approver.
+    </p>
+
+    <p>
+      <strong>Watch the doors the permission misses.</strong> The 2022
+      changelog says the refund permission applies in the admin and the
+      mobile app, not in other Shopify or third party apps, so your returns
+      portal, your helpdesk and your POS are separate doors with separate
+      rules. Reconcile every refund that landed against the requests that
+      were approved, and treat the difference as the real finding rather
+      than noise.
+    </p>
+
+    <p>
+      <strong>Keep a ledger you can export.</strong> One row per refund:
+      amount, order, customer, who asked, who or what approved it, which
+      clause applied, and the reason in plain words. Shopify's two logs
+      cannot be exported and the store log does not record order actions at
+      all, so if you do not write this down it does not exist. This is also
+      the file your accountant and your payment processor will eventually
+      ask for.
+    </p>
+
+    <p>
+      <strong>Read the refund rate by agent every week.</strong> Refunds as
+      a percentage of orders, split by agent, by reason and by product. The
+      point is not to catch anybody. It is that the number is usually
+      concentrated: one agent who was never told the policy, one SKU that
+      keeps arriving damaged, one week after a packaging change. All three
+      are fixable, and none of them is visible in a total.
+    </p>
+
+    <h2 id="h-where-ai-earns-its-place">Where AI earns its place</h2>
+
+    <p>
+      The gate itself is plumbing. Holding a credential, comparing a number
+      to a threshold and calling a mutation is two weeks of work for a
+      competent developer and there is no intelligence in any of it. The
+      reason almost no store has one is that the interesting part is not the
+      threshold.
+    </p>
+
+    <p>
+      Your real refund policy is prose, and it is prose on purpose. Full
+      refund if it arrived damaged and the photo shows it. Store credit
+      after the window unless the fault is ours. Never refund shipping on a
+      change of mind, unless the customer has spent four figures with us, in
+      which case use judgment. A rules engine needs all of that rewritten as
+      fields that do not exist on the order. A model reads the policy as
+      written, reads the ticket, the photos, the carrier scan and the
+      customer's history, and returns one line saying which clause applies
+      and why.
+    </p>
+
+    <p>
+      That one line is what makes the approval step survivable. The approver
+      is not being asked to investigate, they are being asked to agree or
+      disagree with a stated reason, which takes seconds and leaves a record
+      of the disagreement when they say no. Collect a few hundred of those
+      disagreements and you have the policy your team actually runs, which
+      is rarely the one on the page.
+    </p>
+
+    <p>
+      The third thing a model does that a threshold cannot is see the shape.
+      A report says your team refunded 9,400 dollars in November. It does
+      not say that nineteen of those refunds were the same engraved product,
+      all since the packaging changed in September, and that the agents have
+      been absorbing it one ticket at a time because no single one of them
+      looked big. That observation is worth more than the 9,400, because it
+      is the one that stops the next 9,400.
+    </p>
+
+    <p>
+      The limits are worth stating. A model should not be the last word on
+      money: it proposes, the written policy decides, and a person signs
+      anything outside it. Nothing holding the refund credential should run
+      without a kill switch and a complete log, because you have
+      concentrated a risk that used to be spread across eight accounts into
+      one. And no amount of this fixes the apps, because only Shopify can
+      put the permission check inside them.
+    </p>
+
+    <h2 id="h-do-this-before-you-close-the-laptop">Do this before you close the laptop</h2>
+
+    <p>
+      Three checks, about fifteen minutes, nothing to install.
+    </p>
+
+    <p>
+      Open Users and permissions and write down every account holding Refund
+      to original payment method and Cancel. Count them. Most stores find
+      the honest answer is everybody, including two people who left and one
+      agency that finished in the spring.
+    </p>
+
+    <p>
+      Then pull last month's refunds, sort by amount, and take the top five.
+      For each one, find out who approved it. If the answer for four of them
+      is nobody, that is not a trust problem with your team. It is a missing
+      field in your software, and your team has been covering for it.
+    </p>
+
+    <p>
+      Last, open your returns app and your helpdesk and see who can refund
+      from inside them. The changelog is clear that the Shopify permission
+      does not reach there. That is the door most merchants have never
+      checked, and it is usually the one standing open.
+    </p>
+
+    <div class="callout">
+      <span class="callout-mark">&#9670; READING</span>
+      <span>
+        Two companion pieces if this one landed: <a
+        href="how-to-automate-returns-and-exchanges-on-shopify.html">the
+        return that will not approve itself</a> on the approval step Shopify
+        does make you do by hand, and <a
+        href="how-to-refund-to-store-credit-on-shopify-instead-of-cash.html">refunding
+        to store credit instead of cash</a> on deciding what form the money
+        goes back in.
+      </span>
+    </div>
+
+    <p>
+      If you have a version of this story, the refund nobody can explain,
+      the agent who meant well, the month end spreadsheet with eleven of
+      them in it, the inbox is open: <code>field-notes@dugong.live</code>.
+      We are collecting case studies for the next issue.
+    </p>
+
+  </div>
+
+  <div class="article-end">
+    <div class="article-end-tags">
+      <span class="tag tag-research">research</span>
+      <span class="tag tag-essay">essay</span>
+    </div>
+    <span class="article-end-share">share &middot; copy link &middot; &#10022;</span>
+  </div>
+
+</article>
+<section class="faq" aria-labelledby="faq-heading">
+  <div class="section-head">
+    <span class="section-eyebrow" id="faq-heading">&#9670; COMMON QUESTIONS</span>
+    <span class="section-rule"></span>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item" id="faq-1">
+      <h2 class="faq-q">Can you limit how much a staff member can refund on Shopify?</h2>
+      <p class="faq-a" id="faq-1-answer">No. Shopify's Orders permissions are grants rather than limits: an account either has Refund to original payment method and Refund to store credit or it does not, and once it has them it can refund any order for any amount at any time. The only related setting is the optional Over-refund orders previously refunded to store credit permission, which widens what an account can do rather than capping it. A merchant asking for per user caps on the discount side got the same answer, that Shopify's built-in discount system does not offer user-based limits. If you need a ceiling, the workable approach is to remove the permission from the accounts that handle requests and hold it in one credential an automation uses, so the ceiling lives in the automation.</p>
+    </div>
+    <div class="faq-item" id="faq-2">
+      <h2 class="faq-q">Can you require approval before a refund on Shopify?</h2>
+      <p class="faq-a" id="faq-2-answer">In Shopify POS, yes. Return and exchange orders, Return ineligible items, Create unverified returns, Complete in-progress returns, Manage item restock, Remove unfulfilled items, Apply custom discounts and Apply discount codes can each be set to Allowed, Denied or Approval required, and a separate Manager approval permission lets a staff member clear another person's action with a PIN. Two limits matter. The setting is on the action rather than the amount, so it applies to every refund that staff member touches or none of them, and it covers the till rather than the admin. A merchant on 24 January 2024 was told to use it and replied that an approver with permissions would need to be on site at all times. In the Shopify admin there is no approval step at all.</p>
+    </div>
+    <div class="faq-item" id="faq-3">
+      <h2 class="faq-q">Does Shopify log who issued a refund?</h2>
+      <p class="faq-a" id="faq-3-answer">Per order, yes: the refund appears on that order's Timeline with the staff member's name. Store wide, not usefully. The store activity log keeps eighteen months of admin changes with the actor, action and resource, but it states that not every action in your Shopify admin is recorded and it points order actions at the order Timeline instead, you cannot search it by keyword, you can page through only the first ten thousand matching entries, and entries can't be exported. The POS activity log does record voids, refunds and manual discounts with the staff member and location, keeps one year, shows manager approvals inside an event's details rather than as events, and also cannot be exported. A merchant who wanted to isolate goodwill refunds in reporting said they can't seem to figure out a way to isolate those in reporting, and the answers were a note prefix typed by hand and an app that only attributes refunds from the day it is installed.</p>
+    </div>
+    <div class="faq-item" id="faq-4">
+      <h2 class="faq-q">Can Shopify Flow stop a refund before it goes out?</h2>
+      <p class="faq-a" id="faq-4-answer">No. Flow has eighty four Shopify-built triggers and every one of them fires on something that has already happened. The relevant one is Refund created, which starts a workflow when a user in your organization or a third party app partially or completely refunds an order, and by then the money has left. Flow is genuinely good on the return side, where six triggers landed on 16 August 2024 covering Return requested, approved, declined, cancelled, closed and reopened, plus a Cancel return action. There is also a trap worth knowing: returns can't be created after an order is refunded, so a workflow reacting to a refund cannot retroactively open the return it should have gone through.</p>
+    </div>
+    <div class="faq-item" id="faq-5">
+      <h2 class="faq-q">If I remove the refund permission, can staff still refund through an app?</h2>
+      <p class="faq-a" id="faq-5-answer">Often, yes, and this is the part most merchants miss. The changelog that introduced the separate refund permission on 15 August 2022 says the new permission applies in the Shopify admin and mobile app, but not in other Shopify or third party apps. A returns portal, a helpdesk integration or any app holding a token with the orders scope can call refundCreate, which asks for that scope and nothing else and accepts an order ID, line items, transactions, an optional shipping amount, refund methods and a note, with no approver field and no limit. So each app is a separate door with its own permissions, and the only way to know they agree with your policy is to reconcile the refunds that landed against the requests that were approved.</p>
+    </div>
+    <div class="faq-item" id="faq-6">
+      <h2 class="faq-q">Can AI approve Shopify refunds within policy?</h2>
+      <p class="faq-a" id="faq-6-answer">It can do the reading and the routing, which is the part that stalls. A model takes your policy as you wrote it, in prose, reads the ticket, the photos, the carrier scan and the customer's purchase and return history, and returns one line naming which clause applies and why, so a request inside policy is issued in seconds and anything outside it reaches a named approver with the evidence attached. Two things should stay with people. The written policy, not the model, decides what counts as inside, and a human signs every exception. Concentrating the refund credential in one automation also concentrates the risk, so it needs a kill switch, a complete exportable log, and two or three named humans who keep the permission for the days the automation is down.</p>
+    </div>
+  </div>
+</section>
+
+<section class="related" aria-labelledby="related-heading">
+  <div class="section-head">
+    <span class="section-eyebrow" id="related-heading">&#9670; READ NEXT</span>
+    <span class="section-rule"></span>
+  </div>
+  <div class="related-grid">
+<a href="how-to-refund-to-store-credit-on-shopify-instead-of-cash.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">9&nbsp;min</span>
+        </div>
+        <h3 class="card-title">How to refund to store credit on Shopify instead of cash</h3>
+        <p class="card-dek">
+          Shopify will refund to store credit, but nothing decides when it should, nothing sets an expiry and no Flow action can issue it. The AI playbook that keeps the money in the store.
+        </p>
+        <div class="card-foot">
+          <span class="card-date">NOV&nbsp;25</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+<a href="how-to-spot-serial-returners-on-shopify.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">9&nbsp;min</span>
+        </div>
+        <h3 class="card-title">How to spot serial returners on Shopify before you refund them again</h3>
+        <p class="card-dek">
+          Shopify has no per customer return rate and its own returns metric counts size swaps. The AI playbook that scores the customer, not the order.
+        </p>
+        <div class="card-foot">
+          <span class="card-date">NOV&nbsp;17</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+<a href="how-to-automate-returns-and-exchanges-on-shopify.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">9&nbsp;min</span>
+        </div>
+        <h3 class="card-title">How to automate returns and exchanges on Shopify</h3>
+        <p class="card-dek">
+          Shopify makes you approve every return by hand and won't run a true exchange, so refunds leak revenue you already earned. The AI playbook that automates it.
+        </p>
+        <div class="card-foot">
+          <span class="card-date">JUN&nbsp;09</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <span class="brand-mark big"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3C7 3 3 7 3 12s4 9 9 9 9-4 9-9"></path><path d="M12 3c2 3 3 6 3 9s-1 6-3 9"></path><path d="M3 12h18"></path></svg></span>
+      <span class="foot-tag">field&nbsp;notes from the dugong research desk</span>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <span class="foot-h">read</span>
+        <a href="index.html#latest">Latest</a>
+        <a href="index.html#essays">Essays</a>
+        <a href="index.html#post-mortems">Post-mortems</a>
+        <a href="index.html#interviews">Interviews</a>
+      </div>
+      <div>
+        <span class="foot-h">product</span>
+        <a href="https://dugong.live">Dugong</a>
+        <a href="https://dugong.live/#pricing">Pricing</a>
+        <a href="https://dugong.live">AI Engine</a>
+        <a href="https://dugong.live">Docs</a>
+      </div>
+      <div>
+        <span class="foot-h">company</span>
+        <a href="https://dugong.live">About</a>
+        <a href="https://dugong.live">Careers</a>
+        <a href="https://dugong.live">Privacy</a>
+        <a href="/feed.xml">RSS</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span>&copy; 2026 Dugong AI Inc.</span>
+    <span>Set in Hanken Grotesk &amp; Inter. Made on a slow afternoon.</span>
+  </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  });
+}, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+document.querySelectorAll(".card, .section-head, .article-body p, .article-body h2, .article-body pre, .article-body .callout, .article-body blockquote")
+  .forEach((el) => { el.classList.add("reveal"); io.observe(el); });
+</script>
+</body>
+</html>

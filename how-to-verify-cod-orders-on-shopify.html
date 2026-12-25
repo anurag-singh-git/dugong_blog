@@ -48,6 +48,10 @@
       "@id": "https://blog.dugong.live/how-to-verify-cod-orders-on-shopify.html#webpage",
       "url": "https://blog.dugong.live/how-to-verify-cod-orders-on-shopify.html",
       "name": "How to verify COD orders on Shopify before you ship",
+      "description": "Shopify's fraud analysis only reads card orders, so a COD order ships unscored. The AI playbook that checks the buyer before the parcel leaves.",
+      "publisher": {
+        "@id": "https://blog.dugong.live/#organization"
+      },
       "inLanguage": "en",
       "isPartOf": {
         "@type": "WebSite",
@@ -75,7 +79,13 @@
           "@type": "Blog",
           "@id": "https://blog.dugong.live/#blog",
           "name": "Dugong Field Notes",
-          "url": "https://blog.dugong.live/"
+          "url": "https://blog.dugong.live/",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://blog.dugong.live/#website",
+            "name": "Dugong Field Notes",
+            "url": "https://blog.dugong.live/"
+          }
         },
         {
           "@type": "CollectionPage",
@@ -667,12 +677,15 @@
 
   --text:         #11110e;
   --text-dim:     #56564e;
-  --text-faint:   #71716a;
+  --text-faint:   #64645d;
 
   --lime:         #c6fe1e;
   --lime-deep:    #4f7000;
   --lime-line:    rgba(168,224,0,.55);
   --lime-tint:    rgba(198,254,30,.22);
+  --tag-lime:     #455f00;   /* 12px label on the .22-alpha lime pill, over any surface */
+  --tag-green:    #095c35;   /* 12px label on the .12-alpha green pill, over any surface */
+  --tag-pink:     #93156b;   /* 12px label on the .10-alpha pink pill, over any surface */
   --green:        #0b6f41;
   --pink:         #ae1b81;
 
@@ -824,11 +837,11 @@ em { font-style: italic; }
   font-family: var(--display); font-weight: 700;
   padding: 0.28rem 0.65rem; border-radius: 100px;
   font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase;
-  background: var(--lime-tint); color: var(--lime-deep); border: 1px solid var(--lime-line);
+  background: var(--lime-tint); color: var(--tag-lime); border: 1px solid var(--lime-line);
 }
-.tag-research   { background: var(--lime-tint); color: var(--lime-deep); border-color: var(--lime-line); }
-.tag-essay      { background: rgba(10,143,84,.12); color: var(--green); border-color: rgba(10,143,84,.30); }
-.tag-postmortem { background: rgba(198,31,147,.10); color: var(--pink); border-color: rgba(198,31,147,.30); }
+.tag-research   { background: var(--lime-tint); color: var(--tag-lime); border-color: var(--lime-line); }
+.tag-essay      { background: rgba(10,143,84,.12); color: var(--tag-green); border-color: rgba(10,143,84,.30); }
+.tag-postmortem { background: rgba(198,31,147,.10); color: var(--tag-pink); border-color: rgba(198,31,147,.30); }
 .tag-tactics    { background: #11110e; color: #fff; border-color: #11110e; }
 .tag-interview  { background: var(--surface); color: var(--text-dim); border-color: var(--border-strong); }
 .post-read { color: var(--text-faint); text-transform: uppercase; }

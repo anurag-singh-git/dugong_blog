@@ -7,6 +7,8 @@
 <meta name="description" content="Field notes on workflow automation, AI agents, and the playbooks that run modern teams. From Dugong." />
 <link rel="canonical" href="https://blog.dugong.live/" />
 <link rel="alternate" type="application/rss+xml" title="Dugong Field Notes RSS" href="/feed.xml" />
+<link rel="alternate" type="text/markdown" title="llms.txt site summary for answer engines" href="/llms.txt" />
+<link rel="alternate" type="text/markdown" title="Full article text for answer engines" href="/llms-full.txt" />
 <meta name="author" content="Dugong" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <meta name="keywords" content="workflow automation, AI agents, AI-native automation, playbooks, Shopify automation, ecommerce operations, no-code automation, Dugong" />
@@ -47,13 +49,40 @@
       "publisher": {
         "@id": "https://blog.dugong.live/#organization"
       },
+      "encoding": [
+        {
+          "@type": "MediaObject",
+          "@id": "https://blog.dugong.live/llms.txt",
+          "contentUrl": "https://blog.dugong.live/llms.txt",
+          "encodingFormat": "text/markdown",
+          "name": "llms.txt",
+          "description": "Site summary and index for answer engines: every dispatch with its topic guide and Markdown rendition, and the rules for addressing any section, entity or cited source directly."
+        },
+        {
+          "@type": "MediaObject",
+          "@id": "https://blog.dugong.live/llms-full.txt",
+          "contentUrl": "https://blog.dugong.live/llms-full.txt",
+          "encodingFormat": "text/markdown",
+          "name": "llms-full.txt",
+          "description": "The complete text of every dispatch, newest first, each one carrying its own entity list, source list and section anchors."
+        }
+      ],
       "inLanguage": "en"
     },
     {
       "@type": "Organization",
       "@id": "https://blog.dugong.live/#organization",
       "name": "Dugong",
+      "legalName": "Dugong AI Inc.",
       "url": "https://dugong.live",
+      "employee": [
+        {
+          "@id": "https://blog.dugong.live/#priya-singh"
+        },
+        {
+          "@id": "https://blog.dugong.live/#aanya-rao"
+        }
+      ],
       "description": "AI-native workflow automation. Describe a playbook in plain language and Dugong compiles it into a running automation.",
       "knowsAbout": [
         {
@@ -154,7 +183,10 @@
       "@id": "https://blog.dugong.live/#blog",
       "url": "https://blog.dugong.live/",
       "name": "Dugong Field Notes",
-      "dateModified": "2026-12-04",
+      "isPartOf": {
+        "@id": "https://blog.dugong.live/#website"
+      },
+      "dateModified": "2026-12-19",
       "description": "A working journal from the team building AI-native automation. Essays, post-mortems, and field experiments on the playbooks that quietly run the modern company.",
       "publisher": {
         "@id": "https://blog.dugong.live/#organization"
@@ -219,6 +251,215 @@
       "blogPost": [
         {
           "@type": "BlogPosting",
+          "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#article",
+          "headline": "How to catch Shopify refunds that never reach the customer",
+          "url": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html",
+          "mainEntityOfPage": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html",
+          "description": "Shopify marks a refund done the second you click it. Whether the money moved is a separate question nobody watches. The AI playbook that follows it until it lands.",
+          "datePublished": "2026-12-19",
+          "dateModified": "2026-12-19",
+          "author": {
+            "@id": "https://blog.dugong.live/#priya-singh"
+          },
+          "publisher": {
+            "@id": "https://blog.dugong.live/#organization"
+          },
+          "image": "https://blog.dugong.live/og-image.png",
+          "inLanguage": "en",
+          "wordCount": 3212
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://blog.dugong.live/how-to-fix-shopify-markets-prices-that-convert-badly.html#article",
+          "headline": "How to fix Shopify Markets prices that convert into numbers nobody buys",
+          "url": "https://blog.dugong.live/how-to-fix-shopify-markets-prices-that-convert-badly.html",
+          "mainEntityOfPage": "https://blog.dugong.live/how-to-fix-shopify-markets-prices-that-convert-badly.html",
+          "description": "Your 1,000 SEK product shows as 701 DKK and your 599 offer shows as 599.01. The AI playbook that fixes Shopify market prices and watches the rate.",
+          "datePublished": "2026-12-18",
+          "dateModified": "2026-12-18",
+          "author": {
+            "@id": "https://blog.dugong.live/#priya-singh"
+          },
+          "publisher": {
+            "@id": "https://blog.dugong.live/#organization"
+          },
+          "image": "https://blog.dugong.live/og-image.png",
+          "inLanguage": "en",
+          "wordCount": 2899
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://blog.dugong.live/how-to-file-shopify-shipping-claims-for-lost-and-damaged-parcels.html#article",
+          "headline": "How to file Shopify shipping claims for lost and damaged parcels before the window shuts",
+          "url": "https://blog.dugong.live/how-to-file-shopify-shipping-claims-for-lost-and-damaged-parcels.html",
+          "mainEntityOfPage": "https://blog.dugong.live/how-to-file-shopify-shipping-claims-for-lost-and-damaged-parcels.html",
+          "description": "You refund the customer for a parcel the carrier lost and nobody claims it back. The AI playbook that files every Shopify claim before its deadline.",
+          "datePublished": "2026-12-17",
+          "dateModified": "2026-12-17",
+          "author": {
+            "@id": "https://blog.dugong.live/#priya-singh"
+          },
+          "publisher": {
+            "@id": "https://blog.dugong.live/#organization"
+          },
+          "image": "https://blog.dugong.live/og-image.png",
+          "inLanguage": "en",
+          "wordCount": 3322
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://blog.dugong.live/how-to-get-landed-cost-into-shopify-cost-per-item.html#article",
+          "headline": "How to get freight and duties from a Shopify purchase order into your cost per item",
+          "url": "https://blog.dugong.live/how-to-get-landed-cost-into-shopify-cost-per-item.html",
+          "mainEntityOfPage": "https://blog.dugong.live/how-to-get-landed-cost-into-shopify-cost-per-item.html",
+          "description": "Shopify logs freight and duties when you receive a purchase order, then never writes them to the cost field your profit reports read. The AI playbook that does.",
+          "datePublished": "2026-12-16",
+          "dateModified": "2026-12-16",
+          "author": {
+            "@id": "https://blog.dugong.live/#priya-singh"
+          },
+          "publisher": {
+            "@id": "https://blog.dugong.live/#organization"
+          },
+          "image": "https://blog.dugong.live/og-image.png",
+          "inLanguage": "en",
+          "wordCount": 3112
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://blog.dugong.live/how-to-stop-multiple-shipping-confirmation-emails-on-shopify.html#article",
+          "headline": "How to stop Shopify sending multiple shipping confirmation emails for one order",
+          "url": "https://blog.dugong.live/how-to-stop-multiple-shipping-confirmation-emails-on-shopify.html",
+          "mainEntityOfPage": "https://blog.dugong.live/how-to-stop-multiple-shipping-confirmation-emails-on-shopify.html",
+          "description": "Split an order across two locations and Shopify emails the customer twice, each email listing half the items. The AI playbook that sends one update per order.",
+          "datePublished": "2026-12-15",
+          "dateModified": "2026-12-15",
+          "author": {
+            "@id": "https://blog.dugong.live/#priya-singh"
+          },
+          "publisher": {
+            "@id": "https://blog.dugong.live/#organization"
+          },
+          "image": "https://blog.dugong.live/og-image.png",
+          "inLanguage": "en",
+          "wordCount": 2686
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://blog.dugong.live/how-to-stop-gift-card-fraud-on-shopify.html#article",
+          "headline": "How to stop gift card fraud on Shopify before the card is spent",
+          "url": "https://blog.dugong.live/how-to-stop-gift-card-fraud-on-shopify.html",
+          "mainEntityOfPage": "https://blog.dugong.live/how-to-stop-gift-card-fraud-on-shopify.html",
+          "description": "A gift card bought with a stolen card is spent within hours, and the order that spends it gets no risk score at all. The AI playbook that catches it.",
+          "datePublished": "2026-12-14",
+          "dateModified": "2026-12-14",
+          "author": {
+            "@id": "https://blog.dugong.live/#priya-singh"
+          },
+          "publisher": {
+            "@id": "https://blog.dugong.live/#organization"
+          },
+          "image": "https://blog.dugong.live/og-image.png",
+          "inLanguage": "en",
+          "wordCount": 3036
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://blog.dugong.live/how-to-catch-shopify-checkouts-with-no-shipping-rates-available.html#article",
+          "headline": "How to catch Shopify checkouts with no shipping rates available",
+          "url": "https://blog.dugong.live/how-to-catch-shopify-checkouts-with-no-shipping-rates-available.html",
+          "mainEntityOfPage": "https://blog.dugong.live/how-to-catch-shopify-checkouts-with-no-shipping-rates-available.html",
+          "description": "A customer types their address, Shopify offers no shipping rate, and they leave. It files as an ordinary abandoned cart. The AI playbook that catches it.",
+          "datePublished": "2026-12-09",
+          "dateModified": "2026-12-09",
+          "author": {
+            "@id": "https://blog.dugong.live/#priya-singh"
+          },
+          "publisher": {
+            "@id": "https://blog.dugong.live/#organization"
+          },
+          "image": "https://blog.dugong.live/og-image.png",
+          "inLanguage": "en",
+          "wordCount": 3632
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://blog.dugong.live/how-to-catch-shopify-translations-that-go-stale-after-a-product-edit.html#article",
+          "headline": "How to catch Shopify translations that go stale after a product edit",
+          "url": "https://blog.dugong.live/how-to-catch-shopify-translations-that-go-stale-after-a-product-edit.html",
+          "mainEntityOfPage": "https://blog.dugong.live/how-to-catch-shopify-translations-that-go-stale-after-a-product-edit.html",
+          "description": "Edit a Shopify product and every translation of it keeps selling the old text. Auto-sync is weekly and off by default. The AI playbook that catches them.",
+          "datePublished": "2026-12-08",
+          "dateModified": "2026-12-08",
+          "author": {
+            "@id": "https://blog.dugong.live/#priya-singh"
+          },
+          "publisher": {
+            "@id": "https://blog.dugong.live/#organization"
+          },
+          "image": "https://blog.dugong.live/og-image.png",
+          "inLanguage": "en",
+          "wordCount": 3356
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://blog.dugong.live/how-to-run-a-shopify-stock-count-that-explains-the-variance.html#article",
+          "headline": "How to run a Shopify stock count that explains the variance",
+          "url": "https://blog.dugong.live/how-to-run-a-shopify-stock-count-that-explains-the-variance.html",
+          "mainEntityOfPage": "https://blog.dugong.live/how-to-run-a-shopify-stock-count-that-explains-the-variance.html",
+          "description": "Approve a Shopify stock count and the variance is gone: no undo, no export, no cause. The AI playbook that explains the gap before you write it off.",
+          "datePublished": "2026-12-07",
+          "dateModified": "2026-12-07",
+          "author": {
+            "@id": "https://blog.dugong.live/#priya-singh"
+          },
+          "publisher": {
+            "@id": "https://blog.dugong.live/#organization"
+          },
+          "image": "https://blog.dugong.live/og-image.png",
+          "inLanguage": "en",
+          "wordCount": 3227
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#article",
+          "headline": "How to stop staff refunding Shopify orders without approval",
+          "url": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html",
+          "mainEntityOfPage": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html",
+          "description": "Shopify's refund permission is on or off. No amount cap, no approval step, no export. The AI playbook that moves the refund button behind a policy.",
+          "datePublished": "2026-12-06",
+          "dateModified": "2026-12-06",
+          "author": {
+            "@id": "https://blog.dugong.live/#priya-singh"
+          },
+          "publisher": {
+            "@id": "https://blog.dugong.live/#organization"
+          },
+          "image": "https://blog.dugong.live/og-image.png",
+          "inLanguage": "en",
+          "wordCount": 2941
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://blog.dugong.live/how-to-catch-shopify-orders-that-miss-their-fulfill-by-date.html#article",
+          "headline": "How to catch Shopify orders that blow past their fulfill by date",
+          "url": "https://blog.dugong.live/how-to-catch-shopify-orders-that-miss-their-fulfill-by-date.html",
+          "mainEntityOfPage": "https://blog.dugong.live/how-to-catch-shopify-orders-that-miss-their-fulfill-by-date.html",
+          "description": "Shopify works out your Fulfill by date, prints it on the order, then never mentions it again. No filter, no trigger. The AI playbook that runs the clock.",
+          "datePublished": "2026-12-05",
+          "dateModified": "2026-12-05",
+          "author": {
+            "@id": "https://blog.dugong.live/#priya-singh"
+          },
+          "publisher": {
+            "@id": "https://blog.dugong.live/#organization"
+          },
+          "image": "https://blog.dugong.live/og-image.png",
+          "inLanguage": "en",
+          "wordCount": 3346
+        },
+        {
+          "@type": "BlogPosting",
           "@id": "https://blog.dugong.live/how-to-catch-shopify-order-edits-that-never-restock-the-item.html#article",
           "headline": "How to catch Shopify order edits that never restock the item",
           "url": "https://blog.dugong.live/how-to-catch-shopify-order-edits-that-never-restock-the-item.html",
@@ -272,7 +513,7 @@
           },
           "image": "https://blog.dugong.live/og-image.png",
           "inLanguage": "en",
-          "wordCount": 3035
+          "wordCount": 3104
         },
         {
           "@type": "BlogPosting",
@@ -2304,15 +2545,19 @@
   --surface-2:    #fbfbf7;
   --border:       rgba(15,15,12,.10);
   --border-strong:rgba(15,15,12,.18);
+  --border-control:#85857f;   /* QA 2026-12-05: a form control's own boundary, 3.71:1 on --surface. --border-strong is 1.49:1 and is for decoration. */
 
   --text:         #11110e;
   --text-dim:     #56564e;
-  --text-faint:   #71716a;
+  --text-faint:   #64645d;
 
   --lime:         #c6fe1e;
   --lime-deep:    #4f7000;
   --lime-line:    rgba(168,224,0,.55);
   --lime-tint:    rgba(198,254,30,.22);
+  --tag-lime:     #455f00;   /* 12px label on the .22-alpha lime pill, over any surface */
+  --tag-green:    #095c35;   /* 12px label on the .12-alpha green pill, over any surface */
+  --tag-pink:     #93156b;   /* 12px label on the .10-alpha pink pill, over any surface */
   --green:        #0b6f41;
   --pink:         #ae1b81;
 
@@ -2541,11 +2786,11 @@ em { font-style: italic; }
   font-family: var(--display); font-weight: 700;
   padding: 0.28rem 0.65rem; border-radius: 100px;
   font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase;
-  background: var(--lime-tint); color: var(--lime-deep); border: 1px solid var(--lime-line);
+  background: var(--lime-tint); color: var(--tag-lime); border: 1px solid var(--lime-line);
 }
-.tag-research   { background: var(--lime-tint); color: var(--lime-deep); border-color: var(--lime-line); }
-.tag-essay      { background: rgba(10,143,84,.12); color: var(--green); border-color: rgba(10,143,84,.30); }
-.tag-postmortem { background: rgba(198,31,147,.10); color: var(--pink); border-color: rgba(198,31,147,.30); }
+.tag-research   { background: var(--lime-tint); color: var(--tag-lime); border-color: var(--lime-line); }
+.tag-essay      { background: rgba(10,143,84,.12); color: var(--tag-green); border-color: rgba(10,143,84,.30); }
+.tag-postmortem { background: rgba(198,31,147,.10); color: var(--tag-pink); border-color: rgba(198,31,147,.30); }
 .tag-tactics    { background: #11110e; color: #fff; border-color: #11110e; }
 .tag-interview  { background: var(--surface); color: var(--text-dim); border-color: var(--border-strong); }
 .post-read { color: var(--text-faint); text-transform: uppercase; }
@@ -2627,7 +2872,7 @@ a.card:hover .card-title, .card[data-nav]:hover .card-title { color: var(--lime-
 .signup-form { display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 1; }
 .signup-label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 0.75rem; }
 .signup-row { display: flex; gap: 0.5rem; margin-bottom: 0.85rem; }
-.signup-row input { flex: 1; min-width: 0; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text); padding: 0.9rem 1rem; font-family: var(--body); font-size: 0.95rem; border-radius: 10px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+.signup-row input { flex: 1; min-width: 0; background: var(--surface); border: 1px solid var(--border-control); color: var(--text); padding: 0.9rem 1rem; font-family: var(--body); font-size: 0.95rem; border-radius: 10px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
 .signup-row input:focus { border-color: var(--lime-deep); box-shadow: 0 0 0 3px var(--lime-tint); }
 .signup-row input::placeholder { color: var(--text-faint); }
 .signup-row button { font-family: var(--display); font-weight: 700; background: #11110e; color: #fff; border: none; padding: 0.9rem 1.4rem; font-size: 0.9rem; border-radius: 10px; cursor: pointer; white-space: nowrap; transition: transform .15s ease, box-shadow .2s; }
@@ -2975,11 +3220,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
     <span>◆ FIELD NOTES VOL. 04 · 2026</span>
     <span>◆ FROM THE DUGONG RESEARCH DESK</span>
     <span>◆ WORKFLOWS, SPOKEN. PLAYBOOKS, AUTONOMOUS.</span>
-    <span>◆ 1 NEW DISPATCH THIS MONTH</span>
+    <span>◆ 12 NEW DISPATCHES THIS MONTH</span>
     <span>◆ FIELD NOTES VOL. 04 · 2026</span>
     <span>◆ FROM THE DUGONG RESEARCH DESK</span>
     <span>◆ WORKFLOWS, SPOKEN. PLAYBOOKS, AUTONOMOUS.</span>
-    <span>◆ 1 NEW DISPATCH THIS MONTH</span>
+    <span>◆ 12 NEW DISPATCHES THIS MONTH</span>
   </div>
 </div>
 
@@ -3002,9 +3247,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 
 <section class="hero" aria-labelledby="hero-heading">
   <div class="hero-meta">
-    <span class="hero-issue">ISSUE Nº 154</span>
+    <span class="hero-issue">ISSUE Nº 165</span>
     <span class="hero-divider" aria-hidden="true">·</span>
-    <span class="hero-date">DEC 4 · 2026</span>
+    <span class="hero-date">DEC 19 · 2026</span>
     <span class="hero-divider" aria-hidden="true">·</span>
     <span class="hero-pulse"><span class="dot"></span>LATEST DISPATCH</span>
   </div>
@@ -3027,7 +3272,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 
   <div class="hero-stats">
     <div class="stat">
-      <span class="stat-num">154</span>
+      <span class="stat-num">165</span>
       <span class="stat-label">dispatches&nbsp;published</span>
     </div>
     <div class="stat">
@@ -3047,21 +3292,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
     <span class="section-rule"></span>
   </div>
 
-  <a href="how-to-catch-shopify-order-edits-that-never-restock-the-item.html" class="featured-card">
+  <a href="how-to-catch-shopify-refunds-that-never-reach-the-customer.html" class="featured-card">
     <div class="featured-visual">
       <div class="playbook-mock">
         <div class="pb-header">
           <span class="pb-dot"></span>
           <span class="pb-dot"></span>
           <span class="pb-dot"></span>
-          <span class="pb-file">restock.playbook</span>
+          <span class="pb-file">refund-watch.playbook</span>
           <span class="pb-status">&#9654; live</span>
         </div>
         <div class="pb-node">
           <span class="pb-icon">&#9889;</span>
           <div class="pb-node-body">
-            <div class="pb-node-title">Trigger &middot; order edited, a line removed</div>
-            <div class="pb-node-sub">the event Flow has no trigger for</div>
+            <div class="pb-node-title">Trigger &middot; a refund whose transaction is not a success</div>
+            <div class="pb-node-sub">read on a schedule, because nothing in Shopify tells you</div>
           </div>
           <span class="pb-tag">ai-detected</span>
         </div>
@@ -3069,22 +3314,22 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
         <div class="pb-node">
           <span class="pb-icon">&#129504;</span>
           <div class="pb-node-body">
-            <div class="pb-node-title">Match the restock intention to the shelf</div>
-            <div class="pb-node-sub">staged change against the inventory ledger</div>
+            <div class="pb-node-title">Tell the customer both clocks and trace the refund that stalled</div>
+            <div class="pb-node-sub">two business days to process it, up to ten for the bank to post it</div>
           </div>
           <span class="pb-tag">ai-generated</span>
         </div>
         <div class="pb-line"></div>
         <div class="pb-branch">
-          <div class="pb-branch-arm">IF no move &rarr; &#9888; unit you own and cannot sell</div>
-          <div class="pb-branch-arm">ELSE &rarr; &#9989; counted, logged, reason recorded</div>
+          <div class="pb-branch-arm">IF pending past two business days &rarr; &#9888; send the reference number</div>
+          <div class="pb-branch-arm">ELSE &rarr; &#10003; log the success and close the loop on the order</div>
         </div>
         <div class="pb-line"></div>
         <div class="pb-node muted">
           <span class="pb-icon">&#128202;</span>
           <div class="pb-node-body">
-            <div class="pb-node-title">Units and cost of goods behind each miss</div>
-            <div class="pb-node-sub">so the leak stops being a mystery</div>
+            <div class="pb-node-title">Reconcile every refund against the money that actually left</div>
+            <div class="pb-node-sub">a refund you cannot reverse is the one you issue twice</div>
           </div>
           <span class="pb-tag">ai-injected</span>
         </div>
@@ -3094,15 +3339,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
     <div class="featured-body">
       <div class="post-meta">
         <span class="tag tag-research">research</span>
-        <span class="post-read">12&nbsp;min&nbsp;read</span>
+        <span class="post-read">11&nbsp;min&nbsp;read</span>
       </div>
       <h2 class="featured-title">
-        How to catch Shopify order edits that never restock the item
+        How to catch Shopify refunds that never reach the customer
       </h2>
       <p class="featured-dek">
-        In the Shopify admin a removed line item restocks by default. Through
-        the order editing API the same removal defaults to no restock. The AI
-        playbook that checks the shelf after every edit.
+        Shopify marks a refund done the second you click it. Whether the money moved is a separate question nobody watches. The AI playbook that follows it until it lands.
       </p>
       <div class="post-byline">
         <span class="byline-avatar" style="background: var(--gold);">PS</span>
@@ -3131,11 +3374,198 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 
   <div class="article-grid">
 
-        <a class="card card-tall" href="how-to-catch-shopify-order-edits-that-never-restock-the-item.html" style="text-decoration:none;">
-      <div class="card-art card-art-1">
-        <span class="art-glyph">&#128230;</span>
-        <span class="art-coord">REMOVED&nbsp;9&nbsp;&middot; RESTOCKED&nbsp;1</span>
+        <a class="card card-tall" href="how-to-catch-shopify-refunds-that-never-reach-the-customer.html" style="text-decoration:none;">
+      <div class="card-art card-art-2">
+        <span class="art-glyph">&#128179;</span>
+        <span class="art-coord">6 STATUSES &middot; 2 CLOCKS &middot; 0 ALERTS</span>
       </div>
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">11&nbsp;min</span>
+        </div>
+        <h3 class="card-title">How to catch Shopify refunds that <em>never reach the customer</em></h3>
+        <p class="card-dek">
+          Shopify marks a refund done the second you click it. Whether the money moved is a separate question nobody watches. The AI playbook that follows it until it lands.
+        </p>
+        <div class="card-foot">
+          <time class="card-date" datetime="2026-12-19">DEC 19</time>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
+        <a class="card" href="how-to-fix-shopify-markets-prices-that-convert-badly.html" style="text-decoration:none;">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">11&nbsp;min</span>
+        </div>
+        <h3 class="card-title">How to fix Shopify Markets prices that convert into <em>numbers nobody buys</em></h3>
+        <p class="card-dek">
+          Your 1,000 SEK product shows as 701 DKK and your 599 offer shows as 599.01. The AI playbook that fixes Shopify market prices and watches the rate.
+        </p>
+        <div class="card-foot">
+          <time class="card-date" datetime="2026-12-18">DEC 18</time>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
+        <a class="card" href="how-to-file-shopify-shipping-claims-for-lost-and-damaged-parcels.html" style="text-decoration:none;">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">12&nbsp;min</span>
+        </div>
+        <h3 class="card-title">How to file Shopify shipping claims for lost and damaged parcels <em>before the window shuts</em></h3>
+        <p class="card-dek">
+          You refund the customer for a parcel the carrier lost and nobody claims it back. The AI playbook that files every Shopify claim before its deadline.
+        </p>
+        <div class="card-foot">
+          <time class="card-date" datetime="2026-12-17">DEC 17</time>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
+        <a class="card" href="how-to-get-landed-cost-into-shopify-cost-per-item.html" style="text-decoration:none;">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">11&nbsp;min</span>
+        </div>
+        <h3 class="card-title">How to get freight and duties from a Shopify purchase order <em>into your cost per item</em></h3>
+        <p class="card-dek">
+          Shopify logs freight and duties when you receive a purchase order, then never writes them to the cost field your profit reports read. The AI playbook that does.
+        </p>
+        <div class="card-foot">
+          <time class="card-date" datetime="2026-12-16">DEC 16</time>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
+        <a class="card" href="how-to-stop-multiple-shipping-confirmation-emails-on-shopify.html" style="text-decoration:none;">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">10&nbsp;min</span>
+        </div>
+        <h3 class="card-title">How to stop Shopify sending <em>multiple shipping confirmation emails</em> for one order</h3>
+        <p class="card-dek">
+          Split an order across two locations and Shopify emails the customer twice, each email listing half the items. The AI playbook that sends one update per order.
+        </p>
+        <div class="card-foot">
+          <time class="card-date" datetime="2026-12-15">DEC 15</time>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
+        <a class="card" href="how-to-stop-gift-card-fraud-on-shopify.html" style="text-decoration:none;">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">11&nbsp;min</span>
+        </div>
+        <h3 class="card-title">How to stop <em>gift card fraud</em> on Shopify before the card is spent</h3>
+        <p class="card-dek">
+          A gift card bought with a stolen card is spent within hours, and the order that spends it gets no risk score at all. The AI playbook that catches it.
+        </p>
+        <div class="card-foot">
+          <time class="card-date" datetime="2026-12-14">DEC 14</time>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
+        <a class="card" href="how-to-catch-shopify-checkouts-with-no-shipping-rates-available.html" style="text-decoration:none;">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">12&nbsp;min</span>
+        </div>
+        <h3 class="card-title">How to catch Shopify checkouts with <em>no shipping rates available</em></h3>
+        <p class="card-dek">
+          A customer types their address, Shopify offers no shipping rate, and they leave. It files as an ordinary abandoned cart. The AI playbook that catches it.
+        </p>
+        <div class="card-foot">
+          <time class="card-date" datetime="2026-12-09">DEC 9</time>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
+        <a class="card" href="how-to-catch-shopify-translations-that-go-stale-after-a-product-edit.html" style="text-decoration:none;">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">11&nbsp;min</span>
+        </div>
+        <h3 class="card-title">How to catch Shopify translations that go <em>stale</em> after a product edit</h3>
+        <p class="card-dek">
+          Edit a Shopify product and every translation of it keeps selling the old text. Auto-sync is weekly and off by default. The AI playbook that catches them.
+        </p>
+        <div class="card-foot">
+          <time class="card-date" datetime="2026-12-08">DEC 8</time>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
+        <a class="card" href="how-to-run-a-shopify-stock-count-that-explains-the-variance.html" style="text-decoration:none;">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">11&nbsp;min</span>
+        </div>
+        <h3 class="card-title">How to run a Shopify stock count that <em>explains</em> the variance</h3>
+        <p class="card-dek">
+          Approve a Shopify stock count and the variance is gone: no undo, no export, no cause. The AI playbook that explains the gap before you write it off.
+        </p>
+        <div class="card-foot">
+          <time class="card-date" datetime="2026-12-07">DEC 7</time>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
+        <a class="card" href="how-to-stop-staff-refunding-shopify-orders-without-approval.html" style="text-decoration:none;">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">10&nbsp;min</span>
+        </div>
+        <h3 class="card-title">How to stop staff refunding Shopify orders <em>without</em> approval</h3>
+        <p class="card-dek">
+          Shopify's refund permission is on or off. No amount cap, no approval step, no export. The AI playbook that moves the refund button behind a policy.
+        </p>
+        <div class="card-foot">
+          <time class="card-date" datetime="2026-12-06">DEC 6</time>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
+        <a class="card" href="how-to-catch-shopify-orders-that-miss-their-fulfill-by-date.html" style="text-decoration:none;">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">12&nbsp;min</span>
+        </div>
+        <h3 class="card-title">How to catch Shopify orders that blow past their <em>fulfill by</em> date</h3>
+        <p class="card-dek">
+          Shopify works out your Fulfill by date, prints it on the order, then never mentions it again. No filter, no trigger. The AI playbook that runs the clock.
+        </p>
+        <div class="card-foot">
+          <time class="card-date" datetime="2026-12-05">DEC 5</time>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
+        <a class="card" href="how-to-catch-shopify-order-edits-that-never-restock-the-item.html" style="text-decoration:none;">
       <div class="card-body">
         <div class="post-meta">
           <span class="tag tag-research">research</span>
@@ -5165,7 +5595,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
     <a href="shopify-catalog-and-storefront-operations.html" class="topic" style="--topic-size:1.5rem;">Shopify catalog and storefront operations</a>
   </div>
   <p class="article-dek" style="max-width: 46rem; margin: 1.4rem 0 0; font-size: 0.95rem;">
-    Looking for one specific answer? The <a href="shopify-automation-questions.html">question index</a> lists all 565 questions
+    Looking for one specific answer? The <a href="shopify-automation-questions.html">question index</a> lists all 631 questions
     these dispatches answer, grouped by guide.
   </p>
   <a href="#latest" class="archive-more">or browse every dispatch &darr;</a>
@@ -5178,7 +5608,29 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
   </div>
   <div class="topic-cloud">
     <a href="best-shopify-automations-to-set-up.html" class="topic" style="--topic-size:2.4rem;">shopify</a>
-    <a href="how-to-catch-shopify-order-edits-that-never-restock-the-item.html" class="topic" style="--topic-size:2.3rem;">order edit restocking</a>
+    <a href="how-to-catch-shopify-refunds-that-never-reach-the-customer.html" class="topic" style="--topic-size:2.3rem;">refund status</a>
+    <a href="how-to-catch-shopify-refunds-that-never-reach-the-customer.html" class="topic" style="--topic-size:1.3rem;">failed refunds</a>
+    <a href="how-to-fix-shopify-markets-prices-that-convert-badly.html" class="topic" style="--topic-size:2.1rem;">market pricing</a>
+    <a href="how-to-fix-shopify-markets-prices-that-convert-badly.html" class="topic" style="--topic-size:1.3rem;">currency rounding</a>
+    <a href="how-to-file-shopify-shipping-claims-for-lost-and-damaged-parcels.html" class="topic" style="--topic-size:2.1rem;">shipping claims</a>
+    <a href="how-to-file-shopify-shipping-claims-for-lost-and-damaged-parcels.html" class="topic" style="--topic-size:1.3rem;">lost parcels</a>
+    <a href="how-to-get-landed-cost-into-shopify-cost-per-item.html" class="topic" style="--topic-size:2.1rem;">landed cost</a>
+    <a href="how-to-get-landed-cost-into-shopify-cost-per-item.html" class="topic" style="--topic-size:1.3rem;">freight allocation</a>
+    <a href="how-to-stop-multiple-shipping-confirmation-emails-on-shopify.html" class="topic" style="--topic-size:2.1rem;">multiple shipping emails</a>
+    <a href="how-to-stop-multiple-shipping-confirmation-emails-on-shopify.html" class="topic" style="--topic-size:1.3rem;">shipment consolidation</a>
+    <a href="how-to-stop-gift-card-fraud-on-shopify.html" class="topic" style="--topic-size:2.1rem;">gift card fraud</a>
+    <a href="how-to-stop-gift-card-fraud-on-shopify.html" class="topic" style="--topic-size:1.3rem;">stolen cards</a>
+    <a href="how-to-catch-shopify-checkouts-with-no-shipping-rates-available.html" class="topic" style="--topic-size:2.1rem;">no shipping rates</a>
+    <a href="how-to-catch-shopify-checkouts-with-no-shipping-rates-available.html" class="topic" style="--topic-size:1.3rem;">checkout failures</a>
+    <a href="how-to-catch-shopify-translations-that-go-stale-after-a-product-edit.html" class="topic" style="--topic-size:2.1rem;">stale translations</a>
+    <a href="how-to-catch-shopify-translations-that-go-stale-after-a-product-edit.html" class="topic" style="--topic-size:1.3rem;">store languages</a>
+    <a href="how-to-run-a-shopify-stock-count-that-explains-the-variance.html" class="topic" style="--topic-size:2.1rem;">stock counts</a>
+    <a href="how-to-run-a-shopify-stock-count-that-explains-the-variance.html" class="topic" style="--topic-size:1.3rem;">stock variance</a>
+    <a href="how-to-stop-staff-refunding-shopify-orders-without-approval.html" class="topic" style="--topic-size:2.1rem;">refund approval</a>
+    <a href="how-to-stop-staff-refunding-shopify-orders-without-approval.html" class="topic" style="--topic-size:1.3rem;">staff permissions</a>
+    <a href="how-to-catch-shopify-orders-that-miss-their-fulfill-by-date.html" class="topic" style="--topic-size:2.1rem;">fulfill by date</a>
+    <a href="how-to-catch-shopify-orders-that-miss-their-fulfill-by-date.html" class="topic" style="--topic-size:1.3rem;">late fulfillment</a>
+    <a href="how-to-catch-shopify-order-edits-that-never-restock-the-item.html" class="topic" style="--topic-size:2.1rem;">order edit restocking</a>
     <a href="how-to-catch-shopify-order-edits-that-never-restock-the-item.html" class="topic" style="--topic-size:1.3rem;">removed line items</a>
     <a href="how-to-recover-shopify-checkouts-where-the-payment-was-declined.html" class="topic" style="--topic-size:2.3rem;">declined payments</a>
     <a href="how-to-recover-shopify-checkouts-where-the-payment-was-declined.html" class="topic" style="--topic-size:1.3rem;">decline recovery</a>
@@ -5486,7 +5938,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
     <div>
       <h2 class="author-name"><a href="priya-singh.html" rel="author" style="color:inherit;">Priya Singh</a></h2>
       <p class="author-role">Commerce Research, Dugong</p>
-      <p class="author-text">Priya researches Shopify operations failure modes and writes the Dugong Field Notes commerce playbooks. Her raw material is merchant communities, Shopify changelogs, and the telemetry of 1,374 real automation workflows: authorizations that expire uncaptured, inventory that oversells across channels, fraud flags that punish good customers. Every dispatch is written as a playbook a merchant can actually run. See <a href="priya-singh.html">all 107 dispatches by Priya Singh</a>, or start with her field study of <a href="best-shopify-automations-to-set-up.html">the best Shopify automations to set up</a>, or follow new dispatches by <a href="/feed.xml">RSS</a>. The lead essay is by <a href="aanya-rao.html" rel="author">Aanya Rao</a>, Head of Research at Dugong.</p>
+      <p class="author-text">Priya researches Shopify operations failure modes and writes the Dugong Field Notes commerce playbooks. Her raw material is merchant communities, Shopify changelogs, and the telemetry of 1,374 real automation workflows: authorizations that expire uncaptured, inventory that oversells across channels, fraud flags that punish good customers. Every dispatch is written as a playbook a merchant can actually run. See <a href="priya-singh.html">all 118 dispatches by Priya Singh</a>, or start with her field study of <a href="best-shopify-automations-to-set-up.html">the best Shopify automations to set up</a>, or follow new dispatches by <a href="/feed.xml">RSS</a>. The lead essay is by <a href="aanya-rao.html" rel="author">Aanya Rao</a>, Head of Research at Dugong.</p>
     </div>
   </div>
 </section>

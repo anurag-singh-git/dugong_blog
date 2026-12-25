@@ -48,6 +48,10 @@
       "@id": "https://blog.dugong.live/how-to-catch-shopify-products-in-the-wrong-shipping-profile.html#webpage",
       "url": "https://blog.dugong.live/how-to-catch-shopify-products-in-the-wrong-shipping-profile.html",
       "name": "How to catch the Shopify products in the wrong shipping profile",
+      "description": "Every new Shopify product lands in the general profile, never your custom one. The AI playbook that catches it before checkout.",
+      "publisher": {
+        "@id": "https://blog.dugong.live/#organization"
+      },
       "inLanguage": "en",
       "isPartOf": {
         "@type": "WebSite",
@@ -75,7 +79,13 @@
           "@type": "Blog",
           "@id": "https://blog.dugong.live/#blog",
           "name": "Dugong Field Notes",
-          "url": "https://blog.dugong.live/"
+          "url": "https://blog.dugong.live/",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://blog.dugong.live/#website",
+            "name": "Dugong Field Notes",
+            "url": "https://blog.dugong.live/"
+          }
         },
         {
           "@type": "CollectionPage",
@@ -547,12 +557,15 @@
 
   --text:         #11110e;
   --text-dim:     #56564e;
-  --text-faint:   #71716a;
+  --text-faint:   #64645d;
 
   --lime:         #c6fe1e;
   --lime-deep:    #4f7000;
   --lime-line:    rgba(168,224,0,.55);
   --lime-tint:    rgba(198,254,30,.22);
+  --tag-lime:     #455f00;   /* 12px label on the .22-alpha lime pill, over any surface */
+  --tag-green:    #095c35;   /* 12px label on the .12-alpha green pill, over any surface */
+  --tag-pink:     #93156b;   /* 12px label on the .10-alpha pink pill, over any surface */
   --green:        #0b6f41;
   --pink:         #ae1b81;
 
@@ -704,11 +717,11 @@ em { font-style: italic; }
   font-family: var(--display); font-weight: 700;
   padding: 0.28rem 0.65rem; border-radius: 100px;
   font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase;
-  background: var(--lime-tint); color: var(--lime-deep); border: 1px solid var(--lime-line);
+  background: var(--lime-tint); color: var(--tag-lime); border: 1px solid var(--lime-line);
 }
-.tag-research   { background: var(--lime-tint); color: var(--lime-deep); border-color: var(--lime-line); }
-.tag-essay      { background: rgba(10,143,84,.12); color: var(--green); border-color: rgba(10,143,84,.30); }
-.tag-postmortem { background: rgba(198,31,147,.10); color: var(--pink); border-color: rgba(198,31,147,.30); }
+.tag-research   { background: var(--lime-tint); color: var(--tag-lime); border-color: var(--lime-line); }
+.tag-essay      { background: rgba(10,143,84,.12); color: var(--tag-green); border-color: rgba(10,143,84,.30); }
+.tag-postmortem { background: rgba(198,31,147,.10); color: var(--tag-pink); border-color: rgba(198,31,147,.30); }
 .tag-tactics    { background: #11110e; color: #fff; border-color: #11110e; }
 .tag-interview  { background: var(--surface); color: var(--text-dim); border-color: var(--border-strong); }
 .post-read { color: var(--text-faint); text-transform: uppercase; }
@@ -1468,13 +1481,17 @@ catalog, plus every new product
     <div class="callout">
       <span class="callout-mark">&#9670; READING</span>
       <span>
-        Two companion pieces if this one landed: <a
+        Three companion pieces if this one landed: <a
         href="how-to-fix-shopify-shipping-rates-that-ignore-product-dimensions.html">the
         shipping rate that ignores your box</a>, on the rate that is right in
-        the settings and wrong for the parcel, and <a
+        the settings and wrong for the parcel, <a
         href="how-to-restrict-shopify-products-from-shipping-to-certain-states.html">the
         order from a state you cannot ship to</a>, on the other place where
-        Shopify's unit of shipping and your unit of shipping do not match.
+        Shopify's unit of shipping and your unit of shipping do not match, and
+        <a href="how-to-catch-shopify-checkouts-with-no-shipping-rates-available.html">the checkout that
+        offers no way to ship</a>, on what the customer is told when this
+        profile has no rate for their address, and why nothing in your admin
+        records that it happened.
       </span>
     </div>
 

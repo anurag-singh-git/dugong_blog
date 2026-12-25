@@ -1,4 +1,4 @@
-# How to fix Shopify Flow emails that never send
+# How to fix Shopify Flow emails that never send to most of your customers
 
 > Your workflow ran. The step went red. Shopify will not send a marketing email to a customer who is not subscribed to marketing, and most of your buyers are not.
 

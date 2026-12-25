@@ -55,7 +55,13 @@
         "@type": "Blog",
         "@id": "https://blog.dugong.live/#blog",
         "name": "Dugong Field Notes",
-        "url": "https://blog.dugong.live/"
+        "url": "https://blog.dugong.live/",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://blog.dugong.live/#website",
+          "name": "Dugong Field Notes",
+          "url": "https://blog.dugong.live/"
+        }
       },
       "publisher": {
         "@type": "Organization",
@@ -122,7 +128,7 @@
         }
       ],
       "inLanguage": "en",
-      "dateModified": "2026-12-04",
+      "dateModified": "2026-12-16",
       "mainEntity": {
         "@id": "https://blog.dugong.live/shopify-inventory-automation.html#list"
       },
@@ -153,12 +159,30 @@
       "@id": "https://blog.dugong.live/shopify-inventory-automation.html#list",
       "name": "Shopify inventory automation",
       "description": "Playbooks for stock on Shopify: order edits that never restock, rebalancing between locations, cost per item, transfers that never arrive, overselling, dead stock.",
-      "numberOfItems": 21,
+      "numberOfItems": 23,
       "itemListOrder": "https://schema.org/ItemListOrderDescending",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
+          "url": "https://blog.dugong.live/how-to-get-landed-cost-into-shopify-cost-per-item.html",
+          "name": "How to get freight and duties from a Shopify purchase order into your cost per item",
+          "item": {
+            "@id": "https://blog.dugong.live/how-to-get-landed-cost-into-shopify-cost-per-item.html#article"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "url": "https://blog.dugong.live/how-to-run-a-shopify-stock-count-that-explains-the-variance.html",
+          "name": "How to run a Shopify stock count that explains the variance",
+          "item": {
+            "@id": "https://blog.dugong.live/how-to-run-a-shopify-stock-count-that-explains-the-variance.html#article"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
           "url": "https://blog.dugong.live/how-to-catch-shopify-order-edits-that-never-restock-the-item.html",
           "name": "How to catch Shopify order edits that never restock the item",
           "item": {
@@ -167,7 +191,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 2,
+          "position": 4,
           "url": "https://blog.dugong.live/how-to-rebalance-shopify-inventory-between-locations.html",
           "name": "How to rebalance Shopify inventory between locations",
           "item": {
@@ -176,7 +200,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 3,
+          "position": 5,
           "url": "https://blog.dugong.live/how-to-find-shopify-products-with-no-cost-per-item.html",
           "name": "How to find Shopify products with no cost per item before your profit report lies",
           "item": {
@@ -185,7 +209,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 6,
           "url": "https://blog.dugong.live/how-to-catch-shopify-inventory-transfers-that-never-get-received.html",
           "name": "How to catch Shopify inventory transfers that never get received",
           "item": {
@@ -194,7 +218,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 5,
+          "position": 7,
           "url": "https://blog.dugong.live/how-to-stop-reordering-shopify-stock-you-already-have-on-order.html",
           "name": "How to stop reordering Shopify stock you already have on order",
           "item": {
@@ -203,7 +227,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 6,
+          "position": 8,
           "url": "https://blog.dugong.live/how-to-fix-shopify-committed-inventory-that-never-clears.html",
           "name": "How to fix Shopify committed inventory that never clears",
           "item": {
@@ -212,7 +236,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 7,
+          "position": 9,
           "url": "https://blog.dugong.live/how-to-fix-duplicate-skus-on-shopify.html",
           "name": "How to find and fix duplicate SKUs on Shopify before they break your inventory",
           "item": {
@@ -221,7 +245,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 8,
+          "position": 10,
           "url": "https://blog.dugong.live/how-to-track-product-expiry-dates-on-shopify.html",
           "name": "How to track product expiry dates on Shopify before the stock goes bad",
           "item": {
@@ -230,7 +254,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 9,
+          "position": 11,
           "url": "https://blog.dugong.live/how-to-stop-your-shopify-inventory-changing-by-itself.html",
           "name": "How to stop your Shopify inventory changing by itself",
           "item": {
@@ -239,7 +263,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 10,
+          "position": 12,
           "url": "https://blog.dugong.live/how-to-sync-inventory-between-two-shopify-stores.html",
           "name": "How to sync inventory between two Shopify stores",
           "item": {
@@ -248,7 +272,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 11,
+          "position": 13,
           "url": "https://blog.dugong.live/how-to-automatically-clear-dead-stock-on-shopify.html",
           "name": "How to automatically clear dead stock on Shopify",
           "item": {
@@ -257,7 +281,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 12,
+          "position": 14,
           "url": "https://blog.dugong.live/how-to-automatically-release-held-shopify-orders-when-stock-arrives.html",
           "name": "How to automatically release Shopify orders on hold when stock arrives",
           "item": {
@@ -266,7 +290,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 13,
+          "position": 15,
           "url": "https://blog.dugong.live/how-to-sync-supplier-inventory-feeds-to-shopify.html",
           "name": "How to sync supplier stock feeds to Shopify without zeroing your catalog",
           "item": {
@@ -275,7 +299,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 14,
+          "position": 16,
           "url": "https://blog.dugong.live/how-to-sync-bundle-inventory-with-component-stock-on-shopify.html",
           "name": "How to automatically sync bundle inventory with component stock on Shopify",
           "item": {
@@ -284,7 +308,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 15,
+          "position": 17,
           "url": "https://blog.dugong.live/how-to-automatically-pause-ads-for-out-of-stock-products-on-shopify.html",
           "name": "How to automatically pause ads for out-of-stock products on Shopify",
           "item": {
@@ -293,7 +317,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 16,
+          "position": 18,
           "url": "https://blog.dugong.live/how-to-automatically-hide-sold-out-variants-on-shopify.html",
           "name": "How to automatically hide sold-out variants on Shopify",
           "item": {
@@ -302,7 +326,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 17,
+          "position": 19,
           "url": "https://blog.dugong.live/how-to-set-up-pre-orders-on-shopify-without-holding-in-stock-items.html",
           "name": "How to set up pre-orders on Shopify without holding in-stock items",
           "item": {
@@ -311,7 +335,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 18,
+          "position": 20,
           "url": "https://blog.dugong.live/how-to-set-inventory-reorder-points-on-shopify.html",
           "name": "How to set inventory reorder points on Shopify",
           "item": {
@@ -320,7 +344,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 19,
+          "position": 21,
           "url": "https://blog.dugong.live/how-to-push-sold-out-products-to-the-bottom-of-a-shopify-collection.html",
           "name": "How to push sold-out products to the bottom of a Shopify collection",
           "item": {
@@ -329,7 +353,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 20,
+          "position": 22,
           "url": "https://blog.dugong.live/how-to-set-up-back-in-stock-notifications-on-shopify.html",
           "name": "How to set up back-in-stock notifications on Shopify",
           "item": {
@@ -338,7 +362,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 21,
+          "position": 23,
           "url": "https://blog.dugong.live/how-to-prevent-overselling-on-shopify-across-channels.html",
           "name": "How to prevent overselling on Shopify across channels",
           "item": {
@@ -364,15 +388,19 @@
   --surface-2:    #fbfbf7;
   --border:       rgba(15,15,12,.10);
   --border-strong:rgba(15,15,12,.18);
+  --border-control:#85857f;   /* QA 2026-12-05: a form control's own boundary, 3.71:1 on --surface. --border-strong is 1.49:1 and is for decoration. */
 
   --text:         #11110e;
   --text-dim:     #56564e;
-  --text-faint:   #71716a;
+  --text-faint:   #64645d;
 
   --lime:         #c6fe1e;
   --lime-deep:    #4f7000;
   --lime-line:    rgba(168,224,0,.55);
   --lime-tint:    rgba(198,254,30,.22);
+  --tag-lime:     #455f00;   /* 12px label on the .22-alpha lime pill, over any surface */
+  --tag-green:    #095c35;   /* 12px label on the .12-alpha green pill, over any surface */
+  --tag-pink:     #93156b;   /* 12px label on the .10-alpha pink pill, over any surface */
   --green:        #0b6f41;
   --pink:         #ae1b81;
 
@@ -601,11 +629,11 @@ em { font-style: italic; }
   font-family: var(--display); font-weight: 700;
   padding: 0.28rem 0.65rem; border-radius: 100px;
   font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase;
-  background: var(--lime-tint); color: var(--lime-deep); border: 1px solid var(--lime-line);
+  background: var(--lime-tint); color: var(--tag-lime); border: 1px solid var(--lime-line);
 }
-.tag-research   { background: var(--lime-tint); color: var(--lime-deep); border-color: var(--lime-line); }
-.tag-essay      { background: rgba(10,143,84,.12); color: var(--green); border-color: rgba(10,143,84,.30); }
-.tag-postmortem { background: rgba(198,31,147,.10); color: var(--pink); border-color: rgba(198,31,147,.30); }
+.tag-research   { background: var(--lime-tint); color: var(--tag-lime); border-color: var(--lime-line); }
+.tag-essay      { background: rgba(10,143,84,.12); color: var(--tag-green); border-color: rgba(10,143,84,.30); }
+.tag-postmortem { background: rgba(198,31,147,.10); color: var(--tag-pink); border-color: rgba(198,31,147,.30); }
 .tag-tactics    { background: #11110e; color: #fff; border-color: #11110e; }
 .tag-interview  { background: var(--surface); color: var(--text-dim); border-color: var(--border-strong); }
 .post-read { color: var(--text-faint); text-transform: uppercase; }
@@ -687,7 +715,7 @@ a.card:hover .card-title, .card[data-nav]:hover .card-title { color: var(--lime-
 .signup-form { display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 1; }
 .signup-label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 0.75rem; }
 .signup-row { display: flex; gap: 0.5rem; margin-bottom: 0.85rem; }
-.signup-row input { flex: 1; min-width: 0; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text); padding: 0.9rem 1rem; font-family: var(--body); font-size: 0.95rem; border-radius: 10px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+.signup-row input { flex: 1; min-width: 0; background: var(--surface); border: 1px solid var(--border-control); color: var(--text); padding: 0.9rem 1rem; font-family: var(--body); font-size: 0.95rem; border-radius: 10px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
 .signup-row input:focus { border-color: var(--lime-deep); box-shadow: 0 0 0 3px var(--lime-tint); }
 .signup-row input::placeholder { color: var(--text-faint); }
 .signup-row button { font-family: var(--display); font-weight: 700; background: #11110e; color: #fff; border: none; padding: 0.9rem 1.4rem; font-size: 0.9rem; border-radius: 10px; cursor: pointer; white-space: nowrap; transition: transform .15s ease, box-shadow .2s; }
@@ -1022,8 +1050,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 
   <div class="article-meta">
 <span class="tag tag-research">topic guide</span>
-<span style="color: var(--cream-dim);">21 DISPATCHES</span>
-<span class="meta-pair"><span style="color: rgba(15,15,12,.45);" aria-hidden="true">&middot;</span><span style="color: var(--cream-dim);">JUN 05 &rarr; DEC 04 2026</span></span>
+<span style="color: var(--cream-dim);">23 DISPATCHES</span>
+<span class="meta-pair"><span style="color: rgba(15,15,12,.45);" aria-hidden="true">&middot;</span><span style="color: var(--cream-dim);">JUN 05 &rarr; DEC 16 2026</span></span>
 </div>
 
   <h1 class="article-title">Shopify inventory automation</h1>
@@ -1044,10 +1072,38 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 
 <section class="related" aria-labelledby="h-dispatches-in-this-guide">
   <div class="section-head">
-    <h2 class="section-eyebrow" id="h-dispatches-in-this-guide">&#9670; 21 DISPATCHES IN THIS GUIDE</h2>
+    <h2 class="section-eyebrow" id="h-dispatches-in-this-guide">&#9670; 23 DISPATCHES IN THIS GUIDE</h2>
     <span class="section-rule"></span>
   </div>
   <div class="related-grid hub-grid">
+<a href="how-to-get-landed-cost-into-shopify-cost-per-item.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">11&nbsp;min</span>
+        </div>
+        <h3 class="card-title">How to get freight and duties from a Shopify purchase order into your cost per item</h3>
+        <p class="card-dek">Shopify logs freight and duties when you receive a purchase order, then never writes them to the cost field your profit reports read. The AI playbook that does.</p>
+        <div class="card-foot">
+          <span class="card-date">DEC 16</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+<a href="how-to-run-a-shopify-stock-count-that-explains-the-variance.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">11&nbsp;min</span>
+        </div>
+        <h3 class="card-title">How to run a Shopify stock count that explains the variance</h3>
+        <p class="card-dek">Approve a Shopify stock count and the variance is gone: no undo, no export, no cause. The AI playbook that explains the gap before you write it off.</p>
+        <div class="card-foot">
+          <span class="card-date">DEC 7</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
 <a href="how-to-catch-shopify-order-edits-that-never-restock-the-item.html" class="card">
       <div class="card-body">
         <div class="post-meta">

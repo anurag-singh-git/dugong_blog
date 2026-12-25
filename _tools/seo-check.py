@@ -32,8 +32,13 @@ from html import unescape as html_unescape
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 from datetime import datetime
+from html.entities import codepoint2name
 
 BASE = "https://blog.dugong.live/"
+# The site-name suffix belongs to the browser tab and to nothing else;
+# written literally in three places until 2026-12-17, which is the drift
+# this file warns about everywhere else.
+TITLE_SUFFIX = " | Dugong"
 TITLE_MAX = 60
 # Node types that must carry an @id so other nodes can reference them.
 GRAPH_NODE_TYPES = (
@@ -56,6 +61,12 @@ EXCEPTIONS = {
     # the same situation will recur the next time a page's URL is republished
     # without its text changing.
     "lastmod_vs_datemodified": set(),
+    # The two dispatches that carry no `<pre id="playbook">` on purpose: the
+    # lead essay, which is an essay and not a how-to, and the pillar page,
+    # which is an index of the playbooks rather than one of them. Named
+    # 2026-12-07; before that both relied on a bare `continue`.
+    "playbook_exempt": {"the-death-of-the-drag-and-drop-builder.html",
+                        "best-shopify-automations-to-set-up.html"},
     # 404.html is noindex by design and is intentionally not linked from
     # anywhere, so it is exempt from the orphan and sitemap checks.
     "noindex_allowed": {"404.html"},
@@ -84,6 +95,21 @@ EXCEPTIONS = {
     # JSON-LD at all and is noindex by design, so there is nothing for a page
     # node to anchor. Every other rendered page must say what it is.
     "page_node_exempt": {"index.html", "404.html"},
+    # 404.html is noindex by design and carries no JSON-LD at all, so there is
+    # no graph for a site-membership edge to live in. Added 2026-12-14 with
+    # the website_node_absent and blog_not_in_website checks, and named here
+    # rather than reached by a bare `continue` for the 12-05 reason.
+    "website_edge_exempt": {"404.html"},
+    # 2026-12-05. The lead essay, dispatch Nº 47, is the one dispatch that is
+    # not a how-to: it carries no FAQ, cites no documentation and belongs to
+    # none of the eight topic guides, all three on purpose. Each of those
+    # three facts used to make a check skip it in silence, which is the same
+    # shape as the glyph hole this pass opened with: the page that falls out
+    # of a check looks exactly like a page the check approved. The skips are
+    # named here instead, so the first *other* page to fall out is heard.
+    "citation_exempt": {'the-death-of-the-drag-and-drop-builder.html'},
+    "guide_membership_exempt": {'the-death-of-the-drag-and-drop-builder.html'},
+    "faq_exempt": {'the-death-of-the-drag-and-drop-builder.html'},
     # 2026-11-22. Two cited urls on one host ending in the same path segment
     # is how one document cited under two addresses looks from inside the
     # tree: three urls resolved to `Understanding inventory states` and two to
@@ -178,6 +204,106 @@ def fail(key, detail):
     fails[key].append(detail)
 
 
+def publish_state():
+    """Whether the tree these invariants just certified is the tree a reader gets.
+
+    Added 2026-12-08 (QA pass), and it is the one fact the other hundred-odd
+    invariants in this file could not see. That morning this checker was
+    green on 125 rendered pages and 112 dispatches while blog.dugong.live
+    served 120 sitemap URLs whose newest lastmod was 2026-12-04. Four
+    dispatches, one per day from 12-05 to 12-08, had been written, wired into
+    every rendition, checked by every check here, and never committed; so had
+    the contrast fixes of the 12-07 QA pass. `origin/main` and `HEAD` were
+    equal, so nothing was even waiting to be pushed.
+
+    "Agreement is not truth" was the 11-16 lesson about a date agreeing with
+    its own sitemap entry while both were stale. This is that lesson about
+    the repository: a tree can satisfy every invariant it has and still be a
+    tree nobody is reading.
+
+    Deliberately a NOTE and not a fail(). Whether to publish is the owner's
+    call, and a checker that goes red in an unattended publishing run is a
+    worse failure than a note that is read a day late. Promote it to fail()
+    once the pipeline is known to tolerate a non-zero exit.
+
+    Reports its own coverage, per the 12-05 and 12-07 lessons: "not a git
+    work tree" and "git unavailable" are stated rather than skipped in
+    silence, because a check that reads nothing prints the same line as a
+    check that passes. This matters here more than usual, because the sweeps
+    in this repository run in a cloud container where the tree is an extract
+    and there is no .git at all.
+    """
+    import subprocess
+
+    def git(*args):
+        try:
+            out = subprocess.run(("git",) + args, capture_output=True,
+                                 text=True, timeout=30)
+        except (OSError, subprocess.SubprocessError):
+            return None
+        return out.stdout if out.returncode == 0 else None
+
+    if git("rev-parse", "--is-inside-work-tree") is None:
+        notes.append("publish_state: not a git work tree (or git unavailable), "
+                     "so whether this tree is published was NOT checked")
+        return
+
+    status = git("status", "--porcelain")
+    if status is None:
+        notes.append("publish_state: git status failed, so whether this tree "
+                     "is published was NOT checked")
+        return
+
+    # Only what a reader is served counts. Reports, scratch and the tooling
+    # itself are allowed to sit uncommitted; a dispatch is not.
+    reader_facing = []
+    for line in status.splitlines():
+        if len(line) < 4:
+            continue
+        path = line[3:].split(" -> ")[-1].strip().strip('"')
+        if path.startswith(("_qa_tmp/", "_tools/", ".claude/")):
+            continue
+        if re.match(r"(QA-report|SEO-GEO-report|blog-run)-\d{4}-\d{2}-\d{2}", path):
+            continue
+        if path.endswith((".pyc", ".DS_Store")) or "__pycache__" in path:
+            continue
+        if path.endswith((".html", ".md", ".xml", ".txt", ".png", ".svg", ".ico")) \
+                or path in ("CNAME", ".nojekyll"):
+            reader_facing.append((line[:2].strip() or "??", path))
+
+    ahead = git("rev-list", "--count", "origin/main..HEAD")
+    behind = git("rev-list", "--count", "HEAD..origin/main")
+
+    if reader_facing:
+        new = [p for st, p in reader_facing if st == "??"]
+        mod = [p for st, p in reader_facing if st != "??"]
+        head = git("log", "-1", "--format=%h %ci")
+        notes.append(
+            "publish_state: %d reader-facing files are NOT COMMITTED "
+            "(%d never tracked, %d modified). HEAD is %s. These pages pass "
+            "every invariant above and no reader is being served them. "
+            "First few never-tracked: %s"
+            % (len(reader_facing), len(new), len(mod),
+               (head or "unknown").strip(), ", ".join(sorted(new)[:4]) or "none"))
+    if ahead and ahead.strip().isdigit() and int(ahead.strip()) > 0:
+        notes.append("publish_state: %s commit(s) on HEAD are not on "
+                     "origin/main, so they are not published"
+                     % ahead.strip())
+    if behind and behind.strip().isdigit() and int(behind.strip()) > 0:
+        notes.append("publish_state: origin/main is %s commit(s) ahead of "
+                     "HEAD; this tree is not what is being served"
+                     % behind.strip())
+    if not reader_facing:
+        if ahead is None or behind is None:
+            notes.append("publish_state: the work tree is clean, but "
+                         "origin/main could not be read, so whether this "
+                         "tree is published was NOT confirmed")
+        elif ahead.strip() == "0" and behind.strip() == "0":
+            notes.append("publish_state: the work tree is clean and level "
+                         "with origin/main, so what these invariants certify "
+                         "is what is published")
+
+
 def read(path):
     with open(path, encoding="utf-8") as fh:
         return fh.read()
@@ -188,6 +314,57 @@ PLAYBOOK = re.compile(r'<pre id="playbook"><code>(.*?)</code></pre>', re.S)
 
 def folded(value):
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]", " ", value.lower())).strip()
+
+
+def glyph(ch):
+    """A pattern matching every spelling one character can have in this tree.
+
+    Added 2026-12-05. This site writes the same glyph as a literal character
+    and as an HTML entity, in no fixed ratio and with no rule about which: 46
+    pages to 73 for `(c)`, 36 to 121 for the ticker diamond, 34 to 86 for the
+    back arrow. The 12-04 pass found `copyright_year_stale` reading 46 of 119
+    pages because it matched only the literal form, and left a sweep of the
+    other categories for whoever came next. That sweep is what this helper is
+    for: a check written against `glyph(ch)` cannot acquire the blind spot,
+    and the numeric forms are included so that a publishing run that invents a
+    third spelling does not reopen it.
+
+    The named form comes from the stdlib table rather than a list kept here,
+    so a glyph that acquires a named entity is covered without an edit.
+    """
+    cp = ord(ch)
+    forms = [re.escape(ch)]
+    name = codepoint2name.get(cp)
+    if name:
+        forms.append("&%s;" % name)
+    forms.append(r"&#0*%d;" % cp)
+    forms.append(r"&#[xX]0*(?:%x|%X);" % (cp, cp))
+    return "(?:" + "|".join(forms) + ")"
+
+
+def tag_open(name, cls=None):
+    """A pattern matching one tag's opening form whatever attributes it carries.
+
+    Added 2026-12-07. `glyph()` closed the class where a check matched one
+    spelling of a character. This closes the class underneath it, where a
+    check matched one spelling of a *tag*. Two checks on this site were dead
+    for the same reason: `<section class="related">` stopped matching on
+    2026-11-18 when the accessibility pass added `aria-labelledby` to that
+    tag on all 124 pages, and `<h2>The short answer</h2>` stopped matching
+    when the heading gained an `id`. Neither said a word; both were a
+    `continue` on a failed match, and the output of a check that skipped a
+    page is byte-identical to the output of one that approved it.
+
+    An attribute is added to a tag by any accessibility or anchor pass, so a
+    check written against the bare form is one such pass from reading nothing.
+    `cls` is matched as a whole word inside `class`, so `class="related"` and
+    `class="related hub-grid"` both match and `class="related-grid"` does not.
+    """
+    if cls is None:
+        return r"<%s\b[^>]*>" % re.escape(name)
+    return r'<%s\b[^>]*\bclass="[^"]*\b%s\b[^"]*"[^>]*>' % (
+        re.escape(name), re.escape(cls))
+
 
 def heading_slug(inner_html):
     """The id a section heading is entitled to: its own visible words under the
@@ -260,27 +437,243 @@ def expertise_line(entries):
 # 2026-11-22 added its last two sentences, the publisher and the canonical
 # check; the 11-21 writer held its own copy, so whichever writer ran second
 # reverted the other without a word. Same reasoning as sources_line below.
-LLMS_SOURCE_NOTE = (
+# 2026-12-05 (QA pass): the four counts in this paragraph are no longer
+# written here. Until today they were literal text and three of them were
+# wrong: the file read 361 of 371 references and ten third-party publishers
+# against the corpus's 472 of 485 and thirteen, because nine dispatches
+# shipped citations after the 2026-11-22 sweep and nothing ever read the
+# numbers. The 12-05 SEO/GEO report named the drift under "Known stale, not
+# touched" and left it, which is the right call for a publishing run and the
+# reason a count belongs in the checker rather than in prose. The template is
+# filled from the corpus at check time, so a number llms.txt states that the
+# site contradicts is now a failure instead of a sentence nobody re-reads.
+LLMS_SOURCE_TEMPLATE = (
     'Source citations: every dispatch lists the documents it cites in its '
     'JSON-LD, and each cited document carries its own url as its `@id`, '
     'so the same source referenced on two pages is one identified '
     "document rather than two strings that happen to match. Shopify's "
     'Flow manual is https://help.shopify.com/en/manual/shopify-flow on '
-    'all 50 pages that cite it. Every per-article Markdown rendition and '
-    'every llms-full.txt segment repeats the list on a `Sources:` line in '
-    'the same `Name (URL)` form as the `Entities:` line beside it, so you '
-    'do not have to read the HTML to see what a dispatch is built on. '
-    'Each cited document also names its publisher: 361 of the 371 '
-    'references are first-party Shopify documentation, carrying the same '
+    'all {flow_pages} pages that cite it. Every per-article Markdown '
+    'rendition and every llms-full.txt segment repeats the list on a '
+    '`Sources:` line in the same `Name (URL)` form as the `Entities:` line '
+    'beside it, so you do not have to read the HTML to see what a dispatch '
+    'is built on. Each cited document also names its publisher: '
+    '{shopify_refs} of the {total_refs} references are first-party Shopify '
+    'documentation, carrying the same '
     'https://www.wikidata.org/wiki/Q7501150 the site uses for Shopify in '
-    'every other entity list, and the other ten name their publisher '
-    'without an identifier. Every cited url was fetched on 2026-11-22 and '
-    "checked against that document's own rel=canonical, so a citation "
-    'addresses the document and not one of its superseded paths; the '
-    'single exception is the pinned 2026-10 revision of '
-    'FulfillmentEventStatus, which how-to-handle-return-to-sender-orders '
-    'cites on purpose because its prose reasons about that revision.'
+    'every other entity list, and the other {other_words} name their '
+    'publisher without an identifier. All {sweep_urls} distinct cited urls '
+    "have been fetched and checked against that document's own "
+    'rel=canonical, most recently on {sweep_date}, so a citation addresses '
+    'the document and not one of its superseded paths; the single exception '
+    'is the pinned 2026-10 revision of FulfillmentEventStatus, which '
+    'how-to-handle-return-to-sender-orders cites on purpose because its '
+    'prose reasons about that revision.'
 )
+
+# The one fact in that paragraph a run cannot re-derive offline, and the
+# reason it is a constant rather than a sentence. 2026-11-22 fetched the 253
+# distinct urls cited then through the desktop browser pane. 2026-12-05
+# fetched the 86 that had shipped since, through WebFetch: every one answered
+# 200 and declared a rel=canonical equal to the url the site cites, or
+# declared none at all. Neither shell reaches help.shopify.com, shopify.dev
+# or community.shopify.com, both proxies answering 403 to CONNECT, so a pass
+# that adds a citation cannot check it from a shell and has to go through the
+# browser pane or WebFetch and then bump these two.
+CITATION_SWEEP_DATE = "2026-12-19"
+CITATION_SWEEP_URLS = 438
+
+# Small cardinals in the house spelling, for the one count the paragraph
+# writes as a word. Digits from twenty-one up, which is where the site's own
+# prose switches.
+NUMBER_WORDS = (
+    "zero", "one", "two", "three", "four", "five", "six", "seven", "eight",
+    "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen",
+    "sixteen", "seventeen", "eighteen", "nineteen", "twenty",
+)
+
+SHOPIFY_WIKIDATA = "https://www.wikidata.org/wiki/Q7501150"
+FLOW_MANUAL = "https://help.shopify.com/en/manual/shopify-flow"
+
+
+def number_word(value):
+    """`thirteen` for 13, `21` for 21: the paragraph's own register."""
+    return NUMBER_WORDS[value] if value < len(NUMBER_WORDS) else str(value)
+
+
+def llms_source_note(page_citations):
+    """The `Source citations:` paragraph the corpus says is true right now."""
+    refs = [cite for cites in page_citations.values() for cite in cites
+            if isinstance(cite, dict)]
+    shopify = 0
+    for cite in refs:
+        publisher = cite.get("publisher")
+        if isinstance(publisher, dict) and publisher.get("@id") == SHOPIFY_WIKIDATA:
+            shopify += 1
+    flow_pages = sum(
+        1 for cites in page_citations.values()
+        if any(isinstance(cite, dict)
+               and (cite.get("url") or "").rstrip("/") == FLOW_MANUAL
+               for cite in cites))
+    return LLMS_SOURCE_TEMPLATE.format(
+        flow_pages=flow_pages,
+        shopify_refs=shopify,
+        total_refs=len(refs),
+        other_words=number_word(len(refs) - shopify),
+        sweep_urls=CITATION_SWEEP_URLS,
+        sweep_date=CITATION_SWEEP_DATE,
+    )
+
+
+def citation_urls(page_citations):
+    """Every distinct url the corpus cites."""
+    return {cite.get("url") for cites in page_citations.values()
+            for cite in cites if isinstance(cite, dict) and cite.get("url")}
+
+
+# ------------------------------------------------- WCAG AA contrast floor
+# 2026-12-05 (QA pass). `--text-faint` was #71716a, which clears 4.5:1
+# against the flat paper background by 0.03 and against nothing else this
+# site paints it on. body::before lays a lime glow over every page and the
+# card art lays lime pills on top of that, and 444 runs of 12px metadata on
+# 110 of the 122 rendered pages sat on those surfaces between 4.27:1 and
+# 4.50:1. axe reported `color-contrast` *incomplete* on every page, 109
+# times, reason "background color could not be determined due to a background
+# gradient", so every sweep this site has ever run walked past it: an
+# incomplete is not a violation, and nothing read the incompletes. The 11-29
+# backdrop-filter finding is the same blind spot one property over.
+#
+# The floor is arithmetic on the page's own tokens, so an edit to any of them
+# fires this check rather than waiting for the next rendered sweep. The two
+# surfaces no token states are supplied here: SURFACE_GLOW_FLOOR is the
+# darkest background found under a faint glyph anywhere on the site, sampled
+# from a pair of full-page Chromium screenshots with the text painted
+# transparent in one of them, and `--lime` at full strength is the darkest
+# surface the stylesheet can put behind text at all.
+CONTRAST_FLOOR = 4.5
+SURFACE_GLOW_FLOOR = (227, 248, 163)
+
+# 2026-12-07 (QA pass). SURFACE_GLOW_FLOOR above is described as the darkest
+# background found under a glyph anywhere on the site. It is not. It was
+# sampled under *faint* glyphs only, while chasing --text-faint, and it was
+# sampled with every <details> on the page shut, which on this site hides
+# 58.8% of the text (34,033 of 57,912 elements on 77 of 124 pages) behind a
+# subtree that still reports display:block, visibility:visible, opacity:1 and
+# a full-size rect while painting nothing. Re-measured with the details open,
+# 1,362 text elements sit on a base surface darker than that constant.
+#
+# It is deliberately left alone rather than lowered, because
+# `text_token_contrast` pairs every text token with every surface token, and
+# most of those pairs never occur on the page. Lowering the floor there makes
+# the check fire on pairings the site does not paint. The cross-product is
+# why that floor had to be set light enough to be green.
+#
+# SURFACE_ART_FLOOR is used only where ink and surface are known to co-occur,
+# which the stylesheet states exactly when one rule declares both a
+# background and a colour. It is the darkest base surface measured behind a
+# translucent pill, backed out of the painted pixels on all 124 pages at 390
+# and 1280 with the details open.
+SURFACE_ART_FLOOR = (207, 232, 133)
+PILL_ON_ART = re.compile(r"(^|[\s,>])\.tag(\b|-)")
+TEXT_TOKENS = ("--text", "--text-dim", "--text-faint", "--lime-deep",
+               "--green", "--pink")
+SURFACE_TOKENS = ("--bg", "--surface", "--surface-2", "--lime")
+
+
+def _channel(value):
+    value /= 255.0
+    return value / 12.92 if value <= 0.03928 else ((value + 0.055) / 1.055) ** 2.4
+
+
+def luminance(rgb):
+    """WCAG relative luminance of an sRGB triple."""
+    red, green, blue = (_channel(component) for component in rgb)
+    return 0.2126 * red + 0.7152 * green + 0.0722 * blue
+
+
+def contrast_ratio(one, other):
+    """WCAG contrast ratio between two sRGB triples."""
+    first, second = luminance(one), luminance(other)
+    return (max(first, second) + 0.05) / (min(first, second) + 0.05)
+
+
+def hex_rgb(value):
+    """(r, g, b) for #rgb or #rrggbb, None for anything else."""
+    text = (value or "").strip().lower()
+    if not re.fullmatch(r"#[0-9a-f]{3}|#[0-9a-f]{6}", text):
+        return None
+    body = text[1:]
+    if len(body) == 3:
+        body = "".join(char * 2 for char in body)
+    return tuple(int(body[at:at + 2], 16) for at in (0, 2, 4))
+
+
+def root_tokens(page_html):
+    """The page's own `:root` custom properties, name -> raw value."""
+    block = re.search(r":root\s*\{(.*?)\}", page_html, re.S)
+    if not block:
+        return {}
+    return {name: value.strip() for name, value in
+            re.findall(r"(--[a-z0-9-]+)\s*:\s*([^;]+);", block.group(1))}
+
+
+# ------------------------------------------- WCAG AA non-text contrast
+# 2026-12-05 (QA pass). The site has exactly one form field, the email
+# input in the homepage signup panel, and its boundary was
+# `1px solid var(--border-strong)`, which is rgba(15,15,12,.18): (212,212,211)
+# over the field's own white fill, 1.49:1. The field is white on a panel that
+# is a lime-to-white gradient, so the fill does not mark it either, at
+# 1.12:1 against the tinted end. Nothing but that border says where to type,
+# which is WCAG 1.4.11 at 1.49:1 against a 3:1 floor. The rule is written on
+# all 16 pages that carry the panel's stylesheet and the markup is on
+# index.html alone, so the fix goes to all 16 for the same reason every other
+# house rule does.
+#
+# The check reads the rule rather than the token, so a future control gets
+# read whatever colour it is given, and a page that keeps the panel's CSS
+# cannot drift from the page that renders it. Buttons are deliberately out of
+# scope: `.btn` sets a transparent border and `.btn-primary` is lime on
+# paper at 1.05:1, which is a design decision about whether a filled shape
+# with a bold label needs a boundary at all, and not something a QA pass
+# should settle on its own. The measurement is in the 2026-12-05 report.
+CONTROL_CONTRAST_FLOOR = 3.0
+CONTROL_SELECTOR = re.compile(r"\b(input|textarea|select)\b")
+
+
+def _flat_rgb(value, tokens, over=(255, 255, 255)):
+    """An sRGB triple for a flat colour value, or None if it is not one.
+
+    `var(--x)` is resolved through the page's own `:root`, one hop, which is
+    as deep as this stylesheet goes. An `rgba()` is composited over `over`,
+    because a translucent border is only ever as visible as what is behind
+    it, which is the whole point of the 1.49:1 above.
+    """
+    text = (value or "").strip()
+    # A declaration that ends in `!important` is still a colour. Added
+    # 2026-12-08: without this, `color: #11110e !important` fell through to
+    # `return None` and the rule was skipped whole, which hid 992 of the 6,178
+    # pairings `pill_label_contrast` looks at, on the four rules whose
+    # declarations win the cascade outright.
+    text = re.sub(r"\s*!\s*important\s*$", "", text, flags=re.I).strip()
+    hop = re.fullmatch(r"var\((--[a-z0-9-]+)\)", text)
+    if hop:
+        text = (tokens.get(hop.group(1)) or "").strip()
+        inner = re.fullmatch(r"var\((--[a-z0-9-]+)\)", text)
+        if inner:
+            text = (tokens.get(inner.group(1)) or "").strip()
+    direct = hex_rgb(text)
+    if direct:
+        return direct
+    parts = re.fullmatch(r"rgba?\(([^)]*)\)", text)
+    if not parts:
+        return None
+    bits = [b.strip() for b in parts.group(1).replace("/", ",").split(",")]
+    try:
+        channels = [float(b) for b in bits[:3]]
+        alpha = float(bits[3]) if len(bits) > 3 else 1.0
+    except ValueError:
+        return None
+    return tuple(channels[i] * alpha + over[i] * (1 - alpha) for i in range(3))
 
 def sources_line(entries):
     """A citation list in the house `Name (URL)` rendition.
@@ -480,6 +873,14 @@ def main():
     titles, descs = defaultdict(list), defaultdict(list)
     date_modified = {}
     posts = []
+    # considered, fired - counted, never inferred from a PASS line
+    # [0] pairings evaluated, [1] under the floor, [2] skipped for an
+    # unreadable surface, [3] skipped for a gradient fill, [4] skipped
+    # because the rule declares a cascade keyword and so no new ink.
+    # Added 2026-12-08: the note used to print [0] alone and call it
+    # "considered", which reads as coverage and was not.
+    _pill_seen = [0, 0, 0, 0, 0]
+    _pill_unread = {}
 
     for name in rendered:
         text = read(name)
@@ -487,6 +888,149 @@ def main():
 
         if len(re.findall(r"<h1\b", text)) != 1:
             fail("h1_count", name)
+
+        # Every colour this site paints text in has to clear WCAG AA against
+        # every surface it can land on, and the surfaces include a lime glow
+        # no token names. See CONTRAST_FLOOR above for what was found and why
+        # no sweep had reported it.
+        tokens = root_tokens(text)
+
+        # A form control's boundary has to be visible: WCAG 1.4.11, 3:1.
+        # See CONTROL_CONTRAST_FLOOR above for what was found and what is
+        # deliberately not in scope.
+        sheet = "".join(re.findall(r"<style[^>]*>(.*?)</style>", text, re.S))
+        for selector, body in re.findall(r"([^{}]+)\{([^{}]*)\}", sheet):
+            if not CONTROL_SELECTOR.search(selector):
+                continue
+            edge = re.search(r"border(?:-color)?:\s*([^;}]+)", body)
+            if not edge:
+                continue
+            words = edge.group(1).strip()
+            paint = re.sub(r"^\s*[\d.]+(?:px|em|rem)\s+\w+\s+", "", words)
+            fill = re.search(r"background(?:-color)?:\s*([^;}]+)", body)
+            surface = _flat_rgb(fill.group(1) if fill else "", tokens)
+            if surface is None:
+                surface = hex_rgb(tokens.get("--surface")) or (255, 255, 255)
+            line = _flat_rgb(paint, tokens, over=surface)
+            if line is None or paint.strip() in ("none", "transparent"):
+                continue
+            edge_ratio = contrast_ratio(line, surface)
+            if edge_ratio < CONTROL_CONTRAST_FLOOR:
+                fail(
+                    "control_border_contrast",
+                    "%s: %s has border %s, which is %.2f:1 against its own "
+                    "background, under the %s:1 floor"
+                    % (name, selector.strip(), paint, edge_ratio,
+                       CONTROL_CONTRAST_FLOOR),
+                )
+        surfaces = [(label, hex_rgb(tokens[label])) for label in SURFACE_TOKENS
+                    if label in tokens]
+        surfaces.append(("the lime glow floor", SURFACE_GLOW_FLOOR))
+        for token in TEXT_TOKENS:
+            ink = hex_rgb(tokens.get(token))
+            if ink is None:
+                continue
+            for label, surface in surfaces:
+                if surface is None:
+                    continue
+                got_ratio = contrast_ratio(ink, surface)
+                if got_ratio < CONTRAST_FLOOR:
+                    fail(
+                        "text_token_contrast",
+                        "%s: %s is %s, which is %.2f:1 against %s %s, under "
+                        "the %s:1 floor"
+                        % (name, token, tokens[token], got_ratio, label,
+                           "#%02x%02x%02x" % surface, CONTRAST_FLOOR),
+                    )
+
+        # A rule that declares both a background and a colour states a
+        # pairing the page really paints, so it can be checked without the
+        # cross-product above. The background may be translucent, in which
+        # case the pill is only as light as whatever is behind it, and the
+        # label's contrast is a property of the page rather than of the
+        # stylesheet. Added 2026-12-07 (QA pass): `.tag-research` was
+        # --lime-deep on a .22-alpha lime pill and `.tag-essay` was --green on
+        # a .12-alpha green pill, both 12px, and over the card art on a guide
+        # hero at 390px they painted 4.37:1 and 4.08:1. At 1280 the same two
+        # rules clear the floor, which is why a desktop sweep reported the
+        # site clean; and the pages carrying them sat inside a closed
+        # <details>, which is why a rendered sweep did too.
+        for selector, body in re.findall(r"([^{}]+)\{([^{}]*)\}", sheet):
+            fill = re.search(r"(?:^|;)\s*background(?:-color)?:\s*([^;}]+)", body)
+            ink_decl = re.search(r"(?:^|;)\s*color:\s*([^;}]+)", body)
+            if not fill or not ink_decl:
+                continue
+            bases = [("the paper", hex_rgb(tokens.get("--bg"))),
+                     ("a white card", hex_rgb(tokens.get("--surface")))]
+            # The card art floor is a surface only card furniture reaches. A
+            # tag pill rides on the card art; `.article-body code` and the
+            # callout fills sit in running prose on paper or on a white card
+            # and never touch it, and both clear the floor on those two
+            # (5.13:1 and 5.47:1), so pairing them with the art floor would be
+            # the same cross-product error this check exists to avoid.
+            if PILL_ON_ART.search(selector):
+                bases.append(("the card art floor", SURFACE_ART_FLOOR))
+            for label, base in bases:
+                if base is None:
+                    _pill_seen[2] += 1
+                    continue
+                # `none` and `transparent` are not unreadable: they mean the
+                # label sits on whatever is behind this rule, which is the
+                # surface already being iterated. Added 2026-12-08, worth 248
+                # pairings that were being skipped as unparseable.
+                _fill_value = fill.group(1).strip()
+                if re.fullmatch(r"(?:none|transparent)\s*(?:!\s*important)?",
+                                _fill_value, re.I):
+                    pill = base
+                else:
+                    pill = _flat_rgb(_fill_value, tokens, over=base)
+                if pill is None:
+                    # A gradient cannot be flattened to one colour, so it is
+                    # named rather than skipped: this is the surface axe files
+                    # as `incomplete`, and the 444-run --text-faint defect of
+                    # 12-05 sat behind exactly this silence.
+                    _pill_unread.setdefault(_fill_value[:70], set()).add(name)
+                    _pill_seen[3] += 1
+                    continue
+                _ink_value = ink_decl.group(1).strip()
+                # `inherit`, `currentColor` and the other cascade keywords
+                # declare no new ink: the rule takes its parent's colour, and
+                # the rule that sets that colour is the one with a pairing to
+                # check. This parser resolves one `var()` hop and no cascade,
+                # by design, so these are counted as declaring no pairing
+                # rather than failed. Added 2026-12-08 after the first version
+                # of this edit failed `.article-body pre code`, which is
+                # `background: none; color: inherit` on 113 pages and correct.
+                if re.fullmatch(r"(?:inherit|currentcolor|unset|initial|revert"
+                                r"|revert-layer)\s*(?:!\s*important)?",
+                                _ink_value, re.I):
+                    _pill_unread.setdefault("color: " + _ink_value[:60],
+                                            set()).add(name)
+                    _pill_seen[4] += 1
+                    continue
+                ink = _flat_rgb(_ink_value, tokens, over=pill)
+                if ink is None:
+                    # Not a cascade keyword and not parseable, so it is a
+                    # declaration form this parser has never seen. It must not
+                    # pass in silence: that is how 992 !important pairings went
+                    # unread until an AST probe counted the skips.
+                    fail("pill_label_colour_unreadable",
+                         "%s: %s declares color: %s, which the contrast "
+                         "parser cannot read, so its label was never checked"
+                         % (name, selector.strip()[:60], _ink_value[:40]))
+                    continue
+                _pill_seen[0] += 1
+                pill_ratio = contrast_ratio(ink, pill)
+                if pill_ratio < CONTRAST_FLOOR:
+                    _pill_seen[1] += 1
+                    fail(
+                        "pill_label_contrast",
+                        "%s: %s paints %s on %s, which over %s is %.2f:1, "
+                        "under the %s:1 floor"
+                        % (name, selector.strip()[:60], ink_decl.group(1).strip(),
+                           fill.group(1).strip(), label, pill_ratio,
+                           CONTRAST_FLOOR),
+                    )
 
         # A -webkit-line-clamp cuts the dek at a fixed number of lines and drops
         # the rest. On 2026-11-17 the clamp was 5 (8 on tall and wide cards) and
@@ -875,6 +1419,48 @@ def main():
                 if part not in have:
                     fail("article_haspart", f"{name}: does not claim {part.split('#')[-1]}")
 
+        # The same lesson one level up: a Blog and a WebSite sitting in one
+        # graph assert no relationship either. Added 2026-12-14.
+        #
+        # The 12-08 and 12-09 reports both carried "#website is absent from 12
+        # of the 126 rendered pages" as the largest structural gap in the
+        # graph. Auditing the Blog nodes to write this check found the reports
+        # had understated it. All 125 rendered pages that carry a graph write
+        # a #blog node, and not one of them said the Blog was part of the
+        # site - not the 113 dispatches, which reference #website from their
+        # WebPage node and leave #blog dangling, and not index.html, where
+        # #blog and #website are defined side by side in a single graph. A
+        # crawler reading one topic guide in isolation saw no WebSite at all.
+        #
+        # The second check is the one a publishing run breaks. The throwaway
+        # builder retypes each <head> from a literal, so a fix applied to all
+        # 125 heads is correct on all 125 and absent from tomorrow's dispatch,
+        # and a head that lost the nesting looks exactly like a head that
+        # never had it. That is the 11-29 lesson; this is its guard.
+        if name not in EXCEPTIONS["website_edge_exempt"]:
+            _site_id = BASE + "#website"
+            _stack, _blogs, _names_site = list(page_nodes), [], False
+            while _stack:
+                _o = _stack.pop()
+                if isinstance(_o, dict):
+                    if _o.get("@type") == "Blog":
+                        _blogs.append(_o)
+                    if _o.get("@id") == _site_id:
+                        _names_site = True
+                    _stack.extend(list(_o.values()))
+                elif isinstance(_o, list):
+                    _stack.extend(list(_o))
+            if not _names_site:
+                fail("website_node_absent",
+                     f"{name}: graph never names {_site_id}")
+            for _blog in _blogs:
+                _part = _blog.get("isPartOf")
+                _part = _part if isinstance(_part, dict) else {}
+                if _part.get("@id") != _site_id:
+                    fail("blog_not_in_website",
+                         f"{name}: {_blog.get('@id', 'a Blog node')} does not "
+                         f"say it is part of the site")
+
     posts = sorted(set(posts))
 
     for value, owners in titles.items():
@@ -939,6 +1525,27 @@ def main():
             fail("sitemap_ghost", loc)
         if rel in stubs:
             fail("sitemap_lists_stub", loc)
+    notes.append("%d background+colour rule pairings considered for "
+                 "pill_label_contrast, %d under the floor"
+                 % (_pill_seen[0], _pill_seen[1]))
+    # Count what the check read; do not infer it from PASS. The standing rule
+    # since 2026-12-05, applied here to the pairings this check cannot
+    # evaluate rather than to the pages it cannot parse. Each cause is counted
+    # on its own: one number covering two causes is the defect this file calls
+    # "the number in the prose is the one nobody recounts".
+    if any(_pill_seen[2:]):
+        notes.append(
+            "%d pairings were not evaluated for pill_label_contrast: %d with a "
+            "gradient fill that cannot be flattened to one colour, %d whose "
+            "rule declares a cascade keyword and so no new ink of its own, %d "
+            "with an unreadable surface%s"
+            % (sum(_pill_seen[2:]), _pill_seen[3], _pill_seen[4],
+               _pill_seen[2],
+               ("; " + ", ".join(
+                   "%s on %d pages" % (decl, len(pages))
+                   for decl, pages in sorted(_pill_unread.items())))
+               if _pill_unread else ""))
+
     for name in rendered:
         if name not in listed and name not in EXCEPTIONS["sitemap_exempt"]:
             fail("sitemap_missing", name)
@@ -969,9 +1576,464 @@ def main():
         if rel not in on_disk:
             fail("feed_ghost", link.text if link is not None else "<no link>")
 
+    # ------------------------------------------- feed and head field claims
+    # Added 2026-12-17. Found by inventorying every head-level meta/link
+    # channel and every feed/sitemap element against this file's own source,
+    # which is the 12-16 "dump the inventory, do not count the field you
+    # already know about" rule applied one level out from the graph.
+    #
+    # The feed states the article's name, its author, its section and its
+    # identity, and seo-check.py named none of those four anywhere: `guid`,
+    # `dc:creator` and `category` appeared in this file zero times, and the
+    # item `title` only as part of the channel-level title. The feed is
+    # documented here (11-20) as the one rendition that is written rather
+    # than copied, so it is the one that can drift on its own, and these are
+    # the four fields of it that nothing read.
+    #
+    # What that cost: on `how-to-handle-return-to-sender-orders-on-shopify`
+    # the feed item's title was the page's <title> minus the ` | Dugong`
+    # suffix, a 48-character form, while the h1, og:title, twitter:title,
+    # WebPage.name, BlogPosting.headline and the md twin's `# ` line all
+    # carried the full 84-character headline. That is the 10-25 defect
+    # exactly - a list built from <title> rather than from the headline, the
+    # one 404.html shipped - in the one rendition a reader subscribes to.
+    # It survived because <title> and headline are the same string on the 55
+    # dispatches whose headline fits under the 60-character cap, so more than
+    # half the corpus agrees with either source and no sample would show it.
+    _DC = "{http://purl.org/dc/elements/1.1/}creator"
+
+    def _feed_article(rel):
+        for _n in nodes(docs.get(rel, [])):
+            if _n.get("@type") == "BlogPosting":
+                return _n
+        return None
+
+    def _feed_author_name(rel, article):
+        _a = article.get("author")
+        if isinstance(_a, dict):
+            if _a.get("name"):
+                return _a["name"]
+            _ref = _a.get("@id")
+            for _n in nodes(docs.get(rel, [])):
+                if _n.get("@id") == _ref and _n.get("name"):
+                    return _n["name"]
+        return None
+
+    _feed_read = [0, 0, 0, 0]
+    for item in items:
+        _link = item.find("link")
+        _rel = (_link.text or "").replace(BASE, "") if _link is not None else ""
+        if _rel not in on_disk:
+            continue
+        _title = item.find("title")
+        _title = (_title.text or "").strip() if _title is not None else ""
+        _guid = item.find("guid")
+        _guid = (_guid.text or "").strip() if _guid is not None else None
+        _creator = item.find(_DC)
+        _creator = (_creator.text or "").strip() if _creator is not None else None
+        _category = item.find("category")
+        _category = (_category.text or "").strip() if _category is not None else None
+
+        # The identity half. `guid isPermaLink="true"` says this string is the
+        # item's address, so an item whose guid is not its own link publishes
+        # two addresses for one article and an aggregator may file it twice.
+        if _guid is None:
+            fail("feed_guid_missing", f"{_rel}: feed item carries no guid")
+        else:
+            _feed_read[0] += 1
+            if _guid != (_link.text or "").strip():
+                fail("feed_guid_not_link",
+                     f"{_rel}: guid {_guid} against link {(_link.text or '').strip()}")
+
+        # The site-name suffix belongs to the browser tab and never to a
+        # headline rendered anywhere else, which is the 10-25 rule. Checked
+        # ahead of the headline comparison because it names the cause rather
+        # than the symptom when a writer has read <title> instead.
+        if _title.endswith(TITLE_SUFFIX):
+            fail("feed_title_site_suffix",
+                 f"{_rel}: feed item title ends in the site-name suffix, so it "
+                 f"was built from <title> rather than from the headline: {_title!r}")
+
+        _article = _feed_article(_rel)
+        if _article is None:
+            continue
+        _headline = _article.get("headline")
+        if _headline is not None:
+            _feed_read[1] += 1
+            if _title != _headline:
+                fail("feed_title_not_headline",
+                     f"{_rel}: feed title {_title!r} against headline {_headline!r}")
+
+        _want_author = _feed_author_name(_rel, _article)
+        if _want_author is not None:
+            if _creator is None:
+                fail("feed_creator_missing",
+                     f"{_rel}: feed item names no dc:creator, while the page's "
+                     f"article is by {_want_author}")
+            else:
+                _feed_read[2] += 1
+                if _creator != _want_author:
+                    fail("feed_creator_not_author",
+                         f"{_rel}: dc:creator {_creator!r} against the article's "
+                         f"author {_want_author!r}")
+
+        _want_section = _article.get("articleSection")
+        if isinstance(_want_section, list):
+            _want_section = _want_section[0] if _want_section else None
+        if _want_section is not None and _category is not None:
+            _feed_read[3] += 1
+            if _category != _want_section:
+                fail("feed_category_not_section",
+                     f"{_rel}: feed category {_category!r} against articleSection "
+                     f"{_want_section!r}")
+
+    notes.append(
+        "feed item claims: %d guids, %d titles, %d dc:creator and %d category "
+        "values read against the page's own graph" % tuple(_feed_read))
+
+    # The feed states the site's language a fifth time, beside og:locale, the
+    # html lang attribute and every inLanguage in the graph, which 11-29 pinned
+    # to each other and which this one was not part of. It is read by its
+    # primary subtag only: RSS `<language>` draws on its own value list, where
+    # `en-us` is a legitimate narrowing of the `en` the graph states, and which
+    # of the two the feed should carry is editorial. What cannot be true is the
+    # feed naming a different language from the page, which is the 11-29
+    # keywords precedent: enforce what holds whatever the editorial call is.
+    _feed_lang = feed.find("./channel/language")
+    _feed_lang = (_feed_lang.text or "").strip() if _feed_lang is not None else None
+    if _feed_lang is None:
+        fail("feed_language_missing", "feed.xml declares no <language>")
+    else:
+        _graph_langs = set()
+        for _n in nodes(docs.get("index.html", [])):
+            _one = _n.get("inLanguage")
+            if isinstance(_one, str):
+                _graph_langs.add(_one.split("-")[0].lower())
+        if _graph_langs and _feed_lang.split("-")[0].lower() not in _graph_langs:
+            fail("feed_language_claim",
+                 "feed.xml says language %r and the homepage graph says %s"
+                 % (_feed_lang, ", ".join(sorted(_graph_langs))))
+        notes.append("feed language: %r against the graph's %s"
+                     % (_feed_lang, ", ".join(sorted(_graph_langs)) or "nothing"))
+
+    # og:type and twitter:title, on 130 of 130 pages each and named nowhere in
+    # this file until today. og:type is the field that tells every social and
+    # several answer-engine crawlers what kind of thing the page is, and the
+    # site already states that in its own page node; twitter:title is the
+    # fourth rendition of the headline in the head, and og:title, the second,
+    # has been pinned since 10-16 while this one was not. Both agree today on
+    # all 130, which is what makes them a convention worth holding rather than
+    # a defect worth reporting.
+    def _head_meta(_text, _kind, _key):
+        """A meta tag's content, whichever order its two attributes are in."""
+        _pat = r'<meta[^>]*\b%s="%s"[^>]*>' % (_kind, re.escape(_key))
+        _tag = re.search(_pat, _text, re.I)
+        if _tag is None:
+            return None
+        _content = re.search(r'\bcontent="([^"]*)"', _tag.group(0), re.I)
+        return _content.group(1) if _content else None
+
+    _ogtype_read = [0, 0]
+    for name in rendered:
+        _text = read(name)
+        # Read tolerantly of attribute order, which is the 12-07 tag_open
+        # lesson: a check that matches one spelling of a tag reads zero pages
+        # the day the writer swaps two attributes, and its output is
+        # byte-identical to a pass. The coverage note below is the other half
+        # of that guard - it counts what was read rather than inferring it.
+        _ogtype = _head_meta(_text, "property", "og:type")
+        _ogt = _head_meta(_text, "property", "og:title")
+        _twt = _head_meta(_text, "name", "twitter:title")
+        if _ogt is not None and _twt is not None:
+            _ogtype_read[1] += 1
+            if _ogt != _twt:
+                fail("twitter_title_not_og",
+                     f"{name}: twitter:title {_twt!r} against og:title {_ogt!r}")
+        if _ogtype is None:
+            fail("og_type_missing", f"{name}: no og:type")
+            continue
+        _ogtype_read[0] += 1
+        if name in posts:
+            _want = "article"
+        elif any(_n.get("@type") == "ProfilePage"
+                 and _n.get("url") == expected_url(name)
+                 for _n in nodes(docs[name])):
+            _want = "profile"
+        else:
+            _want = "website"
+        if _ogtype != _want:
+            fail("og_type_wrong",
+                 f"{name}: og:type is {_ogtype!r} and this page's own "
+                 f"node makes it {_want!r}")
+    notes.append("og:type read on %d of %d rendered pages, twitter:title "
+                 "against og:title on %d" % (_ogtype_read[0], len(rendered),
+                                             _ogtype_read[1]))
+
     # ------------------------------------------------- llms.txt and /md/
     llms = read("llms.txt") if os.path.exists("llms.txt") else ""
     llms_full = read("llms-full.txt") if os.path.exists("llms-full.txt") else ""
+
+    # ---- added 2026-12-17 (QA pass): the two renditions describe themselves
+    # llms.txt and llms-full.txt each carry a sentence telling a fetcher how
+    # big this site is before it decides whether to read the whole thing:
+    # how many dispatches llms-full.txt holds, how many megabytes that is,
+    # and how large a single /md/ twin runs. Those are the numbers an answer
+    # engine budgets against, and on 2026-12-17 all three were stale: the
+    # count read 108 against a real 117, both files called llms-full.txt
+    # "roughly 1.7 MB" against a real 2.68 MB, and both bounded the md twins
+    # at "10 to 25 KB" against a real 7.7 to 36.0 KB.
+    #
+    # Nothing wrote them and nothing read them. The daily pipeline maintains
+    # the citation counts and the question-index count by explicit edit() and
+    # has never touched these, so they had been frozen since the site held
+    # 108 dispatches, nine dispatches earlier. This is the 11-25 lesson in a
+    # third register: the checks around these files compare llms.txt against
+    # the md twins and llms-full.txt against its own headers, which verifies
+    # two indexes and leaves the prose that an engine actually acts on
+    # unread.
+    #
+    # Exact on the count, because it is a count and the tree knows it.
+    # Tolerant on the two sizes, because a dispatch a day moves llms-full.txt
+    # about 1% and a check that goes red on growth gets muted. The band is
+    # wide enough to survive a month and narrow enough that 1.7 against 2.68
+    # could never have sat inside it.
+    _md_files = sorted(glob.glob("md/*.md"))
+    if _md_files and os.path.exists("llms-full.txt"):
+        _md_kb = [os.path.getsize(_p) / 1024.0 for _p in _md_files]
+        _full_mb = os.path.getsize("llms-full.txt") / 1048576.0
+        for _rend, _text in (("llms.txt", llms), ("llms-full.txt", llms_full)):
+            if not _text:
+                continue
+            for _claim in re.findall(
+                    r"same text for all\s+(\d+)\s+dispatches", _text):
+                if int(_claim) != len(_md_files):
+                    fail("rendition_self_description",
+                         "%s says llms-full.txt holds %s dispatches; the tree "
+                         "has %d md twins" % (_rend, _claim, len(_md_files)))
+            for _claim in re.findall(
+                    r"(?:roughly |in one )([\d.]+) MB", _text):
+                if abs(float(_claim) - _full_mb) / _full_mb > 0.15:
+                    fail("rendition_self_description",
+                         "%s calls llms-full.txt %s MB; it is %.2f MB"
+                         % (_rend, _claim, _full_mb))
+            for _lo, _hi in re.findall(r"(\d+) to (\d+) KB", _text):
+                if min(_md_kb) < int(_lo) - 1 or max(_md_kb) > int(_hi) + 1:
+                    fail("rendition_self_description",
+                         "%s bounds the md twins at %s to %s KB; they run "
+                         "%.1f to %.1f KB"
+                         % (_rend, _lo, _hi, min(_md_kb), max(_md_kb)))
+        # The same sentence in llms.txt also sizes the question index, and on
+        # 2026-12-17 it was stale in the same vintage: "565 questions these
+        # 107 dispatches answer" against a page carrying 619 questions drawn
+        # from 116 dispatches. The page's own six copies of its dispatch count
+        # are already held by question_index_count_claim; this holds the one
+        # copy that lives in another file and that check never sees.
+        _qi_name = "shopify-automation-questions.html"
+        if os.path.exists(_qi_name):
+            _qi_html = read(_qi_name)
+            _qi_q = len(set(re.findall(r'href="[^"]*#faq-\d+"', _qi_html)))
+            _qi_d = len(set(re.findall(r'href="([^"#]+\.html)#faq-\d+"', _qi_html)))
+            for _cq, _cd in re.findall(
+                    r"All ([\d,]+) questions these ([\d,]+) dispatches answer",
+                    llms):
+                if int(_cq.replace(",", "")) != _qi_q:
+                    fail("rendition_self_description",
+                         "llms.txt says the question index holds %s questions; "
+                         "%s links %d" % (_cq, _qi_name, _qi_q))
+                if int(_cd.replace(",", "")) != _qi_d:
+                    fail("rendition_self_description",
+                         "llms.txt says the question index draws on %s "
+                         "dispatches; %s links %d"
+                         % (_cd, _qi_name, _qi_d))
+    # ---- added 2026-12-18 (QA pass): the headline the page shows, against
+    # the headline every other rendition names.
+    #
+    # Every dispatch publishes its headline seven times: the rendered h1, the
+    # md twin's own first line, the BlogPosting headline, the page node name,
+    # the feed item title, the llms.txt index entries, and the llms-full.txt
+    # segment header. The h1 carries an <em> on its closing clause, and every
+    # md twin states what that whole line reads as in a "Full headline on
+    # page:" field, which makes the twin its own witness: the field cannot
+    # drift silently because it sits three lines under the heading it
+    # contradicts.
+    #
+    # On 2026-12-18 six dispatches contradicted themselves. Five of them had
+    # all six machine renditions frozen at a shorter earlier headline while
+    # the page, the hub links and the twin's own field had moved on; the
+    # sixth had moved everywhere except its four mentions in llms.txt and
+    # llms-full.txt. Nothing caught it: title_length holds <title>, which is
+    # SHORTER than the headline on 55 of 118 dispatches by design and so
+    # cannot be compared to it, and every other check reads these renditions
+    # against each other rather than against the page. Five of the six also
+    # pass the feed and llms checks, because those compare feed to llms to md
+    # and all three carried the same stale string.
+    #
+    # Scored against the field, not between renditions, because a check that
+    # compares two copies of the same stale string passes.
+    #
+    # NOT scored: anchor text inside llms-full.txt prose, and list entries
+    # that use a dispatch's essay title ("The image alt text no one writes"
+    # for the alt-text dispatch, 60-odd of them). Those are editorial aliases
+    # and always have been; only entries that open a line with "- [" in the
+    # two index files, where the list is an index of headlines, are held.
+    _hl_feed = read("feed.xml") if os.path.exists("feed.xml") else ""
+    _hl_lines = llms_full.split("\n")
+    for _hl_md in sorted(glob.glob("md/*.md")):
+        _hl_slug = os.path.basename(_hl_md)[:-3]
+        _hl_page = _hl_slug + ".html"
+        if not os.path.exists(_hl_page):
+            continue
+        _hl_text = read(_hl_md)
+        _hl_claim = re.search(
+            r"^- Full headline on page:\s*(.+?)\s*$", _hl_text, re.M)
+        if not _hl_claim:
+            fail("headline_agreement",
+                 "%s: md twin names no full headline on page" % _hl_slug)
+            continue
+        _hl_full = " ".join(_hl_claim.group(1).replace("*", "").split())
+        _hl_html = read(_hl_page)
+        _hl_h1 = re.search(r"<h1[^>]*>(.*?)</h1>", _hl_html, re.S)
+        if _hl_h1:
+            _hl_rendered = " ".join(html_unescape(
+                re.sub(r"<[^>]+>", "", _hl_h1.group(1))).split())
+            if _hl_rendered != _hl_full:
+                fail("headline_agreement",
+                     "%s: the md twin names the page headline '%s'; the "
+                     "rendered h1 reads '%s'"
+                     % (_hl_slug, _hl_full, _hl_rendered))
+        _hl_first = _hl_text.split("\n", 1)[0].strip()
+        if _hl_first != "# " + _hl_full:
+            fail("headline_agreement",
+                 "%s: md twin heading reads '%s'; its own field names the "
+                 "page headline '%s'"
+                 % (_hl_slug, _hl_first.lstrip("# "), _hl_full))
+        for _hl_key in ("headline", "name"):
+            for _hl_value in re.findall(
+                    r'"%s":\s*"([^"]*)"' % _hl_key, _hl_html):
+                if (_hl_value.startswith(_hl_full[:25])
+                        and _hl_value != _hl_full):
+                    fail("headline_agreement",
+                         "%s: JSON-LD %s reads '%s'; the page headline is '%s'"
+                         % (_hl_slug, _hl_key, _hl_value, _hl_full))
+        for _hl_item in re.findall(r"<item>(.*?)</item>", _hl_feed, re.S):
+            if _hl_slug + ".html" not in _hl_item:
+                continue
+            _hl_title = re.search(r"<title>(.*?)</title>", _hl_item, re.S)
+            if (_hl_title
+                    and html_unescape(_hl_title.group(1)).strip() != _hl_full):
+                fail("headline_agreement",
+                     "%s: feed item title reads '%s'; the page headline is "
+                     "'%s'" % (_hl_slug, _hl_title.group(1), _hl_full))
+        for _hl_rend, _hl_body in (("llms.txt", llms),
+                                   ("llms-full.txt", llms_full)):
+            for _hl_label in re.findall(
+                    r"^- \[([^\]]+)\]\(https://blog\.dugong\.live/(?:md/)?"
+                    + re.escape(_hl_slug) + r"\.(?:md|html)\)",
+                    _hl_body, re.M):
+                if (_hl_label != _hl_full
+                        and _hl_label[:18] == _hl_full[:18]):
+                    fail("headline_agreement",
+                         "%s: %s indexes it as '%s'; the page headline is "
+                         "'%s'" % (_hl_slug, _hl_rend, _hl_label, _hl_full))
+        _hl_marker = "URL: https://blog.dugong.live/%s.html" % _hl_slug
+        for _hl_i, _hl_line in enumerate(_hl_lines):
+            if _hl_line.strip() != _hl_marker:
+                continue
+            for _hl_j in (_hl_i - 1, _hl_i - 2, _hl_i - 3):
+                if _hl_j >= 0 and _hl_lines[_hl_j].startswith("# "):
+                    if _hl_lines[_hl_j].strip() != "# " + _hl_full:
+                        fail("headline_agreement",
+                             "%s: llms-full.txt heads its segment '%s'; the "
+                             "page headline is '%s'"
+                             % (_hl_slug, _hl_lines[_hl_j].strip()[2:],
+                                _hl_full))
+                    break
+
+    _md_seen = [0]
+
+    # ---- added 2026-12-08: the site-level renditions are named in the HTML
+    # Every dispatch advertises its own Markdown twin and has since the twins
+    # were written. The two renditions the whole GEO architecture rests on,
+    # llms.txt and llms-full.txt, were named in no page's markup at all: the
+    # only route from this site's HTML to either file was one sentence on
+    # 404.html, which is the page the site asks crawlers not to index. They
+    # were otherwise reachable by guessing the convention, because robots.txt
+    # names them in `#` comments, which nothing parses as a directive.
+    #
+    # Checked on index.html alone and deliberately so. `rel="alternate"` on a
+    # dispatch would claim llms.txt is an alternate rendition of that
+    # dispatch, which is false; on index.html, whose canonical url is the site
+    # root, it is exactly true. The `encoding` half sits on the canonical
+    # WebSite node for the 2026-11-19 reason: the 112 dispatches carry a
+    # deliberately partial restatement of `#website`, and a site-level node's
+    # canonical definition lives on the page its own `url` names.
+    _RENDITIONS = ("/llms.txt", "/llms-full.txt")
+    if "index.html" in rendered:
+        _home = read("index.html")
+        for _rendition in _RENDITIONS:
+            if not os.path.exists(_rendition.lstrip("/")):
+                fail("llms_rendition_missing",
+                     "index.html advertises %s and no such file is in the tree"
+                     % _rendition)
+                continue
+            _link = re.search(
+                r'<link[^>]*rel="alternate"[^>]*href="%s"[^>]*>'
+                % re.escape(_rendition), _home)
+            if _link is None:
+                _link = re.search(
+                    r'<link[^>]*href="%s"[^>]*rel="alternate"[^>]*>'
+                    % re.escape(_rendition), _home)
+            if _link is None:
+                fail("llms_rendition_unadvertised",
+                     "index.html carries no rel=alternate link for %s, so "
+                     "nothing in this site's HTML names it" % _rendition)
+            elif 'type="text/markdown"' not in _link.group(0):
+                fail("llms_rendition_untyped",
+                     "index.html links %s without type=\"text/markdown\"; "
+                     "both renditions are Markdown and the Markdown twins "
+                     "declare it" % _rendition)
+        _site_node = next(
+            (n for n in nodes(docs["index.html"])
+             if isinstance(n, dict) and n.get("@type") == "WebSite"
+             and n.get("@id") == BASE + "#website"),
+            None)
+        if _site_node is None:
+            fail("llms_rendition_unadvertised",
+                 "index.html carries no canonical WebSite node, so there is "
+                 "nowhere for the renditions to be declared")
+        else:
+            _enc = _site_node.get("encoding")
+            _enc = _enc if isinstance(_enc, list) else ([_enc] if _enc else [])
+            _declared = {e.get("contentUrl") for e in _enc
+                         if isinstance(e, dict)}
+            for _rendition in _RENDITIONS:
+                _url = BASE[:-1] + _rendition
+                if _url not in _declared:
+                    fail("llms_rendition_not_in_graph",
+                         "the WebSite node does not name %s in `encoding`, so "
+                         "a consumer reading the graph has no route to it"
+                         % _url)
+            for _e in _enc:
+                if not isinstance(_e, dict):
+                    fail("llms_rendition_not_a_node",
+                         "a WebSite `encoding` entry is %r, not a node"
+                         % (_e,))
+                    continue
+                if _e.get("@id") != _e.get("contentUrl"):
+                    fail("llms_rendition_id_drift",
+                         "a WebSite `encoding` entry has @id %r and contentUrl "
+                         "%r; the url is the identity here, as it is for every "
+                         "citation since 2026-11-21"
+                         % (_e.get("@id"), _e.get("contentUrl")))
+                if _e.get("encodingFormat") != "text/markdown":
+                    fail("llms_rendition_format",
+                         "%s declares encodingFormat %r and both renditions "
+                         "are Markdown"
+                         % (_e.get("contentUrl"), _e.get("encodingFormat")))
+                if not _e.get("description"):
+                    fail("llms_rendition_undescribed",
+                         "%s carries no description, so nothing says which of "
+                         "the two renditions it is" % _e.get("contentUrl"))
     for name in posts:
         md = "md/" + name.replace(".html", ".md")
         if name not in llms:
@@ -980,8 +2042,23 @@ def main():
             fail("llms_full_missing", name)
         if not os.path.exists(md):
             fail("markdown_twin_missing", md)
-        if 'type="text/markdown"' not in read(name):
+        _page = read(name)
+        _alt = re.search(r'<link[^>]*type="text/markdown"[^>]*>', _page)
+        if _alt is None:
             fail("markdown_alternate_missing", name)
+        else:
+            # Tightened 2026-12-08. This check has only ever asserted that the
+            # string appeared somewhere on the page, so a dispatch carrying
+            # another dispatch's Markdown url would have passed it. All 112
+            # hrefs are correct and nothing had ever read one.
+            _href = re.search(r'href="([^"]+)"', _alt.group(0))
+            _want = "/md/" + name[:-5] + ".md"
+            if not _href or _href.group(1) != _want:
+                fail("markdown_alternate_wrong_href",
+                     "%s: its Markdown alternate points at %r and its own "
+                     "rendition is %r"
+                     % (name, _href.group(1) if _href else None, _want))
+        _md_seen[0] += 1
 
     # llms.txt carries three parallel lists of every dispatch: "Full index",
     # "Articles" and "Markdown versions". A dispatch added to one and not the
@@ -1034,6 +2111,81 @@ def main():
     robots = read("robots.txt") if os.path.exists("robots.txt") else ""
     if not re.search(r"(?im)^sitemap:\s*\S+", robots):
         fail("robots_no_sitemap", "robots.txt declares no Sitemap:")
+
+    # ---- added 2026-12-19, the robots.txt half of the 12-17 channel
+    # inventory. That sweep found `Allow` named nowhere in this file and
+    # `User-agent` named once, as the thing the report-prefix check splits
+    # on. So of the four directives this site publishes, one was read for
+    # one purpose and one was not read at all.
+    #
+    # There is no live defect: all 40 groups carry a byte-identical rule set
+    # and every one of them ends in `Allow: /`. What there is instead is the
+    # 11-19 `headline` argument - a convention worth holding rather than a
+    # defect worth reporting - and it is the most consequential one on the
+    # site. This whole architecture rests on an answer engine being able to
+    # fetch llms.txt, llms-full.txt and the 119 md twins: the 12-08 pass
+    # spent itself giving those renditions `rel="alternate"` links and graph
+    # nodes so a crawler could find them, and three passes before it filled
+    # them with entities, section anchors and sources. One `Disallow: /md/`
+    # typed into one group takes all of that away from one engine, every
+    # other invariant in this file stays green, and the only symptom is
+    # citations that stop appearing in somebody else's product.
+    #
+    # Read by longest-match, which is RFC 9309 and the rule Google and Bing
+    # both implement: the most specific matching rule wins and a tie goes to
+    # Allow. That is why the existing report-prefix check is correct even
+    # though `Allow: /` is written after the disallows - `/_tools/` is eight
+    # characters against one. The same arithmetic is what proves the
+    # renditions are reachable, so it is worth doing once rather than
+    # assuming either way.
+    #
+    # Checked against what the site actually publishes rather than a list
+    # typed here: every sitemap url, every md twin on disk, and the three
+    # site-level renditions the graph names. A group that blocks any of them
+    # fails and the message names the group, the path and the rule.
+    if robots:
+        _paths = ["/llms.txt", "/llms-full.txt", "/feed.xml", "/sitemap.xml"]
+        _paths += ["/" + _p for _p in sorted(glob.glob("md/*.md"))]
+        _paths += sorted(
+            {"/" + _u.rsplit("/", 1)[-1]
+             for _u in re.findall(r"<loc>\s*([^<]+?)\s*</loc>",
+                                  read("sitemap.xml"))}
+        ) if os.path.exists("sitemap.xml") else []
+        _blocked = 0
+        for _chunk in re.split(r"(?im)^user-agent:", robots)[1:]:
+            _agent = _chunk.splitlines()[0].strip()
+            _rules = []
+            for _line in _chunk.splitlines()[1:]:
+                _line = _line.split("#", 1)[0].strip()
+                _hit = re.match(r"(?i)^(allow|disallow)\s*:\s*(\S*)$", _line)
+                if _hit:
+                    _rules.append((_hit.group(1).lower(), _hit.group(2)))
+                elif re.match(r"(?i)^(user-agent|sitemap)\s*:", _line):
+                    break
+            for _path in _paths:
+                _best = None
+                for _kind, _value in _rules:
+                    if not _value:
+                        continue
+                    if _path.startswith(_value.rstrip("*")):
+                        _len = len(_value.rstrip("*"))
+                        if (_best is None or _len > _best[1]
+                                or (_len == _best[1] and _kind == "allow")):
+                            _best = (_kind, _len, _value)
+                if _best and _best[0] == "disallow":
+                    _blocked += 1
+                    fail(
+                        "robots_blocks_own_content",
+                        f"robots.txt: the {_agent!r} group blocks {_path} "
+                        f"through 'Disallow: {_best[2]}', and this site "
+                        "publishes it",
+                    )
+        notes.append(
+            "robots.txt: %d paths this site publishes read against %d "
+            "user-agent groups by longest match, %d blocked"
+            % (len(_paths),
+               len(re.split(r"(?im)^user-agent:", robots)) - 1, _blocked)
+        )
     for prefix in ("/QA-report-", "/blog-run-", "/SEO-GEO-report-"):
         groups = re.split(r"(?im)^user-agent:", robots)[1:]
         for group in groups:
@@ -1078,6 +2230,7 @@ def main():
         if any(node.get("@type") in ("CollectionPage", "ProfilePage")
                for node in nodes(docs[name]))
     } | {"index.html", "404.html"}
+    _readnext_seen = [0, 0]   # considered, parsed - counted, not inferred
     for name in rendered:
         # Topic guides, the author pages and the front page carry curated
         # topical lists rather than the chronological archive, so they are
@@ -1085,9 +2238,25 @@ def main():
         if name in collection_pages:
             continue
         text = read(name)
-        start = text.find('<section class="related">')
-        if start < 0:
+        # ---- added 2026-12-07: tag(), coverage assertions, playbook exemptions
+        # Was `text.find('<section class="related">')`. The 11-18
+        # accessibility pass added aria-labelledby to this tag on every page
+        # and this check read 0 of 111 dispatches for the 19 days after, which
+        # is how Nos 155, 156 and 157 came to sit in zero archive grids
+        # against 34 to 75 for every other dispatch. A section that exists and
+        # cannot be parsed is now a failure rather than a skip, per the 10-25
+        # rule that a check reporting nothing because it found nothing to read
+        # is the same as no check at all.
+        _sec = re.search(tag_open("section", "related"), text)
+        _readnext_seen[0] += 1
+        if _sec is None:
+            if 'class="related"' in text or "related-grid" in text:
+                fail("readnext_section_unparseable",
+                     f"{name}: has a READ NEXT grid this check cannot find; "
+                     f"the archive-staleness check would skip it in silence")
             continue
+        _readnext_seen[1] += 1
+        start = _sec.start()
         section = text[start:text.find("</section>", start)]
         hrefs = re.findall(r'<a href="([a-z0-9\-]+\.html)" class="card"', section)
         dates = [published.get(h) for h in hrefs]
@@ -1142,12 +2311,26 @@ def main():
     # the two disagree about what the article links to.
     for name in posts:
         text = read(name)
+        # Widened 2026-12-05 from `&#9670;` alone, which read 75 of the 109
+        # dispatches: the other 34 write the mark as a literal diamond and
+        # this check walked past every one of them without a word. An
+        # unparseable callout is a failure now, for the reason the ticker
+        # gives above: a check that reports nothing because it found nothing
+        # to read is the same as no check at all, and this one guards the
+        # rendition an answer engine is pointed at.
         callout = re.search(
-            r'<span class="callout-mark">&#9670; READING</span>\s*<span>(.*?)</span>',
+            r'<span class="callout-mark">' + glyph("\u25c6") +
+            r' READING</span>\s*<span>(.*?)</span>',
             text, re.S,
         )
         md_path = os.path.join("md", name[:-5] + ".md")
-        if not callout or not os.path.exists(md_path):
+        if not os.path.exists(md_path):
+            continue
+        if not callout:
+            fail("reading_callout_unparseable",
+                 f"{name}: no READING callout this check can read; it is the "
+                 f"md link set's only guard, so a page it cannot parse is a "
+                 f"page with no parity check at all")
             continue
         on_page = set(re.findall(r'href="([a-z0-9\-]+\.html)"', callout.group(1)))
         md_text = read(md_path)
@@ -1222,11 +2405,28 @@ def main():
     # h2 plus paragraphs with no class, speakable pointed only at the title
     # and the FAQ, and no page carried an abstract, so the most extractable
     # paragraph on the page was the one piece of it no machine was told about.
+    # Pattern widened 2026-12-07. Was the literal `<h2>The short answer</h2>`;
+    # every page writes `<h2 id="h-the-short-answer">The short answer</h2>`,
+    # so this check - the one the 10-24 pass added because the short answer is
+    # the paragraph an answer engine is meant to lift whole - read 0 of 124
+    # pages. Nothing was broken behind it, which is luck and is the argument
+    # for the check. A page carrying a .short-answer container whose heading
+    # this cannot find is now a failure.
+    _shortans_seen = [0, 0]
+    _SA_H2 = re.compile(tag_open("h2") + r"\s*The short answer\s*</h2>")
     for name in rendered:
         text = read(name)
-        if "<h2>The short answer</h2>" not in text:
+        _shortans_seen[0] += 1
+        _sa = _SA_H2.search(text)
+        if _sa is None:
+            if 'class="short-answer"' in text or 'id="short-answer"' in text:
+                fail("short_answer_heading_unparseable",
+                     f"{name}: carries a short-answer container and no "
+                     f"heading this check can find, so the speakable and "
+                     f"abstract assertions below would skip it in silence")
             continue
-        i = text.find("<h2>The short answer</h2>")
+        _shortans_seen[1] += 1
+        i = _sa.start()
         head = text[max(0, i - 200):i]
         if 'class="short-answer"' not in head:
             fail("short_answer_unwrapped",
@@ -1298,7 +2498,7 @@ def main():
     guide_totals = {}
     for name in rendered:
         text = read(name)
-        head = re.search(r"&#9670; (\d+) DISPATCHES IN THIS GUIDE", text)
+        head = re.search(glyph("\u25c6") + r" (\d+) DISPATCHES IN THIS GUIDE", text)
         if head is None:
             continue
         listed = None
@@ -1361,8 +2561,10 @@ def main():
     # literally. A ticker it cannot parse is now a failure, not a silent pass:
     # a check that reports nothing because it found nothing to read is the
     # same as no check at all.
-    TICKER = re.compile(r"(?:&#9670;|\u25c6) (\d+) MIN READ "
-                        r"(?:&middot;|\u00b7) ([\d,]+) WORDS")
+    # Hand-rolled alternation replaced 2026-12-05 by the shared helper, which
+    # adds the numeric spellings the hand-rolled pair did not read.
+    TICKER = re.compile(glyph("\u25c6") + r" (\d+) MIN READ " +
+                        glyph("\u00b7") + r" ([\d,]+) WORDS")
     for name in posts:
         text = read(name)
         pair = TICKER.search(text)
@@ -1431,6 +2633,67 @@ def main():
                      f"{name}: the ticker says {minutes} min, the md "
                      f"rendition says {mmin.group(1)}")
 
+    # ------------------------------- the seventh statement of the same length
+    # Added 2026-12-19 (QA pass). The block above pins six renditions of a
+    # dispatch's length to each other. There is a seventh: HowTo.totalTime,
+    # on 117 of 119 dispatches, and until today this file named it nowhere.
+    # It had therefore kept whatever value it was written with, and the
+    # 2026-10-25 pass that raised timeRequired on exactly the pages whose
+    # read time was wrong did not raise it: 12 dispatches disagreed, and on
+    # 8 of them totalTime implied a words-per-minute outside the 150-320
+    # band this file has enforced since that pass. One said "PT2H" against
+    # its own article's PT10M, two hours of reading for 2,650 words, 22
+    # words per minute, and the only value on the site not written in
+    # minutes. Found by inventorying every property the graph publishes
+    # against this file's own source, the 2026-12-16 and 12-17 rule, which
+    # is the only reason it was found: nothing a reader or a rendered sweep
+    # can see was ever wrong.
+    #
+    # Semantically totalTime is how long the procedure takes and
+    # timeRequired is how long the article takes to read, so these need not
+    # agree in principle. On this site they do: the generator has written
+    # them equal on 105 of 117, and the 12 exceptions were all stale rather
+    # than considered. The convention is read off the 105 that keep it and
+    # not off the 12 that broke it, which is the 2026-12-18 lesson.
+    #
+    # An unparseable or non-minute value fails rather than being skipped,
+    # the 2026-12-05 and 12-07 rule: PT2H is exactly the shape a tolerant
+    # `continue` would have passed in silence, and its output would have
+    # been byte-identical to a clean run.
+    _tt_read = 0
+    for name in posts:
+        if name in EXCEPTIONS["playbook_exempt"]:
+            continue
+        text = read(name)
+        if '"HowTo"' not in text:
+            continue
+        hits = re.findall(r'"totalTime":\s*"([^"]*)"', text)
+        if len(hits) != 1:
+            fail("howto_totaltime_missing",
+                 f"{name}: carries a HowTo and {len(hits)} totalTime values")
+            continue
+        want = re.search(r'"timeRequired":\s*"(PT\d+M)"', text)
+        if not want:
+            fail("howto_totaltime_unparseable",
+                 f"{name}: no readable BlogPosting timeRequired to check "
+                 f"totalTime {hits[0]!r} against")
+            continue
+        _tt_read += 1
+        if not re.fullmatch(r"PT\d+M", hits[0]):
+            fail("howto_totaltime_unparseable",
+                 f"{name}: totalTime {hits[0]!r} is not written in minutes, "
+                 f"against {want.group(1)} on every other rendition")
+            continue
+        if hits[0] != want.group(1):
+            fail("howto_totaltime_claim",
+                 f"{name}: HowTo totalTime says {hits[0]}, the article's "
+                 f"timeRequired and all five other renditions say "
+                 f"{want.group(1)}")
+    notes.append(
+        f"HowTo totalTime read on {_tt_read} of "
+        f"{len([n for n in posts if n not in EXCEPTIONS['playbook_exempt']])} "
+        f"dispatches that carry a playbook, against the article's timeRequired")
+
     # -------------------------------------------------- feed is not ahead
     # Added 2026-10-24 (second run). feed.xml went out with lastBuildDate at
     # 13:30 UTC and its two newest items at 13:30 and 12:00, against a real
@@ -1498,7 +2761,7 @@ def main():
     # entries carried the site name and five did not. The suffix belongs to
     # the tab, never to a headline rendered inside the page.
     for name in rendered:
-        for bad in re.findall(r'>([^<>]*\| Dugong)</a>', read(name)):
+        for bad in re.findall(r">([^<>]*%s)</a>" % re.escape(TITLE_SUFFIX.strip()), read(name)):
             fail("site_name_in_link_text", f"{name}: {bad.strip()!r}")
 
     # ------------------------------- llms-full.txt is one segment per dispatch
@@ -1562,26 +2825,49 @@ def main():
             if _u:
                 _seg[_u.group(1).rsplit("/", 1)[-1]] = _s
         _absent = 0
+        # 2026-12-07 (QA pass). `_have` held only the URLs llms-full writes as
+        # markdown links, and the anchor test compared the md anchor verbatim.
+        # Both of today's two notes were a backticked API identifier whose URL
+        # llms-full carries in its `Sources:` list in the house `Name (URL)`
+        # rendition and whose anchor text its prose carries verbatim minus the
+        # backticks. Nothing was stripped and nothing was paraphrased, so the
+        # note said something untrue about both of the cases it counted, and a
+        # note nobody can act on is a note nobody opens. The 11-26 report found
+        # two real defects inside this same note for the same reason.
+        _lf_in_sources = 0
         for name in posts:
             _md_path = os.path.join("md", name[:-5] + ".md")
             if name not in _seg or not os.path.exists(_md_path):
                 continue
             _md_body = read(_md_path).split("\n---\n", 1)[-1]
             _have = {u for _, u in _link.findall(_seg[name])}
+            _anywhere = set(re.findall(r"https?://[^\s)\];,]+", _seg[name]))
             _plain = _link.sub(r"\1", _seg[name])
+            _bare = _plain.replace("`", "")
             for _anchor, _url in _link.findall(_md_body):
                 if _url in _have:
                     continue
-                if _anchor in _plain:
+                if _url in _anywhere:
+                    # The citation survives, in the Sources list rather than
+                    # inline. A rendition difference, and a true statement.
+                    _lf_in_sources += 1
+                    continue
+                if _anchor.replace("`", "") in _bare:
                     fail("llms_full_link_stripped",
                          "%s: llms-full.txt carries %r as plain text and has "
                          "dropped its URL %s" % (name, _anchor[:60], _url))
                 else:
                     _absent += 1
+        if _lf_in_sources:
+            notes.append("%d md links are carried by llms-full.txt in the "
+                         "segment's Sources list rather than inline; the "
+                         "citation survives, the markdown link does not"
+                         % _lf_in_sources)
         if _absent:
-            notes.append("%d md links could not be located in llms-full.txt "
-                         "because its prose paraphrases the anchor text; those "
-                         "are a rendition difference, not a stripped URL"
+            notes.append("%d md links appear in llms-full.txt neither as a URL "
+                         "anywhere in the segment nor as their anchor text in "
+                         "its prose; each one is a citation the rendition has "
+                         "lost and is worth opening by hand"
                          % _absent)
 
     # ----------------------------------- the renditions agree on the body prose
@@ -1899,6 +3185,24 @@ def main():
         # "cancelled" this table already documents, and "axe", which is not a
         # British form at all.
         "ageing": "aging",
+        # Added 2026-12-14 (QA pass). The first two entries here that are not
+        # British forms. A dictionary sweep of all 114 renditions - 322,468
+        # word tokens, the first time this corpus has been read against a
+        # dictionary rather than against this table - returned 383 unknown
+        # words, of which 381 are the trade vocabulary this site is written in
+        # (metafield, chargeback, stockout) or deliberate examples of a
+        # customer's typo (Jhonn, hotnail.com, asdfgh). Two were defects, both
+        # on how-to-catch-shopify-checkouts-with-no-shipping-rates-available
+        # and both in three renditions each: "interpretted" for "interpreted",
+        # inside a paraphrase of Shopify's carrier-timeout documentation, and
+        # "jewellery" in the site's own narration, against the AmE this table
+        # enforces everywhere else. They are here because this table is the
+        # only spelling instrument that runs on the device, where the daily
+        # pipeline runs: a dictionary sweep needs a dictionary, and that lives
+        # in the cloud container with the rendered harnesses. See
+        # _tools/spell-sweep.py and the accepted-vocabulary list beside it.
+        "jewellery": "jewelry",
+        "interpretted": "interpreted",
         # "analyse" is deliberately absent: the suffix pattern below
         # would read "analyses", the ordinary plural of "analysis", as a
         # British verb form. It fired on exactly that the first time the
@@ -3017,6 +4321,11 @@ def main():
                 continue
             listed = node.get("citation")
             if listed is None:
+                # Named exemption rather than a silent skip, 2026-12-05.
+                if name not in EXCEPTIONS["citation_exempt"]:
+                    fail("dispatch_without_citation",
+                         f"{name}: the BlogPosting cites nothing, so none of "
+                         f"the citation checks below read this page")
                 continue
             if isinstance(listed, dict):
                 listed = [listed]
@@ -3561,6 +4870,126 @@ def main():
                     f"{(mine[at] if at < len(mine) else '(nothing)')!r}",
                 )
 
+    # ---- added 2026-12-19: the two counts in llms.txt that nothing read.
+    #
+    # The 12-17 pass inventoried every channel this site publishes against
+    # this file's own source and left three for the next run: robots.txt's
+    # directives, the md twins' metadata keys and llms.txt's own line labels.
+    # The labels are these. Two of the three turned out to be clean: every
+    # one of the md twins' thirteen keys is read somewhere above (`Keywords`
+    # reads as unnamed only because this file spells it lowercase, which is
+    # the substring over-reporting the README warns about), and `Topics:`,
+    # `Full text:` and `Per-article Markdown:` carry no claim the tree can
+    # contradict. What the sweep found is two counts that the corpus has
+    # outgrown, in the file a model reads first, and that nothing reads.
+    #
+    # `Author archive with all 107, newest first.` against a priya-singh.html
+    # that states 118 in seven visible places and in its own
+    # ItemList.numberOfItems. Her archive gains a card every publishing day
+    # and the `## Authors` block was written once, which is the drift shape
+    # this file has recorded for READ NEXT (10-21), the tag cloud (10-25),
+    # the hero masthead (10-31) and 404.html's list (11-02): written at
+    # publication, never revisited.
+    #
+    # `Shopify is <Q7501150> on all 104 pages that name it.` against 129 that
+    # do. That sentence sits one line above the `Source citations:` paragraph
+    # the 12-05 pass templated for exactly this reason, and whose own
+    # `Shopify's Flow manual ... on all 50 pages that cite it` is current
+    # today because of it. The disease was diagnosed and cured in one
+    # paragraph and left standing in the one above it.
+    #
+    # Exact, because both are counts and the tree knows them, which is the
+    # 12-17 rule for the three claims in this same file. A count is read
+    # where it appears and is not required of every author:
+    # aanya-rao.html's archive holds one dispatch and her entry names no
+    # number, which is an absence rather than a contradiction, the 11-17
+    # precedent. The coverage note is what stops a later writer deleting a
+    # number to pass, which is the 12-05 counting rule.
+    _llms_claims = [0, 0]
+    if os.path.exists("llms.txt"):
+        _llms_text = read("llms.txt")
+
+        _entity_pages = 0
+        for _name in rendered:
+            _hit = False
+            for _node in nodes(docs[_name]):
+                if not isinstance(_node, dict):
+                    continue
+                for _prop in ("about", "mentions", "knowsAbout"):
+                    _value = _node.get(_prop)
+                    for _entry in (
+                        _value if isinstance(_value, list) else [_value]
+                    ):
+                        if (isinstance(_entry, dict)
+                                and _entry.get("@id") == SHOPIFY_WIKIDATA):
+                            _hit = True
+            if _hit:
+                _entity_pages += 1
+        _claim = re.search(
+            r"Shopify is %s on all (\d+) pages that name it"
+            % re.escape(SHOPIFY_WIKIDATA),
+            _llms_text,
+        )
+        if _claim is None:
+            fail(
+                "llms_entity_page_claim_missing",
+                "llms.txt: the 'Entity identifiers:' paragraph states no page "
+                f"count for Shopify; {_entity_pages} of the {len(rendered)} "
+                "rendered pages name it in an entity list",
+            )
+        else:
+            _llms_claims[0] += 1
+            if int(_claim.group(1)) != _entity_pages:
+                fail(
+                    "llms_entity_page_claim",
+                    f"llms.txt says Shopify is named on {_claim.group(1)} "
+                    f"pages; {_entity_pages} of the {len(rendered)} rendered "
+                    "pages name it in an about, mentions or knowsAbout list",
+                )
+
+        for _name in rendered:
+            _profile = [
+                _node for _node in nodes(docs[_name])
+                if isinstance(_node, dict)
+                and _node.get("@type") == "ProfilePage"
+                and _node.get("url") == expected_url(_name)
+            ]
+            if not _profile:
+                continue
+            _lists = [
+                _node for _node in nodes(docs[_name])
+                if isinstance(_node, dict) and _node.get("@type") == "ItemList"
+            ]
+            _claim = re.search(
+                r"\[[^\]]+\]\(%s\):[^\n]*?Author archive with all (\d+)"
+                % re.escape(expected_url(_name)),
+                _llms_text,
+            )
+            if _claim is None:
+                continue
+            if len(_lists) != 1:
+                fail(
+                    "llms_author_archive_claim",
+                    f"{_name}: a ProfilePage whose llms.txt entry claims a "
+                    f"count and which carries {len(_lists)} ItemList nodes, "
+                    "so which list the count describes cannot be read",
+                )
+                continue
+            _items = _lists[0].get("itemListElement") or []
+            _held = _lists[0].get("numberOfItems", len(_items))
+            _llms_claims[1] += 1
+            if int(_claim.group(1)) != _held:
+                fail(
+                    "llms_author_archive_claim",
+                    f"llms.txt says {_name} is an archive of all "
+                    f"{_claim.group(1)} dispatches; its own ItemList holds "
+                    f"{_held}",
+                )
+        notes.append(
+            "llms.txt corpus claims: %d Shopify page count and %d author "
+            "archive count read against the tree" % tuple(_llms_claims)
+        )
+
     # ------------------------------------- citation address and publisher
     # 2026-11-22. The 11-21 pass gave every citation an `@id` equal to its own
     # url, which makes the url the document's identity in this graph. All 253
@@ -3747,19 +5176,36 @@ def main():
     # is what proves the file on disk agrees with it.
     if os.path.exists("llms.txt"):
         note = read("llms.txt")
+        want = llms_source_note(page_citations)
         got = re.search(r"^Source citations: .*$", note, re.M)
         if not got:
             fail("llms_without_source_note", "llms.txt: no 'Source citations:' line")
-        elif got.group(0) != LLMS_SOURCE_NOTE:
+        elif got.group(0) != want:
             at = next((i for i, (a, b) in enumerate(
-                zip(got.group(0), LLMS_SOURCE_NOTE)) if a != b),
-                min(len(got.group(0)), len(LLMS_SOURCE_NOTE)))
+                zip(got.group(0), want)) if a != b),
+                min(len(got.group(0)), len(want)))
             fail(
                 "llms_source_note_mismatch",
-                "llms.txt: the Source citations paragraph differs from "
-                "LLMS_SOURCE_NOTE from character %d: %r against %r"
-                % (at, got.group(0)[at:at + 60], LLMS_SOURCE_NOTE[at:at + 60]),
+                "llms.txt: the Source citations paragraph differs from the "
+                "one the corpus says is true, from character %d: %r against "
+                "%r" % (at, got.group(0)[at:at + 70], want[at:at + 70]),
             )
+
+    # The canonical sweep is the one claim in that paragraph a run cannot
+    # re-derive, so the count it was taken at is recorded and compared with
+    # the corpus. A dispatch that ships a url nobody has fetched fires this
+    # rather than quietly widening the word "All". The remedy is to fetch the
+    # new urls through the browser pane or WebFetch, read each rel=canonical,
+    # correct any that answer with a different address, and then bump
+    # CITATION_SWEEP_URLS and CITATION_SWEEP_DATE together.
+    cited = citation_urls(page_citations)
+    if len(cited) != CITATION_SWEEP_URLS:
+        fail(
+            "citation_sweep_stale",
+            "the corpus cites %d distinct urls against the %d checked "
+            "against their own rel=canonical on %s"
+            % (len(cited), CITATION_SWEEP_URLS, CITATION_SWEEP_DATE),
+        )
 
     # The offline half of the canonical finding, and the check that would have
     # caught the inventory-states triple without a single fetch.
@@ -3837,6 +5283,15 @@ def main():
         page = read(name)
         block = re.search(r'<pre id="playbook"[^>]*>(.*?)</pre>', page, re.S)
         if not block:
+            # Named 2026-12-07, following the 12-05 precedent for the lead
+            # essay's three skips: an exemption that lives in a `continue`
+            # is indistinguishable from a defect nobody checked. Two of the
+            # 111 dispatches carry no playbook on purpose; any third one is
+            # a dispatch that lost its playbook block.
+            if name in posts and name not in EXCEPTIONS["playbook_exempt"]:
+                fail("dispatch_without_playbook",
+                     f"{name}: a dispatch with no <pre id=\"playbook\">, so "
+                     f"the step-text and step-count checks skip it")
             continue
         want = html_unescape(re.sub(r"<[^>]+>", "", block.group(1))).strip("\n")
         md_path = os.path.join("md", name[:-5] + ".md")
@@ -3880,7 +5335,7 @@ def main():
         if page is None:
             continue
         got = page.get("name")
-        if got and got.endswith(" | Dugong"):
+        if got and got.endswith(TITLE_SUFFIX):
             fail("node_name_with_site_suffix",
                  f"{name}: the {page['@type']} name is {got!r}, which is the "
                  f"browser-tab title; the suffix belongs to the tab and not "
@@ -4054,7 +5509,8 @@ def main():
                 _published[_name] = _node["datePublished"][:10]
     for _name in rendered:
         _page = read(_name)
-        for _m in re.finditer(r"([A-Z]{3} \d\d(?: \d{4})?) &rarr; ([A-Z]{3} \d\d \d{4})",
+        for _m in re.finditer(r"([A-Z]{3} \d\d(?: \d{4})?) " + glyph("\u2192") +
+                              r" ([A-Z]{3} \d\d \d{4})",
                               _page):
             _linked = [_u for _u in set(re.findall(r'href="([a-z0-9\-]+\.html)"', _page))
                        if _u in _published]
@@ -4103,6 +5559,12 @@ def main():
         _cols = [_p for _p in _part if isinstance(_p, dict)
                  and _p.get("@type") == "CollectionPage"]
         if not _cols:
+            # Named exemption rather than a silent skip, 2026-12-05.
+            if _name not in EXCEPTIONS["guide_membership_exempt"]:
+                fail("dispatch_without_guide",
+                     f"{_name}: isPartOf names no CollectionPage, so this "
+                     f"dispatch declares membership of no topic guide and the "
+                     f"breadcrumb-against-guide check does not read it")
             continue
         if len(_cols) > 1:
             fail("breadcrumb_guide_not_collection",
@@ -4152,6 +5614,13 @@ def main():
         for anchor, question, answer_id, answer in _FAQ_ITEM.findall(text):
             on_page[anchor] = (_flat(question), _flat(answer), answer_id)
         if not on_page:
+            # Named exemption rather than a silent skip, 2026-12-05. A page
+            # with FAQPage JSON-LD and no visible questions is the defect this
+            # check exists for, so the exemption only excuses having neither.
+            if name not in EXCEPTIONS["faq_exempt"]:
+                fail("faq_not_on_page",
+                     f"{name}: no visible .faq-item this check can read, so "
+                     f"its FAQ JSON-LD is compared against nothing")
             continue
         for block in re.findall(
                 r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', text, re.S):
@@ -4313,6 +5782,40 @@ def main():
             fail("curly_double_quote",
                  f"{name}: {hits} literal curly double quote(s) where the "
                  f"site writes straight ones: "
+                 f"{re.sub(chr(10), ' ', spot.group(0)) if spot else ''!r}")
+
+    # The 11-25 pass added curly_double_quote and read the double glyph only.
+    # The single glyph is the same defect and nothing had read it, which is
+    # how four apostrophes on two dispatches reached three renditions each
+    # on 2026-12-09: `&rsquo;` three times in Nº 159 and once in
+    # how-to-generate-shopify-product-descriptions-with-ai, each one carried
+    # into that dispatch's md twin and into llms-full.txt, so a plain-text
+    # reader was served the literal string `aren&rsquo;t` on one page and the
+    # literal U+2019 glyph on the other. The site writes 3,502 straight
+    # apostrophes inside words across 125 of its 126 rendered pages, so the
+    # majority is not in doubt. Both spellings are read, in both directions:
+    # the literal glyph anywhere, and the three entity forms anywhere,
+    # because an HTML entity in a .md, .txt or .xml rendition is not markup,
+    # it is four to eight characters of noise in the middle of a word. The
+    # deliberate curly string on this site is the brand tagline, which is
+    # written &ldquo;/&rdquo; and is a double quote, so the single glyph has
+    # no sanctioned use here at all.
+    for name in sorted(glob.glob("*.html")) + sorted(glob.glob("md/*.md")) + [
+            "llms.txt", "llms-full.txt", "feed.xml"]:
+        if not os.path.exists(name):
+            continue
+        body = read(name)
+        literal = len(re.findall(r"\u2018|\u2019", body))
+        entity = len(re.findall(r"&rsquo;|&lsquo;|&#8216;|&#8217;|&#x2018;|&#x2019;",
+                                body, re.I))
+        if literal or entity:
+            spot = re.search(
+                r".{0,45}(?:\u2018|\u2019|&rsquo;|&lsquo;|&#8216;|&#8217;"
+                r"|&#x2018;|&#x2019;).{0,45}", body, re.S | re.I)
+            fail("curly_apostrophe",
+                 f"{name}: {literal} literal curly single quote(s) and "
+                 f"{entity} entity form(s) where the site writes straight "
+                 f"apostrophes: "
                  f"{re.sub(chr(10), ' ', spot.group(0)) if spot else ''!r}")
 
     # A segment's `Section anchors:` header is its own table of contents, and
@@ -4634,7 +6137,10 @@ def main():
         # ---- the rest need a page node and a graph, which 404.html has not
         if name in EXCEPTIONS["noindex_allowed"]:
             continue
-        _graph = nodes(docs[name])
+        # list(), not the bare generator: `_post` below drains it, and the
+        # author-@id loop and the inLanguage set both read it afterwards. As a
+        # generator they read an exhausted iterator and silently saw nothing.
+        _graph = list(nodes(docs[name]))
         _post = [n for n in _graph
                  if n.get("@type") in ("BlogPosting", "Article")]
 
@@ -4891,8 +6397,8 @@ def main():
     # rendering identically; the numeric forms are read too so a later run
     # cannot reintroduce the blind spot in a third spelling.
     _YEAR_CLAIM = re.compile(
-        r"(?:©|&copy;|&#169;|&#x0*a9;)\s*"
-        r"(?:(\d{4})\s*[-–—]\s*)?(\d{4})", re.I)
+        glyph("\u00a9") + r"\s*"
+        r"(?:(\d{4})\s*[-\u2013\u2014]\s*)?(\d{4})")
     _year_targets = sorted(rendered) + sorted(stubs)
     for _extra in ("feed.xml",):
         if os.path.exists(_extra):
@@ -4911,7 +6417,11 @@ def main():
     # label and nothing on the site says what increments it.
     if "index.html" in rendered:
         _home = read("index.html")
-        _vol = re.findall(r"VOL\.\s*(\d+)\s*\S{0,4}?\s*(\d{4})", _home)
+        # `\S{0,4}?` read the literal separator and could not have read
+        # `&middot;`, which is eight characters: the label would have gone to
+        # "no parseable VOL. label" rather than being read. Widened 2026-12-05.
+        _vol = re.findall(r"VOL\.\s*(\d+)\s*(?:" + glyph("\u00b7") +
+                          r"|[-\u2013\u2014/])?\s*(\d{4})", _home)
         if not _vol:
             fail("masthead_year_stale", "index.html: no parseable VOL. label")
         else:
@@ -4922,6 +6432,309 @@ def main():
                          f"· {_year} and the year is {_this_year}; the "
                          f"label appears twice because the ticker duplicates "
                          f"its track")
+    # ------------------------------------------- publisher identity
+    # 2026-12-15. Two absences on the single canonical #organization
+    # definition, which lives on index.html; the other 127 pages carry
+    # deliberately partial restatements and that is the 11-19 rule.
+    #
+    # legalName: the node named the publisher "Dugong" while 127 of this
+    # site's own footers read "Dugong AI Inc." and so does dugong.live's. The
+    # one node an answer engine attributes a citation to carried a brand name
+    # and no legal entity, with the string sitting in the visible page the
+    # whole time. The second check ties the graph to the page, which is the
+    # house rule that a structured value is one the page already asserts, and
+    # is what stops a later run editing this to something no footer says.
+    #
+    # employee: both Person nodes have named #organization through worksFor
+    # since they were written - 116 restatements for #priya-singh and 3 for
+    # #aanya-rao - and the Organization named neither back. Adjacency in a
+    # @graph asserts no relationship, which this file has enforced for
+    # hasPart since 10-18, for the guides since 11-04, for the part nodes
+    # since 11-18 and for the Blog since 12-14. A crawler could reach the
+    # publisher from any of 119 author references and could not get from the
+    # publisher to one author.
+    # The canonical definition is the one carrying knowsAbout. Measured on
+    # 2026-12-15 across all 128 pages: 463 bare @id references, 126 partial
+    # restatements holding exactly (logo, name, url), and one node holding
+    # (description, knowsAbout, logo, name, sameAs, url), on index.html. The
+    # first version of this check keyed on `logo` and read the LAST of the
+    # 127 nodes that carry one, which is a partial restatement, and so
+    # reported the defect it had just fixed - the 12-08 lesson that a count
+    # taken after the wrong discriminator is a subset, not coverage.
+    ORG_LEGAL_NAME = "Dugong AI Inc."
+    _org_id = BASE + "#organization"
+    _org_canon = []
+    _persons_defined, _worksfor = set(), {}
+    for _name in sorted(rendered):
+        _stack = list(nodes(docs[_name]))
+        while _stack:
+            _o = _stack.pop()
+            if isinstance(_o, dict):
+                if _o.get("@id") == _org_id and "knowsAbout" in _o:
+                    _org_canon.append((_name, _o))
+                if _o.get("@type") == "Person" and "@id" in _o:
+                    # A dict holding nothing but an @id is a reference, not a
+                    # definition; counting it would let a reference vouch for
+                    # itself, which is the 11-04 ListItem lesson.
+                    if len(_o) > 2:
+                        _persons_defined.add(_o["@id"])
+                    _w = _o.get("worksFor")
+                    if isinstance(_w, dict) and _w.get("@id") == _org_id:
+                        _worksfor.setdefault(_o["@id"], _name)
+                _stack.extend(list(_o.values()))
+            elif isinstance(_o, list):
+                _stack.extend(list(_o))
+
+    if len(_org_canon) != 1:
+        # Unparseable rather than absent is still a failure, which is the
+        # 12-07 rule: a check that reports nothing because it found nothing
+        # to read is the same as no check at all.
+        fail("organization_without_legalname",
+             "expected exactly 1 canonical %s definition (the one carrying "
+             "knowsAbout) across the %d rendered pages and found %d, so the "
+             "publisher identity was NOT checked"
+             % (_org_id, len(rendered), len(_org_canon)))
+    else:
+        _org_page, _org = _org_canon[0]
+        _legal = _org.get("legalName")
+        if not _legal:
+            fail("organization_without_legalname",
+                 "%s: %s carries no legalName, while the footer says %r on "
+                 "the pages that have one" % (_org_page, _org_id,
+                                              ORG_LEGAL_NAME))
+        elif _legal != ORG_LEGAL_NAME:
+            fail("organization_without_legalname",
+                 "%s: %s says legalName %r against %r in the footer"
+                 % (_org_page, _org_id, _legal, ORG_LEGAL_NAME))
+        else:
+            # The string has to be one a reader is shown, not only one the
+            # graph asserts, so this reads visible_text and not the raw file.
+            # The first version read the raw file and could not fail: the
+            # JSON-LD block it was checking is itself in those bytes, so the
+            # graph vouched for its own visibility. Planted by stripping the
+            # footer string from all 127 pages and watching nothing fire,
+            # which is the 11-04 self-vouching lesson in a new place.
+            #
+            # The boundary matters as much as the source. folded() drops the
+            # period, so a plain substring test for "dugong ai inc" also
+            # matches "Dugong AI Incorporated". The bound is written as a
+            # pair of lookarounds over the only characters folded() can emit
+            # rather than as a word-boundary escape, because the first
+            # version of this writer put a literal backspace byte in the
+            # pattern: the escape did not survive being written through a
+            # generator, the check then matched nothing, and it fired on a
+            # clean tree. A pattern with no backslash in it cannot do that.
+            # 404.html carries no footer and is exempt by the count being
+            # over pages that say it rather than over all of them.
+            _legal_pat = re.compile(
+                "(?<![a-z0-9])" + re.escape(folded(ORG_LEGAL_NAME))
+                + "(?![a-z0-9])")
+            _seen_in_page = sum(
+                1 for _n in sorted(rendered)
+                if _legal_pat.search(visible_text(read(_n))))
+            if _seen_in_page == 0:
+                fail("organization_legalname_not_visible",
+                     "%s declares legalName %r and not one of the %d "
+                     "rendered pages says it anywhere a reader can see"
+                     % (_org_id, ORG_LEGAL_NAME, len(rendered)))
+            else:
+                notes.append(
+                    "publisher identity: %s carries legalName %r, visible on "
+                    "%d of %d rendered pages"
+                    % (_org_id, ORG_LEGAL_NAME, _seen_in_page, len(rendered)))
+
+        _employee = _org.get("employee")
+        _employee = _employee if isinstance(_employee, list) else (
+            [_employee] if isinstance(_employee, dict) else [])
+        _employee_ids = {e.get("@id") for e in _employee
+                         if isinstance(e, dict) and e.get("@id")}
+        for _pid, _where in sorted(_worksfor.items()):
+            if _pid not in _employee_ids:
+                fail("worksfor_not_reciprocated",
+                     "%s says it worksFor %s (on %s among others) and %s "
+                     "does not name it in employee"
+                     % (_pid, _org_id, _where, _org_id))
+        for _eid in sorted(_employee_ids):
+            if _eid not in _persons_defined:
+                fail("organization_employee_unresolved",
+                     "%s: employee names %s, which no page on this site "
+                     "defines as a Person" % (_org_page, _eid))
+
+    # ------------------------------------------ page node, publisher + about
+    # 2026-12-16. Measured by dumping each page's own canonical page node
+    # rather than counting node instances, which is the 12-15 rule: the first
+    # measurement keyed on @type, read the restatements, and reported 115 of
+    # 116, because WebPage is restated on every page that references one.
+    #
+    # Against each page's own node, the one whose url is the page's own
+    # canonical url: all 9 CollectionPage and both ProfilePage nodes have
+    # carried publisher and description since they were written, and not one
+    # of the 116 dispatch WebPage nodes carried either. The 11-16 pass gave
+    # the dispatches this node and set url, name, inLanguage, isPartOf,
+    # primaryImageOfPage, mainEntity, breadcrumb and both dates; nothing has
+    # read it since against the convention its own siblings keep. A property
+    # 11 of 11 siblings carry is a convention, and a convention nothing reads
+    # is the drift this file exists to catch, which is the 11-19 headline
+    # rule in the node type that has the most siblings.
+    #
+    # This is the node mainEntityOfPage points at, so it is what a consumer
+    # resolving "what page is this" lands on, and on 116 of 127 it declared
+    # the page type and its dates and said nothing about who published it or
+    # what it is about.
+    #
+    # Neither value is new. description is the page's own meta description
+    # verbatim, which is what the 11 siblings carry and is already this
+    # page's og:description and twitter:description; it is deliberately NOT
+    # BlogPosting.description, which on a dispatch is the article's opening
+    # paragraph and a different string. publisher is a bare @id reference,
+    # the 12-14 and 12-15 precedent, because every one of these pages already
+    # defines #organization in the same graph through BlogPosting.publisher
+    # and a restatement is one more thing that can drift.
+    _PAGE_NODE_TYPES = ("WebPage", "CollectionPage", "ProfilePage")
+    _orgs_defined = set()
+    _own_page_nodes = {}
+    for _name in sorted(rendered):
+        _want = expected_url(_name)
+        for _o in nodes(docs[_name]):
+            _t = _o.get("@type")
+            # A dict holding nothing but @type and @id is a reference, not a
+            # definition; counting one would let a reference vouch for
+            # itself, which is the 11-04 ListItem lesson. The writer for this
+            # edit learned the same thing the hard way: its first version
+            # keyed the node span on the @id alone, matched this page node
+            # AND the mainEntityOfPage reference to it, and so found nothing
+            # to edit on all 116 pages.
+            if _t == "Organization" and _o.get("@id") and len(_o) > 2:
+                _orgs_defined.add(_o["@id"])
+            if _t in _PAGE_NODE_TYPES and _o.get("url") == _want and len(_o) > 2:
+                _own_page_nodes[_name] = _o
+
+    if len(_own_page_nodes) == 0:
+        # Unparseable rather than absent is still a failure, the 12-07 rule.
+        fail("pagenode_without_publisher",
+             "found no page node of any of %s whose url is its own page, "
+             "across the %d rendered pages, so the page nodes were NOT "
+             "checked" % (", ".join(_PAGE_NODE_TYPES), len(rendered)))
+    _pagenode_seen = 0
+    for _name in sorted(_own_page_nodes):
+        _o = _own_page_nodes[_name]
+        _pagenode_seen += 1
+        _pub = _o.get("publisher")
+        if not _pub:
+            fail("pagenode_without_publisher",
+                 "%s: %s carries no publisher, while all %d CollectionPage "
+                 "and ProfilePage nodes on this site carry one"
+                 % (_name, _o.get("@id"), 11))
+        else:
+            _pid = _pub.get("@id") if isinstance(_pub, dict) else None
+            if not _pid:
+                fail("pagenode_publisher_unresolved",
+                     "%s: %s names a publisher that is not a node with an "
+                     "@id: %r" % (_name, _o.get("@id"), _pub))
+            elif _pid not in _orgs_defined:
+                fail("pagenode_publisher_unresolved",
+                     "%s: %s names publisher %s, which no page on this site "
+                     "defines as an Organization" % (_name, _o.get("@id"),
+                                                     _pid))
+        _desc = _o.get("description")
+        _meta = re.search(r'<meta name="description" content="([^"]*)"',
+                          read(_name))
+        if not _desc:
+            fail("pagenode_without_description",
+                 "%s: %s carries no description, while all %d CollectionPage "
+                 "and ProfilePage nodes on this site carry one and it is "
+                 "their own meta description" % (_name, _o.get("@id"), 11))
+        elif _meta and _desc != _meta.group(1):
+            # The house rule is that a structured value is one the page
+            # already asserts. This is what stops a later run writing a
+            # description into the graph that the page itself does not say,
+            # which is the 10-18 defect shape.
+            fail("pagenode_description_not_page_desc",
+                 "%s: %s says description %r against the page's own meta "
+                 "description %r" % (_name, _o.get("@id"), _desc[:60],
+                                     _meta.group(1)[:60]))
+    if _pagenode_seen:
+        notes.append(
+            "page nodes: %d of %d rendered pages define their own page node, "
+            "every one carrying a publisher and its own meta description"
+            % (_pagenode_seen, len(rendered)))
+
+    # ----------------------------------------------- md twin lead summary
+    # 2026-12-16. See 05-add-md-lead-check.py's docstring for the measurement.
+    # The md twin's lead blockquote is its only one-line summary and the dek
+    # is nowhere else in the file, so on the 86 twins whose lead is the meta
+    # description the page's visible subtitle is absent from the rendition
+    # entirely, while llms-full.txt opens 113 of 116 segments with it.
+    # Which of the two the lead should be is editorial and is in the report;
+    # what is held here is that it is one of them, which is true whatever
+    # that call turns out to be - the 11-29 keywords precedent.
+    _lead_kinds = {"meta": 0, "dek": 0}
+    _lead_read = 0
+    for _name in sorted(posts):
+        _md = os.path.join("md", _name[:-5] + ".md")
+        if not os.path.exists(_md):
+            continue
+        _body = read(_md)
+        _text = read(_name)
+        # The lead is the first blockquote AND it has to come before the
+        # metadata list: the READING callout later in the file is also a
+        # blockquote, so taking the first is not enough on its own. A twin
+        # that had lost its lead would otherwise hand this check the callout
+        # and pass, which is the 12-07 unparseable lesson.
+        _m = re.search("^> (.+)$", _body, re.M)
+        _canon = _body.find("\n- Canonical:")
+        if _m is None or (_canon != -1 and _m.start() > _canon):
+            fail("md_lead_unparseable",
+                 "%s: no lead blockquote before the metadata list, so its "
+                 "one-line summary was NOT checked" % _md)
+            continue
+        _lead_read += 1
+        _lead = _m.group(1).strip()
+        _meta = re.search('<meta name="description" content="([^"]*)"', _text)
+        _meta = _meta.group(1).strip() if _meta else None
+        _dk = re.search('class="article-dek"[^>]*>(.*?)</p>', _text, re.S)
+        _dek = re.sub(r"\s+", " ", re.sub("<[^>]+>", "", _dk.group(1))).strip() \
+            if _dk else None
+        if _meta is not None and _lead == _meta:
+            _lead_kinds["meta"] += 1
+        elif _dek is not None and _lead == _dek:
+            _lead_kinds["dek"] += 1
+        else:
+            fail("md_lead_not_on_page",
+                 "%s: the lead summary is neither this page's meta "
+                 "description nor its visible dek, so it is a sentence the "
+                 "page never says: %r" % (_md, _lead[:90]))
+    if _lead_read:
+        notes.append(
+            "md twin lead summaries: %d read, %d carry the page's meta "
+            "description and %d its visible dek; llms-full.txt opens its "
+            "segments with the dek, so the two renditions disagree on the "
+            "%d where the twin carries the meta description (editorial, see "
+            "the 12-16 report)"
+            % (_lead_read, _lead_kinds["meta"], _lead_kinds["dek"],
+               _lead_kinds["meta"]))
+
+    # Coverage, counted rather than inferred. The 12-05 lesson is that a
+    # widened check that reads everything and a check that still reads nothing
+    # print the same line, so the two checks repaired on 12-07 say how many
+    # pages they actually read.
+    if _readnext_seen[1] < _readnext_seen[0] and _readnext_seen[1] == 0:
+        fail("readnext_section_unparseable",
+             "the READ NEXT check parsed 0 of %d candidate pages"
+             % _readnext_seen[0])
+    if _md_seen[0] != len(posts):
+        fail("markdown_alternate_coverage",
+             "the Markdown alternate check read %d of %d dispatches"
+             % (_md_seen[0], len(posts)))
+    if _shortans_seen[1] == 0:
+        fail("short_answer_heading_unparseable",
+             "the short-answer check parsed 0 of %d pages"
+             % _shortans_seen[0])
+
+    # Added 2026-12-08: the tree these invariants certified may not be the
+    # tree a reader is served. See publish_state's docstring.
+    publish_state()
+
     # --------------------------------------------------------------- report
     print(f"seo-check: {len(rendered)} rendered pages, {len(stubs)} redirect stubs, "
           f"{len(posts)} dispatches, {len(locs)} sitemap URLs, {len(items)} feed items")

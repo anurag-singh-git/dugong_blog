@@ -145,7 +145,7 @@ Then check two settings. Confirm store credit is switched on under Settings and 
 
 Last, write the policy as one sentence and put it where returns get handled. Our fault means cash, a change of mind means credit plus 15 percent, expiring in twelve months. Run it by hand for a fortnight. By the end you will know what share of customers take the credit, which is the number everything else in this playbook is built on.
 
-> **◆ READING** Two companion pieces if this one landed: [the sale that starts the day after they buy](https://blog.dugong.live/how-to-handle-price-adjustment-requests-on-shopify.html), on the other refund you still compute by hand, and [serial returners](https://blog.dugong.live/how-to-spot-serial-returners-on-shopify.html), on the customer you should think twice about refunding at all.
+> **◆ READING** Three companion pieces if this one landed: [the sale that starts the day after they buy](https://blog.dugong.live/how-to-handle-price-adjustment-requests-on-shopify.html), on the other refund you still compute by hand, [serial returners](https://blog.dugong.live/how-to-spot-serial-returners-on-shopify.html), on the customer you should think twice about refunding at all, and [the refund that never arrives](https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html), on the money you have already sent and nobody can find.
 
 If you have a version of this story, the month your refunds outran your margin, the credit policy three people read three ways, the balances that nobody ever spent, the inbox is open: `field-notes@dugong.live`. We are collecting case studies for the next issue.
 

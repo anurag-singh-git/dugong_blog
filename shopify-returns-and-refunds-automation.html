@@ -55,7 +55,13 @@
         "@type": "Blog",
         "@id": "https://blog.dugong.live/#blog",
         "name": "Dugong Field Notes",
-        "url": "https://blog.dugong.live/"
+        "url": "https://blog.dugong.live/",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://blog.dugong.live/#website",
+          "name": "Dugong Field Notes",
+          "url": "https://blog.dugong.live/"
+        }
       },
       "publisher": {
         "@type": "Organization",
@@ -113,7 +119,7 @@
         }
       ],
       "inLanguage": "en",
-      "dateModified": "2026-11-25",
+      "dateModified": "2026-12-19",
       "mainEntity": {
         "@id": "https://blog.dugong.live/shopify-returns-and-refunds-automation.html#list"
       },
@@ -144,12 +150,30 @@
       "@id": "https://blog.dugong.live/shopify-returns-and-refunds-automation.html#list",
       "name": "Shopify returns and refunds automation",
       "description": "Playbooks for the reverse side of the order: refunds paid in cash that could be credit, return abuse scoring, exchanges, restocking and delivery claims.",
-      "numberOfItems": 8,
+      "numberOfItems": 10,
       "itemListOrder": "https://schema.org/ItemListOrderDescending",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
+          "url": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html",
+          "name": "How to catch Shopify refunds that never reach the customer",
+          "item": {
+            "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#article"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "url": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html",
+          "name": "How to stop staff refunding Shopify orders without approval",
+          "item": {
+            "@id": "https://blog.dugong.live/how-to-stop-staff-refunding-shopify-orders-without-approval.html#article"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
           "url": "https://blog.dugong.live/how-to-refund-to-store-credit-on-shopify-instead-of-cash.html",
           "name": "How to refund to store credit on Shopify instead of cash",
           "item": {
@@ -158,7 +182,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 2,
+          "position": 4,
           "url": "https://blog.dugong.live/how-to-spot-serial-returners-on-shopify.html",
           "name": "How to spot serial returners on Shopify before you refund them again",
           "item": {
@@ -167,7 +191,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 3,
+          "position": 5,
           "url": "https://blog.dugong.live/how-to-handle-wrong-item-shipped-claims-on-shopify.html",
           "name": "How to handle wrong item shipped claims on Shopify",
           "item": {
@@ -176,7 +200,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 6,
           "url": "https://blog.dugong.live/how-to-handle-shopify-returns-the-customer-never-sends-back.html",
           "name": "How to handle Shopify returns when the customer never sends the item back",
           "item": {
@@ -185,7 +209,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 5,
+          "position": 7,
           "url": "https://blog.dugong.live/how-to-handle-price-adjustment-requests-on-shopify.html",
           "name": "How to handle price adjustment requests on Shopify when your sale drops the day after they buy",
           "item": {
@@ -194,7 +218,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 6,
+          "position": 8,
           "url": "https://blog.dugong.live/how-to-automatically-restock-returns-on-shopify.html",
           "name": "How to automatically restock returns on Shopify",
           "item": {
@@ -203,7 +227,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 7,
+          "position": 9,
           "url": "https://blog.dugong.live/how-to-handle-delivered-but-not-received-claims-on-shopify.html",
           "name": "How to handle delivered but not received claims on Shopify",
           "item": {
@@ -212,7 +236,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 8,
+          "position": 10,
           "url": "https://blog.dugong.live/how-to-automate-returns-and-exchanges-on-shopify.html",
           "name": "How to automate returns and exchanges on Shopify",
           "item": {
@@ -238,15 +262,19 @@
   --surface-2:    #fbfbf7;
   --border:       rgba(15,15,12,.10);
   --border-strong:rgba(15,15,12,.18);
+  --border-control:#85857f;   /* QA 2026-12-05: a form control's own boundary, 3.71:1 on --surface. --border-strong is 1.49:1 and is for decoration. */
 
   --text:         #11110e;
   --text-dim:     #56564e;
-  --text-faint:   #71716a;
+  --text-faint:   #64645d;
 
   --lime:         #c6fe1e;
   --lime-deep:    #4f7000;
   --lime-line:    rgba(168,224,0,.55);
   --lime-tint:    rgba(198,254,30,.22);
+  --tag-lime:     #455f00;   /* 12px label on the .22-alpha lime pill, over any surface */
+  --tag-green:    #095c35;   /* 12px label on the .12-alpha green pill, over any surface */
+  --tag-pink:     #93156b;   /* 12px label on the .10-alpha pink pill, over any surface */
   --green:        #0b6f41;
   --pink:         #ae1b81;
 
@@ -475,11 +503,11 @@ em { font-style: italic; }
   font-family: var(--display); font-weight: 700;
   padding: 0.28rem 0.65rem; border-radius: 100px;
   font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase;
-  background: var(--lime-tint); color: var(--lime-deep); border: 1px solid var(--lime-line);
+  background: var(--lime-tint); color: var(--tag-lime); border: 1px solid var(--lime-line);
 }
-.tag-research   { background: var(--lime-tint); color: var(--lime-deep); border-color: var(--lime-line); }
-.tag-essay      { background: rgba(10,143,84,.12); color: var(--green); border-color: rgba(10,143,84,.30); }
-.tag-postmortem { background: rgba(198,31,147,.10); color: var(--pink); border-color: rgba(198,31,147,.30); }
+.tag-research   { background: var(--lime-tint); color: var(--tag-lime); border-color: var(--lime-line); }
+.tag-essay      { background: rgba(10,143,84,.12); color: var(--tag-green); border-color: rgba(10,143,84,.30); }
+.tag-postmortem { background: rgba(198,31,147,.10); color: var(--tag-pink); border-color: rgba(198,31,147,.30); }
 .tag-tactics    { background: #11110e; color: #fff; border-color: #11110e; }
 .tag-interview  { background: var(--surface); color: var(--text-dim); border-color: var(--border-strong); }
 .post-read { color: var(--text-faint); text-transform: uppercase; }
@@ -561,7 +589,7 @@ a.card:hover .card-title, .card[data-nav]:hover .card-title { color: var(--lime-
 .signup-form { display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 1; }
 .signup-label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 0.75rem; }
 .signup-row { display: flex; gap: 0.5rem; margin-bottom: 0.85rem; }
-.signup-row input { flex: 1; min-width: 0; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text); padding: 0.9rem 1rem; font-family: var(--body); font-size: 0.95rem; border-radius: 10px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+.signup-row input { flex: 1; min-width: 0; background: var(--surface); border: 1px solid var(--border-control); color: var(--text); padding: 0.9rem 1rem; font-family: var(--body); font-size: 0.95rem; border-radius: 10px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
 .signup-row input:focus { border-color: var(--lime-deep); box-shadow: 0 0 0 3px var(--lime-tint); }
 .signup-row input::placeholder { color: var(--text-faint); }
 .signup-row button { font-family: var(--display); font-weight: 700; background: #11110e; color: #fff; border: none; padding: 0.9rem 1.4rem; font-size: 0.9rem; border-radius: 10px; cursor: pointer; white-space: nowrap; transition: transform .15s ease, box-shadow .2s; }
@@ -896,8 +924,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 
   <div class="article-meta">
 <span class="tag tag-research">topic guide</span>
-<span style="color: var(--cream-dim);">8 DISPATCHES</span>
-<span class="meta-pair"><span style="color: rgba(15,15,12,.45);" aria-hidden="true">&middot;</span><span style="color: var(--cream-dim);">JUN 09 &rarr; NOV 25 2026</span></span>
+<span style="color: var(--cream-dim);">10 DISPATCHES</span>
+<span class="meta-pair"><span style="color: rgba(15,15,12,.45);" aria-hidden="true">&middot;</span><span style="color: var(--cream-dim);">JUN 09 &rarr; DEC 19 2026</span></span>
 </div>
 
   <h1 class="article-title">Shopify returns and refunds automation</h1>
@@ -918,10 +946,38 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 
 <section class="related" aria-labelledby="h-dispatches-in-this-guide">
   <div class="section-head">
-    <h2 class="section-eyebrow" id="h-dispatches-in-this-guide">&#9670; 8 DISPATCHES IN THIS GUIDE</h2>
+    <h2 class="section-eyebrow" id="h-dispatches-in-this-guide">&#9670; 10 DISPATCHES IN THIS GUIDE</h2>
     <span class="section-rule"></span>
   </div>
   <div class="related-grid hub-grid">
+<a href="how-to-catch-shopify-refunds-that-never-reach-the-customer.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">11&nbsp;min</span>
+        </div>
+        <h3 class="card-title">How to catch Shopify refunds that never reach the customer</h3>
+        <p class="card-dek">Shopify marks a refund done the second you click it. Whether the money moved is a separate question nobody watches. The AI playbook that follows it until it lands.</p>
+        <div class="card-foot">
+          <span class="card-date">DEC 19</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+<a href="how-to-stop-staff-refunding-shopify-orders-without-approval.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">10&nbsp;min</span>
+        </div>
+        <h3 class="card-title">How to stop staff refunding Shopify orders without approval</h3>
+        <p class="card-dek">Shopify's refund permission is on or off. No amount cap, no approval step, no export. The AI playbook that moves the refund button behind a policy.</p>
+        <div class="card-foot">
+          <span class="card-date">DEC 6</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
 <a href="how-to-refund-to-store-credit-on-shopify-instead-of-cash.html" class="card">
       <div class="card-body">
         <div class="post-meta">

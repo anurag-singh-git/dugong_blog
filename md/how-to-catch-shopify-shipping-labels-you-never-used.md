@@ -1,6 +1,6 @@
 # How to catch Shopify shipping labels you paid for and never used
 
-> You cancelled the order and refunded the customer, and the label you bought that morning is still paid for. The AI playbook that finds every unused Shopify label before the 30 day void window shuts.
+> You cancelled the order and refunded the customer, and the label is still paid for. The AI playbook that voids every unused Shopify label before day 30.
 
 - Canonical: https://blog.dugong.live/how-to-catch-shopify-shipping-labels-you-never-used.html
 - Author: Priya Singh (https://blog.dugong.live/priya-singh.html)

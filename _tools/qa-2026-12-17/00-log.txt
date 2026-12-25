@@ -1,0 +1,41 @@
+qa-2026-12-17
+fired 10:46 UTC, 13 min into the Geo pass. seo-2026-12-17 held the lock
+(start 10:33, heartbeating). Waited; lock taken 10:57 after it wrote
+status=released at 10:57:09. Protocol held, no takeover.
+html-only hash 3437687c unchanged 10:57 -> exit, so every rendered
+measurement is valid for the tree as served.
+
+sweep plain  : 130 pages 780 renders 780 freezeAsserts axeV=0 axeIncomplete=247
+               layout=0 tiny=0 targets=328(all bare inline links, 0 real)
+               pageerr=0 console=780 (all ERR_FAILED = harness blocking
+               Google Fonts on 130/130; not a site defect)
+sweep spacing: 780 renders, layout=0 tiny=0 (WCAG 1.4.12 stress)
+contrast     : 260 page-widths 123856 elements 122535 measured 1321 unmeasured
+               below=0 lowest=4.67
+               unmeasured opened, not assumed: containers (HTML/BODY/DIV.view/
+               DIV.ticker) whose text lives in descendants, no glyph of their own
+contrast plant: FIRED at 1.28, 262 planted below floor. Harness verified live.
+spell        : 344822 tokens 117 renditions, 0 unknown (vs spell-accepted-2026-12-17)
+html-validate 11.29.0: 212 files, 0 structural errors, 0 WCAG markup errors.
+               6381 lint-preference messages across 6 rules.
+links        : 12350 anchors, 0 broken internal (own checker; two initial hits
+               were checker bugs, root-path resolution and an unstaged file)
+anchors      : 1092 advertised Section anchors across 117 md twins, 0 broken
+meta         : 130 pages, 0 missing/duplicate title, description or H1,
+               0 heading-level skips, 0 empty headings
+FAQ          : 619 questions on 116 pages, visible text == FAQPage jsonld,
+               0 anchor mismatches (5 initial hits were a decoder missing &#x27;)
+readability  : median FRE 60.3, FK grade 10.1, avg sentence 21.0 words,
+               0 dispatches below FRE 45
+numbering    : 117 dispatch numbers, contiguous 47..163, 0 gaps, 0 duplicates
+style        : 0 em dashes, 0 en dashes, 0 double hyphens sitewide
+images       : 0 <img>; 258 <svg>, 258 aria-hidden
+seo-check    : PASS arrival 10:58, PASS after fix, PASS exit
+visual       : index, dispatch 163, shipping hub, 404 at 375 and 1280, dSF 2
+
+DEFECT FOUND AND FIXED: llms.txt and llms-full.txt carried five stale
+self-describing numbers (108/117 dispatches, 1.7/2.68 MB, 10-25/7.7-36 KB,
+565/619 questions, 107/116 dispatches). Three prose lines corrected across
+two files. New invariant rendition_self_description added to seo-check.py,
+planted and watched firing on all five shapes. No HTML or md was touched;
+html-only hash identical before and after.

@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Catch Shopify refunds that never arrive | Dugong</title>
+<meta name="description" content="Shopify marks a refund done the second you click it. Whether the money moved is a separate question nobody watches. The AI playbook that follows it until it lands." />
+<link rel="canonical" href="https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html" />
+<meta name="author" content="Priya Singh" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta name="keywords" content="shopify refund pending, shopify refund failed, shopify refund not received, how long does a shopify refund take, shopify refund arn, shopify refund status, where is my refund shopify, shopify payments refund, shopify refund notification, shopify refund automation, Dugong" />
+<meta name="theme-color" content="#c6fe1e" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="alternate" type="application/rss+xml" title="Dugong Field Notes RSS" href="/feed.xml" />
+<link rel="alternate" type="text/markdown" href="/md/how-to-catch-shopify-refunds-that-never-reach-the-customer.md" title="Markdown version for answer engines" />
+<meta property="article:published_time" content="2026-12-19" />
+<meta property="article:modified_time" content="2026-12-19" />
+<meta property="article:author" content="Priya Singh" />
+<meta property="article:section" content="Research" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Dugong Field Notes" />
+<meta property="og:title" content="How to catch Shopify refunds that never reach the customer" />
+<meta property="og:description" content="Shopify marks a refund done the second you click it. Whether the money moved is a separate question nobody watches. The AI playbook that follows it until it lands." />
+<meta property="og:url" content="https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html" />
+<meta property="og:image" content="https://blog.dugong.live/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Dugong Field Notes" />
+<meta property="og:locale" content="en_US" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How to catch Shopify refunds that never reach the customer" />
+<meta name="twitter:description" content="Shopify marks a refund done the second you click it. Whether the money moved is a separate question nobody watches. The AI playbook that follows it until it lands." />
+<meta name="twitter:image" content="https://blog.dugong.live/og-image.png" />
+<meta name="twitter:image:alt" content="Dugong Field Notes" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#webpage",
+      "url": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html",
+      "name": "How to catch Shopify refunds that never reach the customer",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://blog.dugong.live/#website",
+        "name": "Dugong Field Notes",
+        "url": "https://blog.dugong.live/"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#primaryimage"
+      },
+      "mainEntity": {
+        "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#article"
+      },
+      "description": "Shopify marks a refund done the second you click it. Whether the money moved is a separate question nobody watches. The AI playbook that follows it until it lands.",
+      "publisher": {
+        "@id": "https://blog.dugong.live/#organization"
+      },
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "breadcrumb": {
+        "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#article",
+      "isPartOf": [
+        {
+          "@type": "Blog",
+          "@id": "https://blog.dugong.live/#blog",
+          "name": "Dugong Field Notes",
+          "url": "https://blog.dugong.live/",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://blog.dugong.live/#website",
+            "name": "Dugong Field Notes",
+            "url": "https://blog.dugong.live/"
+          }
+        },
+        {
+          "@type": "CollectionPage",
+          "@id": "https://blog.dugong.live/shopify-returns-and-refunds-automation.html#collection",
+          "name": "Shopify returns and refunds automation",
+          "url": "https://blog.dugong.live/shopify-returns-and-refunds-automation.html"
+        }
+      ],
+      "mainEntityOfPage": {
+        "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#webpage"
+      },
+      "url": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html",
+      "headline": "How to catch Shopify refunds that never reach the customer",
+      "abstract": "A Shopify refund has two lives. The one you can see is the refund record, created the moment you click Refund, which puts a line on the order and sends the customer a notification. The one that decides whether anybody gets their money is the payment transaction underneath it, and that transaction carries its own status: SUCCESS, PENDING, FAILURE, ERROR, AWAITING_RESPONSE or UNKNOWN. Shopify Payments marks a refund pending for up to two business days while it is processed back to the customer, and the customer's bank can take up to ten business days after that to post it.",
+      "description": "Shopify marks a refund done the second you click it. Whether the money moved is a separate question nobody watches. The AI playbook that follows it until it lands.",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "articleSection": "Research",
+      "keywords": "shopify refund pending, shopify refund failed, shopify refund not received, how long does a shopify refund take, shopify refund arn, shopify refund status, where is my refund shopify, shopify payments refund, shopify refund notification, shopify refund automation",
+      "wordCount": 3212,
+      "timeRequired": "PT11M",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "image": {
+        "@type": "ImageObject",
+        "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#primaryimage",
+        "url": "https://blog.dugong.live/og-image.png",
+        "width": 1200,
+        "height": 630
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "@id": "https://www.wikidata.org/wiki/Q7501150",
+          "name": "Shopify",
+          "sameAs": [
+            "https://en.wikipedia.org/wiki/Shopify",
+            "https://www.wikidata.org/wiki/Q7501150"
+          ]
+        },
+        {
+          "@type": "Thing",
+          "@id": "https://www.wikidata.org/wiki/Q166778",
+          "name": "Product return",
+          "sameAs": [
+            "https://en.wikipedia.org/wiki/Product_return",
+            "https://www.wikidata.org/wiki/Q166778"
+          ]
+        },
+        {
+          "@type": "Thing",
+          "@id": "https://www.wikidata.org/wiki/Q12738586",
+          "name": "Payment processor",
+          "sameAs": [
+            "https://en.wikipedia.org/wiki/Payment_processor",
+            "https://www.wikidata.org/wiki/Q12738586"
+          ]
+        },
+        {
+          "@type": "Thing",
+          "@id": "https://www.wikidata.org/wiki/Q1060653",
+          "name": "Customer service",
+          "sameAs": [
+            "https://en.wikipedia.org/wiki/Customer_service",
+            "https://www.wikidata.org/wiki/Q1060653"
+          ]
+        },
+        {
+          "@type": "Thing",
+          "@id": "https://www.wikidata.org/wiki/Q3307525",
+          "name": "Chargeback",
+          "sameAs": [
+            "https://en.wikipedia.org/wiki/Chargeback",
+            "https://www.wikidata.org/wiki/Q3307525"
+          ]
+        }
+      ],
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          ".article-title",
+          ".short-answer",
+          ".faq"
+        ]
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://blog.dugong.live/#priya-singh",
+        "name": "Priya Singh",
+        "url": "https://blog.dugong.live/priya-singh.html",
+        "jobTitle": "Commerce Research, Dugong",
+        "worksFor": {
+          "@id": "https://blog.dugong.live/#organization"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://blog.dugong.live/#organization",
+        "name": "Dugong",
+        "url": "https://dugong.live",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://blog.dugong.live/apple-touch-icon.png",
+          "width": 180,
+          "height": 180,
+          "caption": "Dugong"
+        }
+      },
+      "citation": [
+        {
+          "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/refunds",
+          "name": "Shopify Help Center | Shopify Payments refunds",
+          "url": "https://help.shopify.com/en/manual/payments/shopify-payments/payouts/refunds",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/payments/shopify-payments/refunds-troubleshooting",
+          "name": "Shopify Help Center | Troubleshooting failed or pending refunds",
+          "url": "https://help.shopify.com/en/manual/payments/shopify-payments/refunds-troubleshooting",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/fulfillment/setup/notifications/customer-notifications",
+          "name": "Shopify Help Center | Setting up customer notifications",
+          "url": "https://help.shopify.com/en/manual/fulfillment/setup/notifications/customer-notifications",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/orders/notifications/email-variables",
+          "name": "Shopify Help Center | Notifications variables reference",
+          "url": "https://help.shopify.com/en/manual/orders/notifications/email-variables",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/shopify-flow/reference/triggers/refund-created",
+          "name": "Shopify Help Center | Refund created",
+          "url": "https://help.shopify.com/en/manual/shopify-flow/reference/triggers/refund-created",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://help.shopify.com/en/manual/shopify-flow/reference/actions",
+          "name": "Shopify Help Center | Actions in Shopify Flow",
+          "url": "https://help.shopify.com/en/manual/shopify-flow/reference/actions",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://shopify.dev/docs/api/admin-graphql/latest/objects/Refund",
+          "name": "Shopify Dev | Refund object, GraphQL Admin API",
+          "url": "https://shopify.dev/docs/api/admin-graphql/latest/objects/Refund",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://shopify.dev/docs/api/admin-graphql/latest/objects/OrderTransaction",
+          "name": "Shopify Dev | OrderTransaction object, GraphQL Admin API",
+          "url": "https://shopify.dev/docs/api/admin-graphql/latest/objects/OrderTransaction",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://shopify.dev/docs/api/admin-graphql/latest/enums/OrderTransactionStatus",
+          "name": "Shopify Dev | OrderTransactionStatus enum, GraphQL Admin API",
+          "url": "https://shopify.dev/docs/api/admin-graphql/latest/enums/OrderTransactionStatus",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://community.shopify.com/t/refund-issued-to-customer-customer-says-they-didnt-receive-refund/562115",
+          "name": "Shopify Community | Refund issued to customer, customer says they didn't receive refund",
+          "url": "https://community.shopify.com/t/refund-issued-to-customer-customer-says-they-didnt-receive-refund/562115",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://community.shopify.com/t/why-are-refunds-pending-instead-of-processing-instantly-on-shopify-payments/186735",
+          "name": "Shopify Community | Why are refunds pending instead of processing instantly on Shopify Payments?",
+          "url": "https://community.shopify.com/t/why-are-refunds-pending-instead-of-processing-instantly-on-shopify-payments/186735",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://community.shopify.com/t/why-hasnt-my-customer-received-their-refund-yet/94431",
+          "name": "Shopify Community | Why hasn't my customer received their refund yet?",
+          "url": "https://community.shopify.com/t/why-hasnt-my-customer-received-their-refund-yet/94431",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://community.shopify.com/t/large-refund-issues/736227",
+          "name": "Shopify Community | Large refund issues",
+          "url": "https://community.shopify.com/t/large-refund-issues/736227",
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.wikidata.org/wiki/Q7501150",
+            "name": "Shopify",
+            "sameAs": [
+              "https://en.wikipedia.org/wiki/Shopify",
+              "https://www.wikidata.org/wiki/Q7501150"
+            ]
+          }
+        }
+      ],
+      "hasPart": [
+        {
+          "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#howto"
+        },
+        {
+          "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Field Notes",
+          "item": "https://blog.dugong.live/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Shopify returns and refunds automation",
+          "item": "https://blog.dugong.live/shopify-returns-and-refunds-automation.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "the refund that never arrives",
+          "item": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq",
+      "url": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq-heading",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#article"
+      },
+      "about": [
+        {
+          "@id": "https://www.wikidata.org/wiki/Q7501150"
+        },
+        {
+          "@id": "https://www.wikidata.org/wiki/Q166778"
+        },
+        {
+          "@id": "https://www.wikidata.org/wiki/Q12738586"
+        },
+        {
+          "@id": "https://www.wikidata.org/wiki/Q1060653"
+        },
+        {
+          "@id": "https://www.wikidata.org/wiki/Q3307525"
+        }
+      ],
+      "author": {
+        "@id": "https://blog.dugong.live/#priya-singh"
+      },
+      "publisher": {
+        "@id": "https://blog.dugong.live/#organization"
+      },
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq-1",
+          "url": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq-1",
+          "name": "Why does my Shopify refund say Pending?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq-1-answer",
+            "url": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq-1-answer",
+            "text": "Because the refund has been created and the money has not finished moving. A Shopify Payments refund is marked Pending for up to two business days while it is processed back to the customer, and a refund can also stay pending while a negative balance above your threshold is outstanding on your account. Pending is a normal state for a day or two and an exception after that. The thing worth knowing is that the admin gives you no list of pending refunds to work from: Shopify support has confirmed in public that pending refunds cannot be viewed in the payout transaction list and appear only once they have processed, in billing history."
+          }
+        },
+        {
+          "@type": "Question",
+          "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq-2",
+          "url": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq-2",
+          "name": "How long does a Shopify refund take to reach the customer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq-2-answer",
+            "url": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq-2-answer",
+            "text": "Up to two business days for Shopify Payments to process it, and then up to ten business days for the amount to be received, because the customer's bank sets that part. Shopify staff have also given merchants the five to ten day version on the record. Neither window appears in the refund email your customer gets, so if you want them to stop asking, the sentence has to be added to the notification template yourself. Most refund tickets are a timing question that nobody answered up front."
+          }
+        },
+        {
+          "@type": "Question",
+          "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq-3",
+          "url": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq-3",
+          "name": "Does Shopify tell me when a refund fails?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq-3-answer",
+            "url": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq-3-answer",
+            "text": "No. There is no refund-failed notification to you or to the customer, which is why merchants have reported discovering a failure only when the customer complained. The information exists in the Admin API: each refund carries transactions, and each transaction carries a status of SUCCESS, PENDING, FAILURE, ERROR, AWAITING_RESPONSE or UNKNOWN, plus a standardized error code independent of the payment provider. Catching a failure means reading that status on a schedule, because nothing is going to push it to you."
+          }
+        },
+        {
+          "@type": "Question",
+          "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq-4",
+          "url": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq-4",
+          "name": "What is an ARN and where do I find it on a Shopify order?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq-4-answer",
+            "url": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq-4-answer",
+            "text": "An acquirer reference number is the identifier a card network assigns to a refund, and it is the one piece of evidence a customer's bank will act on. Shopify assigns them to Shopify Payments refunds on Visa and Mastercard transactions, and they appear in the order timeline under the refund details. Give the number to the customer so their bank can trace the refund. Shopify staff have told merchants that if the number is visible, the refund has been sent from Shopify's side, which also tells your own team the delay is no longer theirs to fix."
+          }
+        },
+        {
+          "@type": "Question",
+          "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq-5",
+          "url": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq-5",
+          "name": "Can I cancel or reverse a Shopify refund?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq-5-answer",
+            "url": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq-5-answer",
+            "text": "No. Shopify states plainly that once you initiate a refund you cannot cancel or reverse it, and refunds go only to the original payment method. That is the reason to read a refund's real status before issuing a second one to a customer who says the first never arrived: if the first one eventually succeeds you have paid twice and have to ask for the difference back. Where the original payment method is no longer usable, the documented route is to resolve it with the customer another way and record that on the order."
+          }
+        },
+        {
+          "@type": "Question",
+          "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq-6",
+          "url": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq-6",
+          "name": "Can Shopify Flow alert me when a refund fails?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq-6-answer",
+            "url": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#faq-6-answer",
+            "text": "Not on its own. Flow has a Refund created trigger, which starts a workflow when someone in your organization or a third-party app partially or completely refunds an order, and it hands the workflow an order rather than the refund or its transaction. At the moment it fires, whether the refund will succeed is not yet known. The workable shape is a scheduled trigger paired with the action that sends an Admin API request, reading refund transaction statuses on a cadence and raising the ones that are not a success. That is a sweep rather than a reaction, which for a two-day clock is the right shape anyway."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#howto",
+      "url": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#playbook",
+      "name": "the refund that never arrives",
+      "description": "The AI playbook for Shopify refunds that are issued but never reach the customer, because the refund record and the payment transaction underneath it are different objects and only the second one knows whether money moved: reading each refund's transactions rather than the refund, putting both the two business day and ten business day windows in the first email, clocking every refund from the date it was processed, catching FAILURE, ERROR and AWAITING_RESPONSE the day they happen and sorting them by documented cause, handing the customer the acquirer reference number before they ask twice, checking the Shopify Payments balance before a large refund, and recording the outcome on the order so nobody issues a second refund that cannot be reversed.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#article"
+      },
+      "about": [
+        {
+          "@id": "https://www.wikidata.org/wiki/Q7501150"
+        },
+        {
+          "@id": "https://www.wikidata.org/wiki/Q166778"
+        },
+        {
+          "@id": "https://www.wikidata.org/wiki/Q12738586"
+        },
+        {
+          "@id": "https://www.wikidata.org/wiki/Q1060653"
+        },
+        {
+          "@id": "https://www.wikidata.org/wiki/Q3307525"
+        }
+      ],
+      "author": {
+        "@id": "https://blog.dugong.live/#priya-singh"
+      },
+      "publisher": {
+        "@id": "https://blog.dugong.live/#organization"
+      },
+      "image": {
+        "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#primaryimage"
+      },
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "totalTime": "PT11M",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Read the transaction, not the refund",
+          "text": "Read the transaction, not the refund",
+          "url": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#playbook"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Say both clocks in the first email",
+          "text": "Say both clocks in the first email",
+          "url": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#playbook"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Clock every refund from the day it was processed",
+          "text": "Clock every refund from the day it was processed",
+          "url": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#playbook"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Catch a failed refund the day it fails",
+          "text": "Catch a failed refund the day it fails",
+          "url": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#playbook"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Trace the refund with the number Shopify assigns",
+          "text": "Trace the refund with the number Shopify assigns",
+          "url": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#playbook"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "Fund the refund before you issue it",
+          "text": "Fund the refund before you issue it",
+          "url": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#playbook"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 7,
+          "name": "Record the outcome on the order and never refund twice",
+          "text": "Record the outcome on the order and never refund twice",
+          "url": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#playbook"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;450;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;450;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;450;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" /></noscript>
+<style>
+/* =========================================================
+   DUGONG FIELD NOTES - matches dugong.live
+   Lime + warm off-white · Hanken Grotesk / Inter · easy to read
+   ========================================================= */
+
+:root {
+  --bg:           #f6f6f1;
+  --bg-2:         #ffffff;
+  --surface:      #ffffff;
+  --surface-2:    #fbfbf7;
+  --border:       rgba(15,15,12,.10);
+  --border-strong:rgba(15,15,12,.18);
+
+  --text:         #11110e;
+  --text-dim:     #56564e;
+  --text-faint:   #64645d;
+
+  --lime:         #c6fe1e;
+  --lime-deep:    #4f7000;
+  --lime-line:    rgba(168,224,0,.55);
+  --lime-tint:    rgba(198,254,30,.22);
+  --tag-lime:     #455f00;   /* 12px label on the .22-alpha lime pill, over any surface */
+  --tag-green:    #095c35;   /* 12px label on the .12-alpha green pill, over any surface */
+  --tag-pink:     #93156b;   /* 12px label on the .10-alpha pink pill, over any surface */
+  --green:        #0b6f41;
+  --pink:         #ae1b81;
+
+  /* legacy aliases so any stray var() still resolves */
+  --ink: var(--text); --ink-2: var(--text-dim); --muted: var(--text-dim);
+  --dim: var(--text-faint); --line: var(--border); --line-2: var(--border-strong);
+  --teal: var(--lime-deep); --sand: var(--pink);
+  --cream-dim: var(--text-dim); --gold: #8d6a22;
+
+  --display: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+  --body:    "Inter", system-ui, -apple-system, sans-serif;
+  --mono:    "JetBrains Mono", ui-monospace, monospace;
+
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --maxw:   1180px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 105px; }
+@media (min-width: 821px) { html { scroll-padding-top: 78px; } }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  position: relative;
+}
+::selection { background: var(--lime); color: #11110e; }
+
+/* atmospheric background - lime glow + faint grid (from dugong.live) */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(900px 520px at 78% -12%, rgba(198,254,30,.30), transparent 60%),
+    radial-gradient(720px 520px at 3% 8%, rgba(198,254,30,.12), transparent 58%);
+}
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; opacity: .55; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(15,15,12,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15,15,12,.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
+          mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
+}
+.grain { display: none; }
+
+a { color: inherit; text-decoration: none; cursor: pointer; }
+em { font-style: italic; }
+
+/* ---- buttons (shared, dugong.live) ---- */
+.btn {
+  font-family: var(--display); font-weight: 700; font-size: 14.5px;
+  border-radius: 10px; padding: 10px 18px;
+  display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+  border: 1px solid transparent; white-space: nowrap;
+  transition: transform .15s ease, background .2s, box-shadow .2s, border-color .2s;
+}
+.btn-primary { background: var(--lime); color: #11110e !important; }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 28px -8px rgba(168,224,0,.7); }
+.btn-ghost { background: var(--surface); color: var(--text) !important; border-color: var(--border-strong); }
+.btn-ghost:hover { background: #fff; transform: translateY(-1px); border-color: var(--text); }
+.btn-lg { padding: 14px 26px; font-size: 16px; border-radius: 12px; }
+
+/* TICKER */
+.ticker {
+  position: relative; z-index: 2;
+  border-bottom: 1px solid var(--border);
+  background: rgba(246,246,241,.6);
+  overflow: hidden;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em;
+  color: var(--text-faint); padding: 9px 0;
+}
+.ticker-track { display: inline-flex; white-space: nowrap; gap: 3rem; animation: ticker 55s linear infinite; }
+.ticker-track span { flex-shrink: 0; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+/* NAV */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding: 0 var(--gutter); min-height: 66px;
+  background: rgba(246,246,241,.72);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+/* QA 2026-11-29: the frosted nav is rgba(246,246,241,.72) and leans entirely on
+   backdrop-filter to keep the article text scrolling beneath it unreadable. Rendered
+   at 390px with backdrop-filter disabled, that text runs straight through the wordmark
+   and the three nav links. Without the blur there is nothing for the transparency to do,
+   so the fallback paints the panel solid in the page's own sand. It is a no-op on every
+   browser that applies the blur, and was rendered at 390px to confirm both halves. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav { background: #f6f6f1; }
+}
+.brand { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--display); font-weight: 800; min-width: 0; }
+.brand-mark {
+  width: 26px; height: 26px; border-radius: 8px; background: #11110e;
+  display: inline-grid; place-items: center; flex: none; color: #fff; font-size: 0;
+}
+.brand-mark svg { width: 16px; height: 16px; }
+.brand-mark.big { width: 40px; height: 40px; border-radius: 11px; }
+.brand-mark.big svg { width: 24px; height: 24px; }
+.brand-name { font-size: 21px; letter-spacing: -0.02em; color: var(--text); }
+.brand-slash { color: var(--text-faint); font-size: 18px; font-weight: 500; }
+.brand-section { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.02em; color: var(--text-dim); text-transform: lowercase; font-weight: 400; }
+
+.nav-links { display: flex; align-items: center; gap: 30px; font-size: 14.5px; color: var(--text-dim); font-family: var(--body); }
+.nav-links a { color: var(--text-dim); transition: color 0.2s; }
+.nav-links a:hover { color: var(--text); }
+.nav-cta {
+  font-family: var(--display); font-weight: 700; font-size: 14.5px;
+  background: var(--lime); color: #11110e !important;
+  border: 1px solid var(--lime); padding: 10px 18px; border-radius: 10px;
+  white-space: nowrap; flex-shrink: 0;
+  transition: transform .15s ease, box-shadow .2s;
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 10px 28px -8px rgba(168,224,0,.7); }
+/* superseded by the QA 2026-10-18 wrapping nav below */
+@media (max-width: 480px) {
+  .brand-slash, .brand-section { display: none; }
+  .nav-cta { font-size: 12.5px; padding: 8px 12px; }
+}
+@media (max-width: 360px) {
+  .nav-cta { font-size: 11.5px; padding: 7px 10px; }
+}
+
+/* QA 2026-10-12: 24px minimum tap target for the standalone topic-guide link */
+@media (max-width: 560px) {
+  .hub-more { padding-top: 5px; padding-bottom: 5px; }
+}
+
+/* SECTION HEAD */
+.section-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 2.25rem; flex-wrap: wrap; }
+.section-eyebrow {
+  font-family: var(--display); font-weight: 700; font-size: 12.5px; letter-spacing: 0.08em;
+  color: var(--lime-deep); text-transform: uppercase; flex-shrink: 0;
+}
+.section-rule { flex: 1; height: 1px; background: linear-gradient(to right, var(--border-strong), transparent); min-width: 40px; }
+
+.post-meta { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.1rem; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em; }
+
+.tag {
+  font-family: var(--display); font-weight: 700;
+  padding: 0.28rem 0.65rem; border-radius: 100px;
+  font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase;
+  background: var(--lime-tint); color: var(--tag-lime); border: 1px solid var(--lime-line);
+}
+.tag-research   { background: var(--lime-tint); color: var(--tag-lime); border-color: var(--lime-line); }
+.tag-essay      { background: rgba(10,143,84,.12); color: var(--tag-green); border-color: rgba(10,143,84,.30); }
+.tag-postmortem { background: rgba(198,31,147,.10); color: var(--tag-pink); border-color: rgba(198,31,147,.30); }
+.tag-tactics    { background: #11110e; color: #fff; border-color: #11110e; }
+.tag-interview  { background: var(--surface); color: var(--text-dim); border-color: var(--border-strong); }
+.post-read { color: var(--text-faint); text-transform: uppercase; }
+
+/* GRID (for related cards) */
+.card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; cursor: pointer; transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s; }
+.card:hover { transform: translateY(-3px); border-color: var(--lime-line); box-shadow: 0 16px 40px -30px rgba(15,15,12,.4); }
+.card:hover .card-title { color: var(--lime-deep); }
+.card-body { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
+.card-title { font-family: var(--display); font-weight: 700; font-size: 1.35rem; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); margin-bottom: 0.7rem; transition: color 0.25s; }
+.card-dek { font-family: var(--body); font-size: 0.95rem; line-height: 1.6; color: var(--text-dim); margin-bottom: 1.2rem; flex: 1; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 0.85rem; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.04em; }
+.card-date { color: var(--text-faint); }
+.card-author { color: var(--text-dim); }
+
+/* FOOTER */
+.foot { position: relative; z-index: 2; margin-top: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--border); background: var(--surface-2); }
+.foot-top { display: grid; grid-template-columns: 1.4fr 2fr; gap: clamp(2rem, 5vw, 5rem); max-width: var(--maxw); margin: 0 auto; padding: clamp(2.5rem, 5vw, 3.5rem) var(--gutter) 2rem; }
+@media (max-width: 760px) { .foot-top { grid-template-columns: 1fr; } }
+.foot-brand { display: flex; flex-direction: column; gap: 1rem; }
+.foot-tag { font-family: var(--body); font-weight: 400; font-size: 0.95rem; color: var(--text-dim); max-width: 22em; line-height: 1.45; }
+.foot-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+@media (max-width: 560px) { .foot-cols { grid-template-columns: repeat(2, 1fr); gap: 1.5rem 1.25rem; } }
+@media (max-width: 340px) { .foot-cols { grid-template-columns: 1fr; } }
+.foot-cols > div { display: flex; flex-direction: column; gap: 0.55rem; }
+.foot-h { font-family: var(--display); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 0.5rem; }
+.foot-cols a { font-family: var(--body); font-size: 0.92rem; color: var(--text-dim); transition: color 0.2s; }
+.foot-cols a:hover { color: var(--lime-deep); }
+.foot-bot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; max-width: var(--maxw); margin: 0 auto; padding: 1.5rem var(--gutter); border-top: 1px solid var(--border); font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.03em; color: var(--text-faint); }
+
+/* POST PAGE */
+.article { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter); }
+.article-back { font-family: var(--display); font-weight: 600; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 2.5rem; display: inline-block; min-height: 24px; padding: 0.15rem 0; }
+.article-back:hover { color: var(--lime-deep); }
+.article-meta { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.4rem; font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.04em; flex-wrap: wrap; }
+.article-meta .meta-pair { display: inline-flex; align-items: center; gap: 0.75rem; }
+.article-title { font-family: var(--display); font-weight: 800; font-size: clamp(2.2rem, 5.2vw, 3.5rem); line-height: 1.04; letter-spacing: -0.035em; color: var(--text); margin-bottom: 1.35rem; overflow-wrap: break-word; }
+/* highlight wraps at every width: nowrap overflowed the text column on long phrases */
+.article-title em { font-style: normal; position: relative; color: var(--text); background: linear-gradient(transparent 57%, var(--lime) 57%, var(--lime) 81%, transparent 81%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.article-title em::after { content: none; }
+.article-dek { font-family: var(--body); font-weight: 400; font-size: clamp(1.15rem, 2vw, 1.3rem); line-height: 1.55; color: var(--text-dim); margin-bottom: 2.25rem; }
+.article-byline { display: flex; align-items: center; gap: 0.75rem; padding: 1.2rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 2.75rem; font-family: var(--mono); font-size: 0.85rem; }
+.byline-avatar { width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 0.68rem; font-weight: 700; color: #fff; letter-spacing: 0; }
+.byline-name { color: var(--text); font-family: var(--display); font-weight: 600; }
+.byline-divider { color: rgba(15,15,12,.45); } /* QA 2026-10-12 */
+.byline-role { color: var(--text-faint); }
+
+.article-body { font-family: var(--body); font-weight: 400; font-size: 1.2rem; line-height: 1.8; color: var(--text); }
+.article-body p { margin-bottom: 1.5rem; }
+.article-body h2 { font-family: var(--display); font-weight: 800; font-size: 1.8rem; line-height: 1.15; letter-spacing: -0.03em; margin: 2.85rem 0 1.1rem; color: var(--text); }
+.article-body h3 { font-family: var(--display); font-weight: 700; font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.02em; margin: 2.25rem 0 0.9rem; color: var(--text); }
+.article-body blockquote { font-family: var(--display); font-weight: 600; font-size: 1.35rem; line-height: 1.4; letter-spacing: -0.02em; padding: 0.3rem 0 0.3rem 1.5rem; border-left: 4px solid var(--lime); margin: 2rem 0; color: var(--text); }
+.article-body blockquote em { font-style: normal; color: var(--text-faint); }
+.article-body code { font-family: var(--mono); font-size: 0.88em; background: var(--lime-tint); padding: 0.12em 0.4em; border-radius: 5px; color: var(--lime-deep); }
+/* QA 2026-11-17: white-space/overflow-wrap added. 6 playbooks ran 8px past the
+   content box, making an unreachable-by-keyboard scroll region (WCAG 2.1.1).
+   The <=820px rule below has wrapped these since they were written. */
+.article-body pre { background: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid var(--border-strong); border-radius: 10px; padding: 1.25rem; margin: 2rem 0; overflow-x: auto; white-space: pre-wrap; overflow-wrap: break-word; font-family: var(--mono); font-size: 0.86rem; line-height: 1.65; color: var(--text-dim); }
+
+@media (max-width: 560px) {
+  .article-body pre { font-size: 0.78rem; padding: 1rem; white-space: pre-wrap; overflow-wrap: break-word; }
+}
+.article-body pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+.article-body pre .k { color: var(--lime-deep); font-weight: 600; }
+.article-body pre .s { color: var(--pink); }
+.article-body pre .c { color: var(--text-faint); font-style: italic; }
+.article-body ul, .article-body ol { margin: 1.5rem 0 1.5rem 1.4rem; }
+.article-body li { margin-bottom: 0.65rem; padding-left: 0.25rem; }
+.article-body li::marker { color: var(--lime-deep); }
+.article-body strong { font-weight: 700; color: var(--text); }
+.article-body a { color: var(--lime-deep); border-bottom: 1px solid var(--lime-line); transition: background 0.2s, border-color 0.2s; }
+.article-body a:hover { background: var(--lime-tint); border-color: var(--lime-deep); }
+.article-body hr { border: none; height: 1px; background: var(--border-strong); margin: 2.85rem 0; }
+
+.callout { display: flex; gap: 1rem; padding: 1.2rem 1.4rem; background: var(--lime-tint); border: 1px solid var(--lime-line); border-left: 3px solid var(--lime-deep); border-radius: 12px; margin: 2rem 0; font-family: var(--body); font-size: 1rem; line-height: 1.6; color: var(--text-dim); }
+.callout strong { color: var(--text); }
+.callout-mark { font-family: var(--display); font-weight: 700; font-size: 0.68rem; letter-spacing: 0.08em; color: var(--lime-deep); text-transform: uppercase; flex-shrink: 0; padding-top: 0.2rem; }
+.callout-sand { background: rgba(198,31,147,.08); border-color: rgba(198,31,147,.28); border-left-color: var(--pink); }
+.callout-sand .callout-mark { color: var(--pink); }
+.short-answer { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--lime-deep); border-radius: 12px; padding: 1.5rem 1.75rem; margin: 2.25rem 0 2.75rem; }
+.article-body .short-answer h2 { font-family: var(--display); font-weight: 700; font-size: 0.8rem; line-height: 1.2; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lime-deep); margin: 0 0 1rem; }
+.article-body .short-answer p:last-child { margin-bottom: 0; }
+.callout a { color: var(--lime-deep); border-bottom: 1px solid var(--lime-line); }
+
+.article-end { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.article-end-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.article-end-share { font-family: var(--mono); font-size: 0.78rem; color: var(--text-dim); letter-spacing: 0.04em; }
+
+.faq { max-width: 720px; margin: 0 auto; padding: clamp(2rem, 5vw, 3.5rem) var(--gutter); position: relative; z-index: 2; border-top: 1px solid var(--border); }
+.faq .section-head { margin-bottom: 2rem; }
+.faq-item { padding: 1.5rem 0; border-bottom: 1px solid var(--border); }
+.faq-item:last-child { border-bottom: none; }
+.faq-q { font-family: var(--display); font-weight: 700; font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.02em; color: var(--text); margin: 0 0 0.7rem; }
+.faq-a { font-family: var(--body); font-weight: 400; font-size: 1.08rem; line-height: 1.7; color: var(--text-dim); margin: 0; }
+.related { max-width: 1080px; margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter); position: relative; z-index: 2; }
+.related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(248px, 1fr)); gap: 1.5rem; }
+@media (max-width: 760px) { .related-grid { grid-template-columns: 1fr; } }
+
+/* ---- CTA band (to dugong.live) - mirrors the site's final card ---- */
+.cta-band { position: relative; z-index: 2; max-width: var(--maxw); margin: clamp(2.5rem,6vw,4.5rem) auto; padding: 0 var(--gutter); }
+.cta-band-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+  padding: clamp(2.25rem,4vw,3.25rem) clamp(1.75rem,4vw,3.25rem);
+  border-radius: 26px; border: 1px solid var(--lime-line);
+  background: linear-gradient(135deg, rgba(198,254,30,.4), rgba(198,254,30,.12));
+  position: relative; overflow: hidden;
+}
+.cta-band-inner::before { content: ""; position: absolute; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(198,254,30,.7), transparent 70%); top: -160px; right: -90px; pointer-events: none; }
+.cta-band-copy { max-width: 32em; position: relative; }
+.cta-eyebrow { font-family: var(--display); font-weight: 700; font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lime-deep); margin-bottom: 0.7rem; display: block; }
+.cta-title { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem,3.4vw,2.5rem); line-height: 1.05; letter-spacing: -0.03em; color: var(--text); margin-bottom: 0.55rem; }
+.cta-title em { font-style: normal; color: var(--text-faint); }
+.cta-sub { font-size: 1rem; line-height: 1.55; color: var(--text-dim); }
+.cta-actions { display: flex; flex-direction: column; gap: 0.6rem; align-items: flex-start; position: relative; }
+.cta-band .btn-primary { background: #11110e; color: #fff !important; border-color: #11110e; }
+.cta-band .btn-primary:hover { box-shadow: 0 12px 30px -10px rgba(15,15,12,.5); }
+.cta-fine { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.03em; color: var(--text-dim); }
+@media (max-width: 640px) { .cta-band-inner { flex-direction: column; align-items: flex-start; } }
+
+/* ANIMATIONS */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+
+/* ACCESSIBILITY */
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--lime-deep); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+
+/* QA 2026-09-21: keep byline on one line; drop dangling meta dots when the row wraps on phones */
+.byline-avatar { flex-shrink: 0; }
+.byline-name { white-space: nowrap; }
+@media (max-width: 520px) {
+  .article-meta > span[style*="--line-2"], .hero-meta .hero-divider { display: none; }
+}
+
+/* QA 2026-10-10: mobile tap targets + ticker legibility */
+@media (max-width: 560px) {
+  .ticker { font-size: 12px; letter-spacing: 0.13em; }
+  .foot-cols > div { gap: 0.1rem; }
+  .foot-cols a { padding: 0.45rem 0; }
+  .article-back { min-height: 40px; padding: 0.55rem 0; }
+  .pill { padding: 0.6rem 1rem; }
+  .nav-links a:not(.nav-cta) { padding: 0.35rem 0; }
+}
+
+/* QA 2026-10-21: the ticker's 12px floor, like the micro-label floor below,
+   had been scoped to phones and left the marquee at 11px everywhere else. */
+@media (min-width: 561px) {
+  .ticker { font-size: 12px; letter-spacing: 0.13em; }
+}
+
+/* QA 2026-10-11: 12px legibility floor for micro-labels.
+   QA 2026-10-21: raised from 560px to 1024px. Scoped to phones, the floor
+   left every tablet rendering the tags at 10.24px and the card dates at
+   11.2px.
+   QA 2026-11-23: the width condition removed. Above 1024px the same rule was
+   still absent, so every rendered page painted 417 to 473 elements below 12px
+   at 1280 - the tags at 10.24px and the card dates at 11.2px, exactly the two
+   sizes the 10-21 note names. A legibility floor is not a layout rule and has
+   no width at which it stops applying. */
+@media all {
+  .tag { font-size: 12px; letter-spacing: 0.05em; }
+  .post-meta { font-size: 12px; }
+  .post-read { font-size: 12px; }
+  .card-foot { font-size: 12px; }
+  .card-date, .card-author { font-size: 12px; }
+  .byline-avatar { font-size: 12px; }
+  .callout-mark { font-size: 12px; }
+  .cta-fine { font-size: 12px; }
+  .foot-h { font-size: 12px; }
+  .stat-label { font-size: 12px; }
+  .pb-status, .pb-tag, .pb-node-sub, .pb-branch-arm { font-size: 12px; }
+  .foot-bot, .foot-bot span, .foot-bot a { font-size: 12px; }
+  .art-coord { font-size: 12px; }
+  .signup-label { font-size: 12px; }
+  .signup-fine { font-size: 12px; }
+  .arch-date { font-size: 12px; }
+  .author-role { font-size: 12px; }
+}
+@media (max-width: 360px) {
+  .nav-cta { font-size: 12px; padding: 7px 9px; }
+}
+
+/* QA 2026-10-19 */
+:root { color-scheme: light; }
+
+/* QA 2026-10-19: a skip link, so a keyboard or screen-reader visitor does not
+   walk the ticker, the brand and four nav links on every page (WCAG 2.4.1). */
+.skip-link {
+  position: absolute; left: -9999px; top: 0; z-index: 200;
+  font-family: var(--display); font-weight: 700; font-size: 14px;
+  background: var(--lime); color: #11110e; border: 1px solid #11110e;
+  padding: 10px 18px; border-radius: 0 0 10px 0;
+}
+.skip-link:focus { left: 0; }
+
+/* QA 2026-10-19: the 2026-10-18 pass gave .nav-cta `order: 2` so the button
+   would ride on the brand's row below 820px, but the button was a child of
+   .nav-links, where `order` means nothing and margin-left:auto pushed it past
+   the gutter. It is a child of .nav now. These rules keep the old look. */
+.nav > .nav-cta { flex-shrink: 0; }
+@media (min-width: 821px) { .nav > .nav-cta { margin-left: 0; } }
+
+/* QA 2026-10-19: .callout is a flex row with a flex-shrink:0 label of
+   79-149px. On a 390px phone that left the quote a 136px column, ~20
+   characters a line, 25 lines for a single paragraph; at 320px, 96px and 41
+   lines, and one callout ran the page 7px wide. Stack below 700px. */
+@media (max-width: 700px) {
+  .callout { flex-direction: column; gap: 0.55rem; }
+  .short-answer { padding: 1.2rem 1.25rem; margin: 2rem 0 2.25rem; border-radius: 10px; }
+  .callout-mark { padding-top: 0; }
+}
+</style>
+<style>
+/* SEO 2026-10-12 topic guide link */
+.hub-more { display: inline-block; margin-top: 1.5rem; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.04em; color: var(--text-dim); text-decoration: none; border-bottom: 1px solid var(--line-2); line-height: 22px; padding-bottom: 2px; } /* SEO 2026-10-14: 24px tap target */
+.hub-more:hover { color: var(--ink); border-bottom-color: var(--ink); }
+/* SEO 2026-10-14: author byline link, 24px tap target */
+.byline-name a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(15,15,12,.28); display: inline-block; line-height: 22px; padding-bottom: 2px; }
+.byline-name a:hover { border-bottom-color: currentColor; }
+</style>
+
+<style>
+/* SEO 2026-10-12 long inline code must break rather than widen the page */
+.article-body p code, .article-body li code, .article-body td code { overflow-wrap: anywhere; }
+/* QA 2026-10-21: long API identifiers are written as prose, not just in
+   <code>, and overflowed the viewport at 320-390px. */
+.article-body p, .article-body li, .article-body td, .article-body dd { overflow-wrap: anywhere; }
+</style>
+
+<style>
+/* 2026-10-13 long API identifiers in FAQ answers must break rather than widen the page */
+.faq-a, .article-dek, .card-dek { overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  /* decorative separators strand at the end of a wrapped line on phones */
+  .article-meta span[aria-hidden="true"] { display: none; }
+  .article-meta { column-gap: 1rem; }
+}
+
+/* QA-2026-10-18-CSS
+   QA 2026-10-18: 24px minimum target size at every width, not only phones.
+   The 2026-10-10 pass put this inside @media (max-width:560px), so header and
+   footer links stayed at 23.2-23.5px on tablet and desktop. */
+.nav-links a:not(.nav-cta), .foot-cols a, .foot-bot a {
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+
+/* QA 2026-10-18: the header nav used to vanish below 820px with nothing in its
+   place, so phone and tablet readers had no way back to Latest, Topics or the
+   Archive. Wrap it onto a second row instead of hiding it. */
+@media (max-width: 820px) {
+  .nav { flex-wrap: wrap; padding-top: 0.55rem; padding-bottom: 0.55rem; row-gap: 0.1rem; }
+  .brand { order: 1; }
+  .nav-cta { order: 2; margin-left: auto; }
+  .nav-links { order: 3; width: 100%; gap: 1.5rem; justify-content: flex-start;
+               font-size: 13.5px; padding-bottom: 0.1rem; }
+  .nav-links a:not(.nav-cta) { display: inline-flex; }
+}
+@media (max-width: 380px) { .nav-links { gap: 1.1rem; font-size: 13px; } }
+
+/* QA 2026-10-18: long API identifiers in deks and FAQ answers must break
+   rather than widen the page. Added 2026-10-13 to 5 pages only. */
+.faq-a, .article-dek, .card-dek { overflow-wrap: anywhere; }
+
+/* QA 2026-10-18: READ NEXT had grown to 79 cards on the oldest dispatches,
+   ~28,000px of card grid on a phone. The overflow now sits behind a
+   disclosure, so every link is still in the page and crawlable. */
+.related-more { max-width: var(--maxw); margin: 1.5rem auto 0; }
+.related-more > summary {
+  font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--text-dim); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 24px;
+  padding: 0.4rem 0.9rem; border: 1px solid var(--border-strong); border-radius: 999px;
+  list-style: none; transition: color .2s, border-color .2s, background .2s;
+}
+.related-more > summary::-webkit-details-marker { display: none; }
+.related-more > summary::after { content: "\002B"; font-size: 1rem; line-height: 1; }
+.related-more[open] > summary::after { content: "\2212"; }
+.related-more > summary:hover { color: var(--text); border-color: var(--text); background: var(--surface); }
+.related-more > .related-grid { margin-top: 1.5rem; }
+/* cards inside a closed disclosure never meet the IntersectionObserver that
+   clears .reveal, so they would open at opacity 0. */
+.related-more .reveal { opacity: 1; transform: none; }
+
+</style>
+</head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>&#9670; DISPATCH N&ordm; 165 &middot; DEC 19, 2026</span>
+    <span>&#9670; FILED UNDER: RESEARCH &middot; SHOPIFY</span>
+    <span>&#9670; 11 MIN READ &middot; 3,212 WORDS</span>
+    <span>&#9670; BY PRIYA SINGH</span>
+    <span>&#9670; DISPATCH N&ordm; 165 &middot; DEC 19, 2026</span>
+    <span>&#9670; FILED UNDER: RESEARCH &middot; SHOPIFY</span>
+    <span>&#9670; 11 MIN READ &middot; 3,212 WORDS</span>
+    <span>&#9670; BY PRIYA SINGH</span>
+  </div>
+</div>
+
+<header class="nav">
+  <a href="index.html" class="brand">
+    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3C7 3 3 7 3 12s4 9 9 9 9-4 9-9"></path><path d="M12 3c2 3 3 6 3 9s-1 6-3 9"></path><path d="M3 12h18"></path></svg></span>
+    <span class="brand-name">dugong</span>
+    <span class="brand-slash">/</span>
+    <span class="brand-section">field&nbsp;notes</span>
+  </a>
+  <nav class="nav-links">
+    <a href="index.html#latest">Latest</a>
+    <a href="index.html#tags">Topics</a>
+    <a href="index.html#archive">Archive</a>
+  </nav>
+  <a href="https://dugong.live" class="nav-cta">Try Dugong free &rarr;</a>
+</header>
+
+
+<article class="article" id="main" role="main">
+
+  <a href="index.html" class="article-back">&larr; back to field notes</a>
+
+  <div class="article-meta">
+<span class="tag tag-research">research</span>
+<span style="color: var(--cream-dim);">DISPATCH N&ordm; 165</span>
+<span class="meta-pair"><span style="color: rgba(15,15,12,.45);" aria-hidden="true">&middot;</span><time datetime="2026-12-19" style="color: var(--cream-dim);">DEC 19, 2026</time></span>
+<span class="meta-pair"><span style="color: rgba(15,15,12,.45);" aria-hidden="true">&middot;</span><span style="color: var(--cream-dim);">11 MIN READ</span></span>
+</div>
+
+  <h1 class="article-title">
+    How to catch Shopify refunds that <em>never reach the customer</em>
+  </h1>
+
+  <p class="article-dek">
+    A refund in Shopify is an instruction, not an arrival. The admin marks
+    it done the moment you click, and the one thing you cannot see from
+    there is whether the money ever moved.
+  </p>
+
+  <div class="article-byline">
+    <span class="byline-avatar" style="background: var(--gold);">PS</span>
+    <span class="byline-name"><a href="priya-singh.html" rel="author">Priya Singh</a></span>
+    <span class="byline-divider" aria-hidden="true">&middot;</span>
+    <span class="byline-role">Commerce Research, Dugong</span>
+  </div>
+
+  <div class="article-body">
+
+    <p>
+      You refunded the order. Shopify put a green line on it, sent the
+      customer an email, and moved on. Three days later the customer is
+      back, politely at first, asking where the money is. You open the
+      order, see the refund sitting there exactly as you left it, and you
+      have nothing to tell them except that it was refunded, which is the
+      one thing they already know.
+    </p>
+
+    <p>
+      The uncomfortable part is that you cannot answer the question from the
+      admin. A refund in Shopify is a record of an instruction. Whether a
+      bank moved anything is a property of the payment transaction
+      underneath it, and that transaction has a status of its own which
+      nothing shows you on the page, lists in a report, or emails you about
+      when it goes wrong.
+    </p>
+
+    <p>
+      So merchants do the only thing left. They screenshot the refund line
+      and send it to the customer as proof. One of them wrote that down in
+      public in August 2025, on a thread that was never answered. It is a
+      reasonable response to a bad position, and the position is the thing
+      worth fixing.
+    </p>
+
+    <div class="short-answer" id="short-answer">
+      <h2 id="h-the-short-answer">The short answer</h2>
+
+      <p>
+        A Shopify refund has two lives. The one you can see is the refund
+        record, created the moment you click Refund, which puts a line on
+        the order and sends the customer a notification. The one that
+        decides whether anybody gets their money is the payment transaction
+        underneath it, and that transaction carries its own status: SUCCESS,
+        PENDING, FAILURE, ERROR, AWAITING_RESPONSE or UNKNOWN. Shopify
+        Payments marks a refund pending for up to two business days while it
+        is processed back to the customer, and the customer's bank can take
+        up to ten business days after that to post it.
+      </p>
+
+      <p>
+        Neither of those windows is in the email your customer receives.
+        Shopify has one refund notification, Order refund, sent when an
+        order is refunded, and you can switch it off per refund by
+        deselecting the notification box before you confirm. It carries the
+        amount and the line items. It carries no date and no expectation,
+        which is why the second message in almost every refund is the
+        customer asking where it went. The timing facts exist and are
+        published. They sit in a help page the customer will never read.
+      </p>
+
+      <p>
+        The gap is not an app, it is a read and a clock. Read each refund's
+        transactions rather than the refund, record when each was processed,
+        and treat anything still pending after two business days, or sitting
+        in FAILURE or ERROR, as an exception with a name on it rather than
+        something that is still working. Then say both windows in the first
+        message, and pull the acquirer reference number for Visa and
+        Mastercard refunds out of the order timeline before the customer has
+        to ask twice. Almost nobody does this, because the one screen that
+        would have shown the problem does not exist.
+      </p>
+
+    </div>
+
+    <h2 id="h-a-refund-record-is-not-a-payment">A refund record is not a payment</h2>
+
+    <p>
+      In the Admin API, a Refund carries the things you would expect from a
+      receipt: when it was created, when it was processed, the total
+      refunded in shop and presentment currencies, the line items, the staff
+      member who made it, and any note. What it does not carry is an
+      outcome. The outcome lives on the transactions attached to it, and a
+      refund with no successful transaction is a piece of paperwork.
+    </p>
+
+    <p>
+      Each of those transactions has a status, and Shopify documents six
+      values for it. SUCCESS means the transaction succeeded. PENDING means
+      it is pending. FAILURE means it failed. ERROR means something went
+      wrong while processing it. AWAITING_RESPONSE means exactly that, and
+      UNKNOWN means the status is unknown. Five of those six are not a
+      refund. Every one of them puts the same green line on the order.
+    </p>
+
+    <p>
+      The transaction also carries a standardized error code that is
+      independent of the payment provider, the gateway, the masked account
+      number and the amount. There is a receipt field as well, attached by
+      the gateway, and Shopify's own documentation warns that it is gateway
+      specific, is not a stable contract and may change without notice, so
+      an app should not parse it or rely on it for business logic. That is a
+      useful boundary to know before you build anything: the error code is
+      yours to branch on, the receipt text is only ever a hint for a person.
+    </p>
+
+    <p>
+      This is also where Shopify Flow stops being the answer. There is a
+      Refund created trigger, and it fires when a user in your organization
+      or a third-party app partially or completely refunds an order. What it
+      hands the workflow is an order. Not the refund, not the transaction,
+      not the status. You can use it to tag the order or tell your team a
+      refund happened, which is worth doing. You cannot use it to find out
+      whether the refund worked, because at the moment it fires nobody knows
+      yet.
+    </p>
+
+    <h2 id="h-the-two-clocks-nobody-tells-the-customer-about">The two clocks nobody tells the customer about</h2>
+
+    <p>
+      Shopify publishes both of them. A Shopify Payments refund is marked
+      Pending for up to two business days while it is processed back to the
+      customer. After that, it might take up to ten business days for the
+      refunded amount to be received, because the customer's bank takes as
+      long as it takes. Shopify staff have given merchants the shorter
+      version on the record too, that it may take up to five to ten days for
+      a refund to be fully processed.
+    </p>
+
+    <p>
+      Hold that against what the customer is actually sent. The Order refund
+      notification goes out when the order is refunded and tells them money
+      was refunded. In a merchant's own words from August 2025, Shopify
+      confirmed the refund with a line naming the amount, the card ending
+      and the wallet it went through. The customer still said they never
+      received it. The merchant could find no way to verify the transaction
+      independently, asked the community, got no staff reply, and ended up
+      taking a screenshot of the refund status to send across.
+    </p>
+
+    <p>
+      The version of this that costs real money showed up in January 2022. A
+      merchant refunded on a Sunday afternoon. By Wednesday morning the
+      customer's bank told her nothing had posted, and she asked for a
+      second refund. The merchant's question on the forum was whether they
+      had done something wrong, and whether issuing it again would
+      double-refund the order. That is the correct instinct, and it is the
+      one case where getting it wrong is unrecoverable: once a refund is
+      initiated you cannot cancel or reverse it, and refunds only ever go
+      back to the original payment method. A duplicate issued to calm
+      somebody down is money you then have to ask a stranger to return.
+    </p>
+
+    <p>
+      None of that needed a support ticket. Every fact in it is published,
+      and all of it could have been in the first email.
+    </p>
+
+    <h2 id="h-the-refund-that-failed-and-the-day-nobody-found-out">The refund that failed, and the day nobody found out</h2>
+
+    <p>
+      Refunds fail for documented reasons. Shopify lists six, and the useful
+      ones to know by heart are a refund amount that exceeds the original
+      transaction, an open chargeback or dispute on that order, an error
+      from the payment provider, and an OXXO order, which cannot be refunded
+      through Shopify Payments at all. Three of those four are yours to fix
+      in a few minutes once you know. The fourth needs a different route and
+      a note on the order so the next person does not try again.
+    </p>
+
+    <p>
+      The part that turns a small problem into a complaint is that nothing
+      tells you. There is no refund-failed notification. A merchant said so
+      plainly in April 2023, on a long thread about refunds going to
+      pending, reporting a refund that had failed with nobody informed. That
+      thread is the clearest record of the whole gap. From January 2023,
+      merchants in the United Kingdom found refunds sitting at pending
+      rather than processing immediately, the refund notification email
+      going out only once the refund processed, often a day or two later,
+      and pending refunds appearing in neither the payouts nor the sales
+      dashboard. One wrote that they had no way of telling when the refund
+      would be processed. A reply from Shopify support posted into the
+      thread in January 2024 confirmed it: there is no way to view pending
+      refunds in the payout transaction list, and they can be seen only
+      after processing, in billing history.
+    </p>
+
+    <p>
+      There is one real piece of evidence available, and it is underused.
+      Shopify Payments refunds on Visa and Mastercard transactions are
+      assigned an acquirer reference number, which appears in the order
+      timeline under the refund details. You can hand it to the customer so
+      their bank can trace the refund, and Shopify staff have told merchants
+      that if the number is there, the refund has been sent from Shopify's
+      side. That single string is the difference between apologizing again
+      and telling somebody precisely what to ask their bank. It is sitting
+      in a timeline nobody reads.
+    </p>
+
+    <p>
+      Shopify's own guidance on what to do with a rejected refund is worth
+      reading once and then automating: review the order timeline, your
+      Shopify Payments balance and the notifications on the Orders page;
+      where the error concerns the customer's payment method, ask them to
+      contact their bank before you retry; provide the reference number
+      where there is one, or settle outside the original payment method and
+      record that on the order; and when a refund is pending past the normal
+      window with no negative balance, contact support with the order
+      number, the refund amount, the payment method, the refund status and
+      the error message. Notice how much of that is lookup and record
+      keeping, and how little of it is judgment.
+    </p>
+
+    <h2 id="h-when-the-refund-is-waiting-on-your-balance-not-their-bank">When the refund is waiting on your balance, not their bank</h2>
+
+    <p>
+      A refund larger than the money sitting in your Shopify Payments
+      balance is not refused. It is funded, and how depends on where your
+      store is. In a long list of countries that includes the United States,
+      Canada, the United Kingdom, Australia and most of Europe, the
+      shortfall is debited from your bank account on a day outside the
+      regular payout schedule. Everywhere else, it comes out of your
+      following payouts until the refund is covered. If that first debit
+      fails, a second attempt is made three business days later, and if that
+      fails too you are changing your bank account or repaying the negative
+      balance by hand.
+    </p>
+
+    <p>
+      Shopify does notify you here, which is worth saying, because it is the
+      one part of this story where it does. Go past your negative balance
+      threshold and you get a notification in the admin, an email to the
+      store owner address and a banner on the Orders page, and the recovery
+      team may contact you directly. What the customer waiting on the refund
+      sees is nothing at all, and a refund can stay pending while that
+      balance is outstanding.
+    </p>
+
+    <p>
+      Three days before this was written, on 16 December 2026, a merchant
+      posted about a refund of roughly six thousand dollars on an order the
+      customer had decided to collect locally. Their main balance covered
+      it, but they were asked to send an adjustment to the payouts account
+      through a pay link. The first transfer came back to the main balance
+      with no visible error in the transactions list. They started a second,
+      which was still processing more than two weeks later, and the customer
+      was not happy. The replies, all from other merchants, told them to
+      check the timeline and the payouts page before moving more money, to
+      ask support for the return code, and above all not to send the refund
+      another way, because a Shopify refund cannot be cancelled. Nobody from
+      Shopify answered, and nothing was resolved.
+    </p>
+
+    <p>
+      The commercial case for watching all of this is short. A refund the
+      customer gives up on becomes a chargeback, and a chargeback costs you
+      the dispute, the goods and your time. Even without one, the original
+      credit card transaction fee is not returned to you when an order is
+      refunded or cancelled, so the money you keep from a smooth refund is
+      the money you do not spend answering for it.
+    </p>
+
+    <h2 id="h-the-playbook-worth-building-this-week">The playbook worth building this week</h2>
+
+    <p>
+      Seven steps. The first three make the refund visible and tell the
+      customer what to expect, the middle two catch the two ways it goes
+      wrong, and the last two keep you from funding the same refund twice.
+    </p>
+
+    <pre id="playbook"><code><span class="c"># trigger</span>
+<span class="k">On</span> every refund whose transaction
+has not reached SUCCESS yet
+
+<span class="c"># steps</span>
+1. <span class="k">Read</span> the transaction,
+   not the refund
+2. <span class="k">Say</span> both clocks in
+   the first email
+3. <span class="k">Clock</span> every refund from
+   the day it was processed
+4. <span class="k">Catch</span> a failed refund
+   the day it fails
+5. <span class="k">Trace</span> the refund with the
+   number Shopify assigns
+6. <span class="k">Fund</span> the refund before
+   you issue it
+7. <span class="k">Record</span> the outcome on the order
+   and never refund twice
+</code></pre>
+
+    <p>
+      <strong>Read the transaction, not the refund.</strong> For every
+      order, pull the refunds and then, inside each one, the transactions:
+      status, error code, the date it was processed, the amount, the gateway
+      and the masked account number. The refund record tells you a refund
+      was created. The transaction tells you whether money moved. Branch on
+      the standardized error code and never on the gateway receipt, which
+      Shopify says is gateway specific and may change without notice.
+    </p>
+
+    <p>
+      <strong>Say both clocks in the first email.</strong> Rewrite the Order
+      refund notification so it names the amount, the masked card, the date
+      you issued it, the two business days Shopify Payments may hold it
+      pending, and the ten business days the customer's bank may take after
+      that. The template has the refund amount and the refunded line items,
+      and it can reach the order's own properties, so everything you need is
+      already in scope. This single change removes most of the tickets the
+      rest of the playbook exists to handle.
+    </p>
+
+    <p>
+      <strong>Clock every refund from the day it was processed.</strong>
+      Store the processed date on each refund transaction and count business
+      days from it. Anything still pending at two business days stops being
+      a wait and becomes a line on a list a person reads each morning. This
+      is the list the admin does not have: Shopify support has said on the
+      record that pending refunds cannot be seen in the payout transaction
+      list and show up only once they have processed.
+    </p>
+
+    <p>
+      <strong>Catch a failed refund the day it fails.</strong> Nothing
+      emails you when a refund fails, so watch for FAILURE, ERROR and
+      AWAITING_RESPONSE yourself and sort them by cause. A refund above the
+      original transaction amount, an open dispute on the order and a
+      provider error each need a different next move, and a payment method
+      that cannot be refunded through Shopify Payments needs a human and a
+      different route. Getting the cause into the alert is most of the work
+      of acting on it.
+    </p>
+
+    <p>
+      <strong>Trace the refund with the number Shopify assigns.</strong>
+      Where the refund is a Shopify Payments refund on Visa or Mastercard,
+      take the acquirer reference number from the order timeline and put it
+      in the customer's next message with one line on what to do with it.
+      That number is the only piece of evidence a customer's bank will act
+      on, and its presence tells your own desk the money has left Shopify's
+      side.
+    </p>
+
+    <p>
+      <strong>Fund the refund before you issue it.</strong> Before a refund
+      larger than your usual order value, read your Shopify Payments balance
+      and the Orders page notices. A shortfall is debited from your bank
+      account outside the payout schedule in most large markets and taken
+      from following payouts elsewhere, a failed debit is retried once after
+      three business days, and a refund can sit pending behind an
+      outstanding negative balance while the customer counts the days
+      against your name.
+    </p>
+
+    <p>
+      <strong>Record the outcome on the order and never refund
+      twice.</strong> Write the final status, the date and the reference
+      number into the order timeline, because that record is what stops a
+      second refund being issued to keep the peace. A refund cannot be
+      cancelled or reversed once initiated and goes only to the original
+      payment method, so where that method is dead the answer is to settle
+      another way and record that instead.
+    </p>
+
+    <h2 id="h-where-ai-earns-its-place">Where AI earns its place</h2>
+
+    <p>
+      The watching is not AI. Reading a status, comparing two dates and
+      raising a flag is a scheduled job, and anybody selling you a model to
+      notice that a refund has been pending for four days is selling you a
+      calendar with a logo on it. Flow will even carry the schedule: a
+      scheduled trigger plus an action that sends an Admin API request is
+      the shape of the loop.
+    </p>
+
+    <p>
+      The first thing worth a model is the reply. A customer chasing a
+      refund arrives in a dozen shapes, from a one-line email to a threat to
+      call the bank, and the right answer depends entirely on which of six
+      statuses the transaction is in and whether there is a reference number
+      to hand over. The same facts have to come out as reassurance on day
+      two, as evidence on day six, and as an apology with a different
+      payment route on the day a refund has definitively failed. Writing
+      that well, from the real status, is the work your support desk is
+      currently doing by hand with no data in front of it.
+    </p>
+
+    <p>
+      The second is knowing who is about to dispute. Pending refunds are not
+      equal: one is a first-time buyer who asked once, another is somebody
+      who has now asked three times, was told to wait twice and has a card
+      issuer one tap away. Ranking the morning list by who is closest to a
+      chargeback is a judgment about a person rather than a timestamp, and
+      it is the difference between a queue and a priority.
+    </p>
+
+    <p>
+      The third is making sense of what failed. The error code is
+      standardized and machine readable; the text the gateway attaches is
+      neither, and Shopify tells you outright not to build on it. Turning
+      that text into a cause a human can act on, without hard-coding a
+      contract that may change next quarter, is exactly the job you want a
+      model doing: read the mess, summarize it, name the likely cause, and
+      leave the decision to the person whose name is on the order.
+    </p>
+
+    <h2 id="h-three-checks-before-your-next-refund-run">Three checks before your next refund run</h2>
+
+    <p>
+      Twenty minutes, no apps, and you will know whether this is already
+      costing you.
+    </p>
+
+    <p>
+      Take your last ten refunds and read the status of the transaction
+      underneath each one rather than the refund line on the order. Count
+      how many are anything other than a success. If that count is not zero,
+      you have customers waiting on money you believe you have already sent.
+    </p>
+
+    <p>
+      Open your own refund notification and read it as a customer who has
+      just been charged for a product they returned. If it does not say when
+      the money arrives, your support queue is the price you are paying for
+      that omission, and the fix is a sentence.
+    </p>
+
+    <p>
+      Last, look at your Shopify Payments balance and the notices on your
+      Orders page, then at the largest refund you expect to issue this
+      month. If the second is bigger than the first, find out now which way
+      your country is funded, because the day you learn it from a pending
+      refund is the day a customer learns it too.
+    </p>
+
+    <div class="callout">
+      <span class="callout-mark">&#9670; READING</span>
+      <span>
+        Two companion pieces if this one landed: <a
+        href="how-to-refund-to-store-credit-on-shopify-instead-of-cash.html">the
+        refund that goes back as credit</a> on deciding where the money
+        should go before you send it, and <a
+        href="how-to-win-chargeback-disputes-on-shopify.html">the chargeback
+        you lose by default</a> on what a refund nobody can find turns into.
+      </span>
+    </div>
+
+    <p>
+      If you have a version of this story, the refund that sat pending for
+      two weeks, the failure nobody emailed you about, the second refund you
+      issued to keep the peace, the inbox is open:
+      <code>field-notes@dugong.live</code>. We are collecting case studies
+      for the next issue.
+    </p>
+
+  </div>
+
+  <div class="article-end">
+    <div class="article-end-tags">
+      <span class="tag tag-research">research</span>
+      <span class="tag tag-essay">essay</span>
+    </div>
+    <span class="article-end-share">share &middot; copy link &middot; &#10022;</span>
+  </div>
+
+</article>
+<section class="faq" aria-labelledby="faq-heading">
+  <div class="section-head">
+    <span class="section-eyebrow" id="faq-heading">&#9670; COMMON QUESTIONS</span>
+    <span class="section-rule"></span>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item" id="faq-1">
+      <h2 class="faq-q">Why does my Shopify refund say Pending?</h2>
+      <p class="faq-a" id="faq-1-answer">Because the refund has been created and the money has not finished moving. A Shopify Payments refund is marked Pending for up to two business days while it is processed back to the customer, and a refund can also stay pending while a negative balance above your threshold is outstanding on your account. Pending is a normal state for a day or two and an exception after that. The thing worth knowing is that the admin gives you no list of pending refunds to work from: Shopify support has confirmed in public that pending refunds cannot be viewed in the payout transaction list and appear only once they have processed, in billing history.</p>
+    </div>
+    <div class="faq-item" id="faq-2">
+      <h2 class="faq-q">How long does a Shopify refund take to reach the customer?</h2>
+      <p class="faq-a" id="faq-2-answer">Up to two business days for Shopify Payments to process it, and then up to ten business days for the amount to be received, because the customer's bank sets that part. Shopify staff have also given merchants the five to ten day version on the record. Neither window appears in the refund email your customer gets, so if you want them to stop asking, the sentence has to be added to the notification template yourself. Most refund tickets are a timing question that nobody answered up front.</p>
+    </div>
+    <div class="faq-item" id="faq-3">
+      <h2 class="faq-q">Does Shopify tell me when a refund fails?</h2>
+      <p class="faq-a" id="faq-3-answer">No. There is no refund-failed notification to you or to the customer, which is why merchants have reported discovering a failure only when the customer complained. The information exists in the Admin API: each refund carries transactions, and each transaction carries a status of SUCCESS, PENDING, FAILURE, ERROR, AWAITING_RESPONSE or UNKNOWN, plus a standardized error code independent of the payment provider. Catching a failure means reading that status on a schedule, because nothing is going to push it to you.</p>
+    </div>
+    <div class="faq-item" id="faq-4">
+      <h2 class="faq-q">What is an ARN and where do I find it on a Shopify order?</h2>
+      <p class="faq-a" id="faq-4-answer">An acquirer reference number is the identifier a card network assigns to a refund, and it is the one piece of evidence a customer's bank will act on. Shopify assigns them to Shopify Payments refunds on Visa and Mastercard transactions, and they appear in the order timeline under the refund details. Give the number to the customer so their bank can trace the refund. Shopify staff have told merchants that if the number is visible, the refund has been sent from Shopify's side, which also tells your own team the delay is no longer theirs to fix.</p>
+    </div>
+    <div class="faq-item" id="faq-5">
+      <h2 class="faq-q">Can I cancel or reverse a Shopify refund?</h2>
+      <p class="faq-a" id="faq-5-answer">No. Shopify states plainly that once you initiate a refund you cannot cancel or reverse it, and refunds go only to the original payment method. That is the reason to read a refund's real status before issuing a second one to a customer who says the first never arrived: if the first one eventually succeeds you have paid twice and have to ask for the difference back. Where the original payment method is no longer usable, the documented route is to resolve it with the customer another way and record that on the order.</p>
+    </div>
+    <div class="faq-item" id="faq-6">
+      <h2 class="faq-q">Can Shopify Flow alert me when a refund fails?</h2>
+      <p class="faq-a" id="faq-6-answer">Not on its own. Flow has a Refund created trigger, which starts a workflow when someone in your organization or a third-party app partially or completely refunds an order, and it hands the workflow an order rather than the refund or its transaction. At the moment it fires, whether the refund will succeed is not yet known. The workable shape is a scheduled trigger paired with the action that sends an Admin API request, reading refund transaction statuses on a cadence and raising the ones that are not a success. That is a sweep rather than a reaction, which for a two-day clock is the right shape anyway.</p>
+    </div>
+  </div>
+</section>
+
+<section class="related" aria-labelledby="related-heading">
+  <div class="section-head">
+    <span class="section-eyebrow" id="related-heading">&#9670; READ NEXT</span>
+    <span class="section-rule"></span>
+  </div>
+  <div class="related-grid">
+<a href="how-to-refund-to-store-credit-on-shopify-instead-of-cash.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">9&nbsp;min</span>
+        </div>
+        <h3 class="card-title">How to refund to store credit on Shopify instead of cash</h3>
+        <p class="card-dek">
+          Shopify can refund to store credit, but nothing decides when it should, sets an expiry or issues it. The AI playbook that keeps the cash in the store.
+        </p>
+        <div class="card-foot">
+          <span class="card-date">NOV&nbsp;25</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+<a href="how-to-stop-staff-refunding-shopify-orders-without-approval.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">10&nbsp;min</span>
+        </div>
+        <h3 class="card-title">How to stop staff refunding Shopify orders without approval</h3>
+        <p class="card-dek">
+          Shopify's refund permission is on or off. No amount cap, no approval step, no export. The AI playbook that moves the refund button behind a policy.
+        </p>
+        <div class="card-foot">
+          <span class="card-date">DEC&nbsp;06</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+<a href="how-to-win-chargeback-disputes-on-shopify.html" class="card">
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">9&nbsp;min</span>
+        </div>
+        <h3 class="card-title">How to win chargeback disputes on Shopify</h3>
+        <p class="card-dek">
+          Shopify auto-populates a thin transaction summary and submits it on the deadline, so most disputes are lost before anyone reads them. The AI playbook that assembles a reason-code-specific rebuttal and files it before the clock runs out.
+        </p>
+        <div class="card-foot">
+          <span class="card-date">JUN&nbsp;11</span>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <span class="brand-mark big"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3C7 3 3 7 3 12s4 9 9 9 9-4 9-9"></path><path d="M12 3c2 3 3 6 3 9s-1 6-3 9"></path><path d="M3 12h18"></path></svg></span>
+      <span class="foot-tag">field&nbsp;notes from the dugong research desk</span>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <span class="foot-h">read</span>
+        <a href="index.html#latest">Latest</a>
+        <a href="index.html#essays">Essays</a>
+        <a href="index.html#post-mortems">Post-mortems</a>
+        <a href="index.html#interviews">Interviews</a>
+      </div>
+      <div>
+        <span class="foot-h">product</span>
+        <a href="https://dugong.live">Dugong</a>
+        <a href="https://dugong.live/#pricing">Pricing</a>
+        <a href="https://dugong.live">AI Engine</a>
+        <a href="https://dugong.live">Docs</a>
+      </div>
+      <div>
+        <span class="foot-h">company</span>
+        <a href="https://dugong.live">About</a>
+        <a href="https://dugong.live">Careers</a>
+        <a href="https://dugong.live">Privacy</a>
+        <a href="/feed.xml">RSS</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span>&copy; 2026 Dugong AI Inc.</span>
+    <span>Set in Hanken Grotesk &amp; Inter. Made on a slow afternoon.</span>
+  </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  });
+}, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+document.querySelectorAll(".card, .section-head, .article-body p, .article-body h2, .article-body pre, .article-body .callout, .article-body blockquote")
+  .forEach((el) => { el.classList.add("reveal"); io.observe(el); });
+</script>
+</body>
+</html>

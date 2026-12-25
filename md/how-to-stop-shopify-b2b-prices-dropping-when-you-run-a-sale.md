@@ -151,7 +151,7 @@ Take your five biggest trade SKUs and work out what a stockist actually paid dur
 
 Then export the catalog and count the rows against your variant count. The gap is the share of your wholesale pricing computed on the fly from retail prices, which is the share that moves every time you run a sale, and which the export cannot show you precisely because it moves.
 
-> **◆ READING** Two companion pieces if this one landed: [the discount code that double-dips your sale](https://blog.dugong.live/how-to-stop-discount-codes-applying-to-sale-items-on-shopify.html), on the same stacking problem one layer down, and [the certificate nobody checks](https://blog.dugong.live/how-to-make-shopify-wholesale-customers-tax-exempt.html), on the other wholesale detail that quietly costs money.
+> **◆ READING** Three companion pieces if this one landed: [the discount code that double-dips your sale](https://blog.dugong.live/how-to-stop-discount-codes-applying-to-sale-items-on-shopify.html), on the same stacking problem one layer down, [the certificate nobody checks](https://blog.dugong.live/how-to-make-shopify-wholesale-customers-tax-exempt.html), on the other wholesale detail that quietly costs money, and [the price that converts into 701](https://blog.dugong.live/how-to-fix-shopify-markets-prices-that-convert-badly.html), on the other catalog whose prices nobody in your business chose.
 
 If you run wholesale on Shopify and have a version of this story, the sale that reached your trade catalog, the fixed prices nobody updated after a price rise, the buyer who learned your promo calendar, the inbox is open: `field-notes@dugong.live`. We are collecting case studies for the next issue.
 

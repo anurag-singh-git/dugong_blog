@@ -16,7 +16,7 @@
 <link rel="alternate" type="application/rss+xml" title="Dugong Field Notes RSS" href="/feed.xml" />
 <link rel="alternate" type="text/markdown" href="/md/how-to-ship-shopify-orders-by-requested-delivery-date.md" title="Markdown version for answer engines" />
 <meta property="article:published_time" content="2026-11-29" />
-<meta property="article:modified_time" content="2026-11-29" />
+<meta property="article:modified_time" content="2026-12-05" />
 <meta property="article:author" content="Priya Singh" />
 <meta property="article:section" content="Research" />
 
@@ -48,6 +48,10 @@
       "@id": "https://blog.dugong.live/how-to-ship-shopify-orders-by-requested-delivery-date.html#webpage",
       "url": "https://blog.dugong.live/how-to-ship-shopify-orders-by-requested-delivery-date.html",
       "name": "How to ship Shopify orders by requested delivery date, not order date",
+      "description": "The date your customer picked lands in a field the orders page cannot filter or sort. The AI playbook that ships the queue in promise order.",
+      "publisher": {
+        "@id": "https://blog.dugong.live/#organization"
+      },
       "inLanguage": "en",
       "isPartOf": {
         "@type": "WebSite",
@@ -62,7 +66,7 @@
         "@id": "https://blog.dugong.live/how-to-ship-shopify-orders-by-requested-delivery-date.html#article"
       },
       "datePublished": "2026-11-29",
-      "dateModified": "2026-11-29",
+      "dateModified": "2026-12-05",
       "breadcrumb": {
         "@id": "https://blog.dugong.live/how-to-ship-shopify-orders-by-requested-delivery-date.html#breadcrumb"
       }
@@ -75,7 +79,13 @@
           "@type": "Blog",
           "@id": "https://blog.dugong.live/#blog",
           "name": "Dugong Field Notes",
-          "url": "https://blog.dugong.live/"
+          "url": "https://blog.dugong.live/",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://blog.dugong.live/#website",
+            "name": "Dugong Field Notes",
+            "url": "https://blog.dugong.live/"
+          }
         },
         {
           "@type": "CollectionPage",
@@ -92,10 +102,10 @@
       "abstract": "Shopify has no field for the date a customer asked you to deliver. Checkout cannot collect one, the order does not hold one, and the orders page cannot filter or sort by one.",
       "description": "The date your customer picked lands in a field the orders page cannot filter or sort. The AI playbook that ships the queue in promise order.",
       "datePublished": "2026-11-29",
-      "dateModified": "2026-11-29",
+      "dateModified": "2026-12-05",
       "articleSection": "Research",
       "keywords": "shopify sort orders by delivery date, shopify requested delivery date, shopify ship by date, shopify delivery date picker order, shopify hold order until ship date, shopify order note attributes filter, shopify filter orders by metafield, shopify made to order ship date, shopify delivery date fulfillment",
-      "wordCount": 3035,
+      "wordCount": 3104,
       "timeRequired": "PT11M",
       "inLanguage": "en",
       "isAccessibleForFree": true,
@@ -494,7 +504,7 @@
         "@id": "https://blog.dugong.live/#organization"
       },
       "datePublished": "2026-11-29",
-      "dateModified": "2026-11-29",
+      "dateModified": "2026-12-05",
       "mainEntity": [
         {
           "@type": "Question",
@@ -604,7 +614,7 @@
         "@id": "https://blog.dugong.live/how-to-ship-shopify-orders-by-requested-delivery-date.html#primaryimage"
       },
       "datePublished": "2026-11-29",
-      "dateModified": "2026-11-29",
+      "dateModified": "2026-12-05",
       "totalTime": "PT11M",
       "step": [
         {
@@ -682,12 +692,15 @@
 
   --text:         #11110e;
   --text-dim:     #56564e;
-  --text-faint:   #71716a;
+  --text-faint:   #64645d;
 
   --lime:         #c6fe1e;
   --lime-deep:    #4f7000;
   --lime-line:    rgba(168,224,0,.55);
   --lime-tint:    rgba(198,254,30,.22);
+  --tag-lime:     #455f00;   /* 12px label on the .22-alpha lime pill, over any surface */
+  --tag-green:    #095c35;   /* 12px label on the .12-alpha green pill, over any surface */
+  --tag-pink:     #93156b;   /* 12px label on the .10-alpha pink pill, over any surface */
   --green:        #0b6f41;
   --pink:         #ae1b81;
 
@@ -839,11 +852,11 @@ em { font-style: italic; }
   font-family: var(--display); font-weight: 700;
   padding: 0.28rem 0.65rem; border-radius: 100px;
   font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase;
-  background: var(--lime-tint); color: var(--lime-deep); border: 1px solid var(--lime-line);
+  background: var(--lime-tint); color: var(--tag-lime); border: 1px solid var(--lime-line);
 }
-.tag-research   { background: var(--lime-tint); color: var(--lime-deep); border-color: var(--lime-line); }
-.tag-essay      { background: rgba(10,143,84,.12); color: var(--green); border-color: rgba(10,143,84,.30); }
-.tag-postmortem { background: rgba(198,31,147,.10); color: var(--pink); border-color: rgba(198,31,147,.30); }
+.tag-research   { background: var(--lime-tint); color: var(--tag-lime); border-color: var(--lime-line); }
+.tag-essay      { background: rgba(10,143,84,.12); color: var(--tag-green); border-color: rgba(10,143,84,.30); }
+.tag-postmortem { background: rgba(198,31,147,.10); color: var(--tag-pink); border-color: rgba(198,31,147,.30); }
 .tag-tactics    { background: #11110e; color: #fff; border-color: #11110e; }
 .tag-interview  { background: var(--surface); color: var(--text-dim); border-color: var(--border-strong); }
 .post-read { color: var(--text-faint); text-transform: uppercase; }
@@ -1142,11 +1155,11 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   <div class="ticker-track">
     <span>&#9670; DISPATCH N&ordm; 152 &middot; NOV 29, 2026</span>
     <span>&#9670; FILED UNDER: RESEARCH &middot; SHOPIFY</span>
-    <span>&#9670; 11 MIN READ &middot; 3,035 WORDS</span>
+    <span>&#9670; 11 MIN READ &middot; 3,104 WORDS</span>
     <span>&#9670; BY PRIYA SINGH</span>
     <span>&#9670; DISPATCH N&ordm; 152 &middot; NOV 29, 2026</span>
     <span>&#9670; FILED UNDER: RESEARCH &middot; SHOPIFY</span>
-    <span>&#9670; 11 MIN READ &middot; 3,035 WORDS</span>
+    <span>&#9670; 11 MIN READ &middot; 3,104 WORDS</span>
     <span>&#9670; BY PRIYA SINGH</span>
   </div>
 </div>
@@ -1316,6 +1329,16 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
       Nothing on it reads a cart attribute, a line item property or the
       note. So the one fact that decides when an order has to ship is
       invisible to every tool the admin gives you for working a queue.
+    </p>
+
+    <p>
+      This is not only true of dates a customer typed. Shopify calculates a
+      deadline of its own for every order from your fulfillment time setting
+      and renders it as a Fulfill by column, and that field is not on the
+      filter list either, which is <a
+      href="how-to-catch-shopify-orders-that-miss-their-fulfill-by-date.html">the
+      ship date your store never flags</a>. Both dates land in the same
+      place: visible one row at a time, unqueryable across the queue.
     </p>
 
     <p>

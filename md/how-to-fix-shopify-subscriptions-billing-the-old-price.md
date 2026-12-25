@@ -1,4 +1,4 @@
-# How to fix Shopify subscriptions billing the old price
+# How to fix Shopify subscriptions billing the old price and dead discount codes
 
 > You raised the price in March. Your oldest subscribers are still paying the 2024 number, with a discount code you deleted, and the admin will never tell you.
 

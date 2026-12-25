@@ -1,4 +1,4 @@
-# How to find Shopify products with no cost per item
+# How to find Shopify products with no cost per item before your profit report lies
 
 > Your profit report is not wrong, it is incomplete. Orders for variants with no cost recorded are left out of it entirely, and Shopify gives you no way to search for them.
 
@@ -161,7 +161,7 @@ Sort that column both ways. The top end shows you the placeholders and the costs
 
 Then put last month's net sales from the sales reports next to the sales figure in a profit report. If they differ, you now know what fraction of your revenue your margin reporting has never been able to see, and you know what the automation has to replace.
 
-> **◆ READING** Two companion pieces if this one landed: [the price change you make one product at a time](https://blog.dugong.live/how-to-bulk-edit-product-prices-on-shopify.html), on the other half of the margin equation, and [the dead stock your dashboard never mentions](https://blog.dugong.live/how-to-automatically-clear-dead-stock-on-shopify.html), on the stock whose value you are being quietest about.
+> **◆ READING** Three companion pieces if this one landed: [the price change you make one product at a time](https://blog.dugong.live/how-to-bulk-edit-product-prices-on-shopify.html), on the other half of the margin equation, [the dead stock your dashboard never mentions](https://blog.dugong.live/how-to-automatically-clear-dead-stock-on-shopify.html), on the stock whose value you are being quietest about, and [the freight that never reaches your margin](https://blog.dugong.live/how-to-get-landed-cost-into-shopify-cost-per-item.html), on the cost that is filled in and wrong because the shipping invoice never reached it.
 
 If you sell on Shopify and have a version of this story, the profit report that was short by a third, the 999 placeholder nobody went back for, the year-end valuation that moved when somebody filled in one field, the inbox is open: `field-notes@dugong.live`. We are collecting case studies for the next issue.
 

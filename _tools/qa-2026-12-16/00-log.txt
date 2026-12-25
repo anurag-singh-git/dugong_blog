@@ -1,0 +1,25 @@
+qa-2026-12-16
+fired 10:46 UTC, 16 min into the Geo pass. Waited for it; lock taken 11:13
+after seo-2026-12-16 released 10:59.
+tree hash fd77b15a unchanged 11:13 -> exit; html-only c8beeea6 unchanged from
+the 10:54 snapshot the rendered sweeps were run against, so every rendered
+measurement below is valid for the tree as it stands.
+
+sweep plain: 129 pages 774 renders 774 freezeAsserts axeV=0 axeIncomplete=245
+             layout=0 tiny=0 targets=323(all inline, 0 real) pageerr=0
+             console=774 (all ERR_FAILED = harness blocking Google Fonts on
+             129/129 pages; not a site defect)
+contrast   : 258 page-widths 122558 elements 121248 measured 1310 unmeasured
+             below=0 lowest=4.67
+contrast plant: FIRED at 1.28, 260 planted elements below floor, every one
+             colour #d9d9d4. Harness verified live per the 11-16 rule.
+spell      : 340974 tokens 116 renditions, 0 unknown words
+html-validate 11.29.0: 129/129 pages, 0 structural errors. 1124 messages, all
+             three lint-preference rules (995 no-inline-style,
+             117 prefer-native-element, 12 no-redundant-role)
+images     : 0 <img> on the site; 256 <svg>, 256 aria-hidden
+numbering  : 116 dispatch numbers, contiguous 47..162, 0 gaps, 0 duplicates
+seo-check  : PASS arrival(void, see below), PASS 10:53, PASS 11:14 exit
+visual     : index + newest dispatch read at 375 and 1280, deviceScaleFactor 2
+
+NO SITE DEFECT FOUND. No reader-facing file was written by this pass.

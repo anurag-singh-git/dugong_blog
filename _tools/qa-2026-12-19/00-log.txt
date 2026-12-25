@@ -1,0 +1,80 @@
+qa-2026-12-19
+fired 10:46 UTC on schedule, 12 min INTO the Geo pass, which is the structural
+collision the 12-16 report traced to the crontab and the tenth report to log
+it. seo-2026-12-19 held the lock (start 10:34, heartbeating properly). Its
+note field read note=measuring-arrival-no-site-writes-yet, then flipped to
+note=site-writes-complete-report-write-only at 10:59, then status=released at
+11:02:21. Waited throughout; lock taken 11:06. No takeover, no guessing: the
+note field the 11-29 pass asked for is what made the wait a read rather than
+a judgement, and it worked exactly as designed for the second day running.
+
+Geo wrote NOTHING to the site this pass (sitewrites=0 across all 214 html,
+md/, llms.txt, llms-full.txt, feed.xml, sitemap.xml verified by hash), so the
+container snapshot taken at 10:54 was byte-identical to the tree at 11:06 and
+every rendered measurement below is valid for the tree as it stands.
+html-only a0eabb547e5a on arrival -> 939f12b2de82 at exit, moved once, by
+this pass's 12 JSON-LD edits. render-diff proves that move is invisible.
+
+The detached heartbeat did not survive the device shell (README 11-26 note,
+confirmed again); heartbeat was refreshed inline on every device call instead.
+
+sweep plain  : 132 pages 792 renders 792 freezeAsserts axeV=0 axeIncomplete=251
+               (all color-contrast) layout=0 tiny=0 targets=332 (all bare
+               inline prose links, 0 real) pageerr=0 console=792 (all
+               ERR_FAILED = harness aborting Google Fonts; not a site defect)
+sweep plain  : + 12 changed pages x 6 widths = 72 renders, all zero
+sweep spacing: 792 renders, layout=0 tiny=0 (WCAG 1.4.12 stress)
+contrast     : 264 page-widths 126340 elements 124997 measured 1343 unmeasured
+               below=0 lowest=4.67
+contrast plant: FIRED at 1.28, 266 planted below floor. Harness verified live.
+spell        : 351669 tokens 119 renditions, 0 unknown vs spell-accepted-12-19
+html-validate 11.29.0: 214 files, 0 structural errors, 0 WCAG markup errors,
+               6471 lint-preference messages over 6 rules (5298 void-style,
+               1016 no-inline-style, 120 prefer-native-element = role=main on
+               <article>, 18 no-trailing-whitespace, 12 no-redundant-role,
+               7 long-title, all 7 on noindex redirect stubs)
+links        : 12574 anchors, every href and fragment resolved, 0 broken.
+               Two initial hits were MY checker's bugs and both are the two
+               the 12-17 pass hit in the same place: non-html targets and
+               root-relative fragment resolution.
+ids          : 2916 ids read, 0 duplicated
+anchors      : 1113 advertised Section anchors across 119 md twins, 0 broken
+meta         : 132 pages, 0 missing/duplicate title or description, 0 multi-h1
+headings     : 9345 headings, 0 level skips, 0 empty
+FAQ          : 631 questions on 118 pages, visible text == FAQPage jsonld,
+               0 text mismatches, 0 anchor mismatches
+readability  : median FRE 55.5, FK grade 11.0, avg sentence 22.0 words,
+               0 dispatches below FRE 45
+numbering    : 119 dispatch numbers, contiguous 47..165, 0 gaps, 0 duplicates
+style        : 0 em dashes, 0 en dashes sitewide over 214 html + 119 md + 3
+mojibake     : 0; curly double quotes 0
+images       : 0 <img>; 262 <svg>, 262 aria-hidden
+stubs        : 82 redirect stubs, 0 broken targets, 0 canonical disagreements,
+               all noindex
+sitemap      : 131 URLs, 0 ghosts, 0 stubs listed, 0 rendered pages omitted
+dates        : 1631 dates read, 0 in the future
+reduced motion: 6 pages x 2 widths at reduce, 0 text left invisible, 0 axe
+               contrast violations, 0 pages without a reduce block
+render-diff  : CONTROL site vs itself 24/24 identical. Before vs after 24/24
+               identical in dom, geom, visible text and pixels.
+seo-check    : PASS arrival 11:06, PASS after fix, PASS with new invariant,
+               PASS exit. New coverage note reads 117 of 117.
+visual       : index, dispatch 165, the PT2H page, 404 at 375 and 1280, dSF 2
+
+DEFECT FOUND AND FIXED: HowTo.totalTime is a SEVENTH rendition of a dispatch's
+own length and seo-check.py named it zero times. 12 of 117 disagreed with the
+other six; 8 of those implied a words-per-minute outside the 150-320 band this
+file has enforced since 10-25, and one read PT2H against its article's PT10M
+(2,650 words at 22 wpm, the only totalTime on the site not in minutes). Two of
+the twelve are named in the 10-25 README row as having been corrected that
+day: their totalTime still carried the pre-correction value 55 days later.
+Fixed on 12 pages to the value each page already asserts six times. New
+invariant howto_totaltime_claim / _unparseable / _missing, PLANTED ON A COPY
+at $HOME/plantbed per the 12-14 rule, negative case green first, all five
+shapes watched firing, target restored byte-identical, bed re-audited green
+after. README row and lesson added.
+
+HARNESS BUGS, mine, caught before they were believed: the inventory walker's
+list branch read `for x in n: walk(x); return` on one line, so it recursed
+into the first element of every list and no other, and reported 24 distinct
+graph properties against a real 53. A blind-spot hunter with a blind spot.

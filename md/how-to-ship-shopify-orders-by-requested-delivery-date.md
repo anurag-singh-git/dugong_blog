@@ -6,7 +6,7 @@
 - Author: Priya Singh (https://blog.dugong.live/priya-singh.html)
 - Published: 2026-11-29
 - Section: Research
-- Word count: 3035
+- Word count: 3104
 - Dispatch: Nº 152 · Research · 11 min read
 - Full headline on page: How to ship Shopify orders by *requested* delivery date, not order date
 - Keywords: shopify sort orders by delivery date, shopify requested delivery date, shopify ship by date, shopify delivery date picker order, shopify hold order until ship date, shopify order note attributes filter, shopify filter orders by metafield, shopify made to order ship date, shopify delivery date fulfillment
@@ -52,6 +52,8 @@ Three merchants made the same word swap and got nothing, because swapping the wo
 Here is where a data modeling detail becomes a daily operational problem. Shopify's own page on viewing and filtering orders says you can search for specific orders using order numbers, customer names, email addresses, or product details, and use filters to narrow results by fulfillment status, payment status, sales channel, date range, or tagged orders.
 
 Read that list for what is missing. The date range is the order date. Nothing on it reads a cart attribute, a line item property or the note. So the one fact that decides when an order has to ship is invisible to every tool the admin gives you for working a queue.
+
+This is not only true of dates a customer typed. Shopify calculates a deadline of its own for every order from your fulfillment time setting and renders it as a Fulfill by column, and that field is not on the filter list either, which is [the ship date your store never flags](https://blog.dugong.live/how-to-catch-shopify-orders-that-miss-their-fulfill-by-date.html). Both dates land in the same place: visible one row at a time, unqueryable across the queue.
 
 The request has been open a long time. A thread asking how to sort orders by delivery date instead of order date opened in October 2021 and was still collecting replies in November 2026, with no staff answer and no accepted solution in five years. Its author wrote that surely we are not alone in wanting to know who whats what for a particular date, and that they were struggling to find a reporting app that will print off with these options. Almost every reply since is an app vendor naming their own reporting tool.
 

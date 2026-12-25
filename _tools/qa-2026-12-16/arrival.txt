@@ -1,0 +1,37 @@
+qa-2026-12-16
+arrival 10:47:52
+lock held by: pid=none start=2026-12-16T10:31:39+00:00 pass=seo-2026-12-16 status=running note=routine-seo-geo-pass heartbeat=2026-12-16T10:31:39+00:00
+lock mtime: 2026-12-16 10:31:39.583000639 +0000
+heartbeat process: absent from ps (known detached-heartbeat defect)
+
+10:49 - COLLISION DETECTED. seo-2026-12-16 holds the lock and is actively
+writing: 116 reader-facing files rewritten between 10:47 and 10:49, lock mtime
+refreshed to 10:48:27. Tree hash moved 6b30c51d -> 27893019 during this pass's
+own arrival seo-check run.
+
+The arrival seo-check (FAIL, 238 rendition_prose_divergence across 10 pages) is
+therefore VOID. Spot-checked one reported paragraph, 'operations channel for a
+busy', and it is present in the HTML; the checker read those files while the
+writer was replacing them. Not a site defect. Will re-measure once the tree
+settles rather than act on it.
+
+Honouring the lock. Taking no writes to the tree until seo-2026-12-16 releases.
+
+10:50 - ROOT CAUSE of the eight documented collisions, read from the schedule:
+  Write-blog routine  11:00 Europe/Paris -> fired 10:09 UTC, finished 10:34 UTC (25 min)
+  Geo (SEO/GEO) pass  11:30 Europe/Paris -> fired 10:30 UTC, STILL RUNNING at 10:49
+  Blog qa (this pass)  11:45 Europe/Paris -> fired 10:46 UTC, i.e. 16 min into Geo
+The three are scheduled 30 and 15 minutes apart against runs that take 25+
+minutes. QA is scheduled to start while Geo is mid-write, every single day.
+This is a scheduling defect, not a site defect, and it is why eight reports in
+a row have logged a collision. Recommending a schedule change to the user
+rather than changing their routine from inside a run.
+
+10:54 - RE-RAN seo-check on the settled tree (hash 27893019 unchanged across the
+run): EXIT 0, PASS, every invariant holds. 129 rendered pages, 82 redirect
+stubs, 116 dispatches, 128 sitemap URLs, 116 feed items.
+The 238 rendition_prose_divergence problems were 100% an artifact of reading
+files while seo-2026-12-16 replaced them. NEW LESSON FOR README: a seo-check
+FAIL whose problems cluster into one category across a contiguous run of pages
+is a collision signature, not a site defect. Check the tree hash before
+believing a large category.
