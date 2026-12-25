@@ -186,7 +186,7 @@
       "isPartOf": {
         "@id": "https://blog.dugong.live/#website"
       },
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-25",
       "description": "A working journal from the team building AI-native automation. Essays, post-mortems, and field experiments on the playbooks that quietly run the modern company.",
       "publisher": {
         "@id": "https://blog.dugong.live/#organization"
@@ -249,6 +249,25 @@
         }
       ],
       "blogPost": [
+        {
+          "@type": "BlogPosting",
+          "@id": "https://blog.dugong.live/how-to-catch-shopify-products-active-but-not-showing-on-your-store.html#article",
+          "headline": "How to catch Shopify products that are active but not showing on your store",
+          "url": "https://blog.dugong.live/how-to-catch-shopify-products-active-but-not-showing-on-your-store.html",
+          "mainEntityOfPage": "https://blog.dugong.live/how-to-catch-shopify-products-active-but-not-showing-on-your-store.html",
+          "description": "A product can be active, in stock and still invisible. Status, channel and variant are three separate switches. The AI playbook that catches the one that flipped.",
+          "datePublished": "2026-12-25",
+          "dateModified": "2026-12-25",
+          "author": {
+            "@id": "https://blog.dugong.live/#priya-singh"
+          },
+          "publisher": {
+            "@id": "https://blog.dugong.live/#organization"
+          },
+          "image": "https://blog.dugong.live/og-image.png",
+          "inLanguage": "en",
+          "wordCount": 3188
+        },
         {
           "@type": "BlogPosting",
           "@id": "https://blog.dugong.live/how-to-catch-shopify-refunds-that-never-reach-the-customer.html#article",
@@ -3220,11 +3239,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
     <span>◆ FIELD NOTES VOL. 04 · 2026</span>
     <span>◆ FROM THE DUGONG RESEARCH DESK</span>
     <span>◆ WORKFLOWS, SPOKEN. PLAYBOOKS, AUTONOMOUS.</span>
-    <span>◆ 12 NEW DISPATCHES THIS MONTH</span>
+    <span>◆ 13 NEW DISPATCHES THIS MONTH</span>
     <span>◆ FIELD NOTES VOL. 04 · 2026</span>
     <span>◆ FROM THE DUGONG RESEARCH DESK</span>
     <span>◆ WORKFLOWS, SPOKEN. PLAYBOOKS, AUTONOMOUS.</span>
-    <span>◆ 12 NEW DISPATCHES THIS MONTH</span>
+    <span>◆ 13 NEW DISPATCHES THIS MONTH</span>
   </div>
 </div>
 
@@ -3247,9 +3266,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 
 <section class="hero" aria-labelledby="hero-heading">
   <div class="hero-meta">
-    <span class="hero-issue">ISSUE Nº 165</span>
+    <span class="hero-issue">ISSUE Nº 166</span>
     <span class="hero-divider" aria-hidden="true">·</span>
-    <span class="hero-date">DEC 19 · 2026</span>
+    <span class="hero-date">DEC 25 · 2026</span>
     <span class="hero-divider" aria-hidden="true">·</span>
     <span class="hero-pulse"><span class="dot"></span>LATEST DISPATCH</span>
   </div>
@@ -3272,7 +3291,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 
   <div class="hero-stats">
     <div class="stat">
-      <span class="stat-num">165</span>
+      <span class="stat-num">166</span>
       <span class="stat-label">dispatches&nbsp;published</span>
     </div>
     <div class="stat">
@@ -3292,21 +3311,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
     <span class="section-rule"></span>
   </div>
 
-  <a href="how-to-catch-shopify-refunds-that-never-reach-the-customer.html" class="featured-card">
+  <a href="how-to-catch-shopify-products-active-but-not-showing-on-your-store.html" class="featured-card">
     <div class="featured-visual">
       <div class="playbook-mock">
         <div class="pb-header">
           <span class="pb-dot"></span>
           <span class="pb-dot"></span>
           <span class="pb-dot"></span>
-          <span class="pb-file">refund-watch.playbook</span>
+          <span class="pb-file">channel-watch.playbook</span>
           <span class="pb-status">&#9654; live</span>
         </div>
         <div class="pb-node">
           <span class="pb-icon">&#9889;</span>
           <div class="pb-node-body">
-            <div class="pb-node-title">Trigger &middot; a refund whose transaction is not a success</div>
-            <div class="pb-node-sub">read on a schedule, because nothing in Shopify tells you</div>
+            <div class="pb-node-title">Trigger &middot; a product that left a sales channel overnight</div>
+            <div class="pb-node-sub">diffed against yesterday, because Flow has no trigger for it</div>
           </div>
           <span class="pb-tag">ai-detected</span>
         </div>
@@ -3314,22 +3333,22 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
         <div class="pb-node">
           <span class="pb-icon">&#129504;</span>
           <div class="pb-node-body">
-            <div class="pb-node-title">Tell the customer both clocks and trace the refund that stalled</div>
-            <div class="pb-node-sub">two business days to process it, up to ten for the bank to post it</div>
+            <div class="pb-node-title">Rank what it costs you and name the app or person who did it</div>
+            <div class="pb-node-sub">status, channel and variant are three switches, not one</div>
           </div>
           <span class="pb-tag">ai-generated</span>
         </div>
         <div class="pb-line"></div>
         <div class="pb-branch">
-          <div class="pb-branch-arm">IF pending past two business days &rarr; &#9888; send the reference number</div>
-          <div class="pb-branch-arm">ELSE &rarr; &#10003; log the success and close the loop on the order</div>
+          <div class="pb-branch-arm">IF a live product dropped off a channel &rarr; &#9888; republish and log it</div>
+          <div class="pb-branch-arm">ELSE &rarr; &#10003; record the set and compare it again tomorrow</div>
         </div>
         <div class="pb-line"></div>
         <div class="pb-node muted">
           <span class="pb-icon">&#128202;</span>
           <div class="pb-node-body">
-            <div class="pb-node-title">Reconcile every refund against the money that actually left</div>
-            <div class="pb-node-sub">a refund you cannot reverse is the one you issue twice</div>
+            <div class="pb-node-title">Fetch the live page in every market and confirm it is not a 404</div>
+            <div class="pb-node-sub">the admin says published, the customer is the only honest read</div>
           </div>
           <span class="pb-tag">ai-injected</span>
         </div>
@@ -3342,10 +3361,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
         <span class="post-read">11&nbsp;min&nbsp;read</span>
       </div>
       <h2 class="featured-title">
-        How to catch Shopify refunds that never reach the customer
+        How to catch Shopify products that are active but not showing on your store
       </h2>
       <p class="featured-dek">
-        Shopify marks a refund done the second you click it. Whether the money moved is a separate question nobody watches. The AI playbook that follows it until it lands.
+        A product can be active, in stock and still invisible. Status, channel and variant are three separate switches. The AI playbook that catches the one that flipped.
       </p>
       <div class="post-byline">
         <span class="byline-avatar" style="background: var(--gold);">PS</span>
@@ -3374,11 +3393,28 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 
   <div class="article-grid">
 
-        <a class="card card-tall" href="how-to-catch-shopify-refunds-that-never-reach-the-customer.html" style="text-decoration:none;">
+        <a class="card card-tall" href="how-to-catch-shopify-products-active-but-not-showing-on-your-store.html" style="text-decoration:none;">
       <div class="card-art card-art-2">
-        <span class="art-glyph">&#128179;</span>
-        <span class="art-coord">6 STATUSES &middot; 2 CLOCKS &middot; 0 ALERTS</span>
+        <span class="art-glyph">&#128230;</span>
+        <span class="art-coord">3 GATES &middot; 1 DIFF &middot; 0 TRIGGERS</span>
       </div>
+      <div class="card-body">
+        <div class="post-meta">
+          <span class="tag tag-research">research</span>
+          <span class="post-read">11&nbsp;min</span>
+        </div>
+        <h3 class="card-title">How to catch Shopify products that are active but <em>not showing on your store</em></h3>
+        <p class="card-dek">
+          A product can be active, in stock and still invisible. Status, channel and variant are three separate switches. The AI playbook that catches the one that flipped.
+        </p>
+        <div class="card-foot">
+          <time class="card-date" datetime="2026-12-25">DEC 25</time>
+          <span class="card-author">P. Singh</span>
+        </div>
+      </div>
+    </a>
+
+        <a class="card" href="how-to-catch-shopify-refunds-that-never-reach-the-customer.html" style="text-decoration:none;">
       <div class="card-body">
         <div class="post-meta">
           <span class="tag tag-research">research</span>
@@ -5595,7 +5631,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
     <a href="shopify-catalog-and-storefront-operations.html" class="topic" style="--topic-size:1.5rem;">Shopify catalog and storefront operations</a>
   </div>
   <p class="article-dek" style="max-width: 46rem; margin: 1.4rem 0 0; font-size: 0.95rem;">
-    Looking for one specific answer? The <a href="shopify-automation-questions.html">question index</a> lists all 631 questions
+    Looking for one specific answer? The <a href="shopify-automation-questions.html">question index</a> lists all 637 questions
     these dispatches answer, grouped by guide.
   </p>
   <a href="#latest" class="archive-more">or browse every dispatch &darr;</a>
@@ -5608,7 +5644,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
   </div>
   <div class="topic-cloud">
     <a href="best-shopify-automations-to-set-up.html" class="topic" style="--topic-size:2.4rem;">shopify</a>
-    <a href="how-to-catch-shopify-refunds-that-never-reach-the-customer.html" class="topic" style="--topic-size:2.3rem;">refund status</a>
+    <a href="how-to-catch-shopify-products-active-but-not-showing-on-your-store.html" class="topic" style="--topic-size:2.3rem;">product visibility</a>
+    <a href="how-to-catch-shopify-products-active-but-not-showing-on-your-store.html" class="topic" style="--topic-size:1.3rem;">sales channels</a>
+    <a href="how-to-catch-shopify-refunds-that-never-reach-the-customer.html" class="topic" style="--topic-size:2.1rem;">refund status</a>
     <a href="how-to-catch-shopify-refunds-that-never-reach-the-customer.html" class="topic" style="--topic-size:1.3rem;">failed refunds</a>
     <a href="how-to-fix-shopify-markets-prices-that-convert-badly.html" class="topic" style="--topic-size:2.1rem;">market pricing</a>
     <a href="how-to-fix-shopify-markets-prices-that-convert-badly.html" class="topic" style="--topic-size:1.3rem;">currency rounding</a>
@@ -5938,7 +5976,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
     <div>
       <h2 class="author-name"><a href="priya-singh.html" rel="author" style="color:inherit;">Priya Singh</a></h2>
       <p class="author-role">Commerce Research, Dugong</p>
-      <p class="author-text">Priya researches Shopify operations failure modes and writes the Dugong Field Notes commerce playbooks. Her raw material is merchant communities, Shopify changelogs, and the telemetry of 1,374 real automation workflows: authorizations that expire uncaptured, inventory that oversells across channels, fraud flags that punish good customers. Every dispatch is written as a playbook a merchant can actually run. See <a href="priya-singh.html">all 118 dispatches by Priya Singh</a>, or start with her field study of <a href="best-shopify-automations-to-set-up.html">the best Shopify automations to set up</a>, or follow new dispatches by <a href="/feed.xml">RSS</a>. The lead essay is by <a href="aanya-rao.html" rel="author">Aanya Rao</a>, Head of Research at Dugong.</p>
+      <p class="author-text">Priya researches Shopify operations failure modes and writes the Dugong Field Notes commerce playbooks. Her raw material is merchant communities, Shopify changelogs, and the telemetry of 1,374 real automation workflows: authorizations that expire uncaptured, inventory that oversells across channels, fraud flags that punish good customers. Every dispatch is written as a playbook a merchant can actually run. See <a href="priya-singh.html">all 119 dispatches by Priya Singh</a>, or start with her field study of <a href="best-shopify-automations-to-set-up.html">the best Shopify automations to set up</a>, or follow new dispatches by <a href="/feed.xml">RSS</a>. The lead essay is by <a href="aanya-rao.html" rel="author">Aanya Rao</a>, Head of Research at Dugong.</p>
     </div>
   </div>
 </section>

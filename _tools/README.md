@@ -2395,3 +2395,99 @@ test **under**-reporting, and it is the more dangerous direction, because an
 over-report costs a grep and an under-report invites a second check beside a
 working one. Both directions are settled the same way the note already says:
 confirm every hit by grep before it becomes a finding.
+
+### Every invariant here read the site; none read the commit
+
+2026-12-25, and this is the pass's finding. `publish_state` was added on
+12-08 to ask whether the tree these invariants certify is the tree a reader
+gets, and on 12-19 it finally answered yes: clean, level with `origin/main`,
+131 live sitemap URLs matching the tree. Answering it exposed the question
+nobody had asked in a hundred passes. Not *is what we check published* but
+**what else is published**.
+
+91 tracked files were, and nothing in this file could see them: 89
+`.fuse_hidden*` snapshots totalling 4.02 MB, one `.DS_Store`, and
+`.claude/settings.local.json`. No Disallow rule in any of the 40 user-agent
+groups covers them. Verified live rather than assumed - the real path serves
+content, a control path under the same prefix answers a client error.
+
+**They have been live since 2026-07-22.** `git log --diff-filter=A` puts 8 of
+them in the 06-13 commit and 81 in the 07-22 one. Every SEO/GEO and QA pass
+since has run green over the top of them, because every check in this file
+takes its universe from `glob.glob`, the sitemap, or the graph - that is, from
+what the site *says* it publishes. A file nothing references is invisible to
+all of them, and `git ls-files` was read by exactly one function, for one
+purpose.
+
+Each snapshot is a byte copy of an older version of a real page, which is why
+this is a GEO defect before it is an SEO one. The canonical link inside each
+points at the real URL, so a search engine that fetched one should consolidate
+it, and nothing links them. But each also carries that page's JSON-LD
+verbatim - `#article`, `#webpage`, `#organization` - served from a second URL
+and holding an older value for every count and date on the page. The 11-17
+pass spent itself making one entity resolve to one `@id` so a consumer could
+merge on it; a stale duplicate of the *document* that asserts those ids is the
+same defect arriving from the other direction, and it was already in the
+repository while that pass was fixing the first one.
+
+The lesson generalises past this file. **A checker whose universe is derived
+from the site's own manifests cannot find anything the manifests omit.** The
+sitemap, the feed, llms.txt and the graph are all written by the same pipeline
+whose output they describe, so the whole set is self-consistent by
+construction and silent about everything else. `served_junk` reads the one
+list written by something other than the pipeline.
+
+### A claim the tree can contradict need not contain a digit
+
+2026-12-25. The 12-19 report left a named task: sweep llms.txt, llms-full.txt,
+robots.txt's comment block and 404.html for "every sentence containing a
+digit" and ask of each whether the tree can contradict it. The sweep was
+written and run, and the first thing it proved was that its own criterion was
+too narrow.
+
+The two claims that report had already identified by hand - that the build
+logs are "not linked from any page", and that "the full list is in llms.txt
+under Markdown versions" - **contain no digit**. Neither would ever have
+surfaced in a digit sweep. Both are fully contradictable: one editorial link
+from a dispatch to a report falsifies the first, one md twin missing from that
+section falsifies the second.
+
+So the axis is not the digit. It is whether the tree can disagree. A digit is
+a useful *hint* that a sentence is making a checkable claim, and it found the
+question-index claim (`All 631 questions these 118 dispatches answer`, a third
+corpus claim sitting one line below the two the 12-19 pass held, same shape).
+But quantifiers do the same work and leave no trace a regex can find: "every",
+"all", "no", "the full list", "not linked from any".
+
+Four such claims are now read and counted, and the count is the point: the
+coverage note drops from `4 of 4` to `2 of 4` when two sentences are deleted,
+and nothing fails, which is the 12-05 counting rule doing exactly what it is
+for. All four were **true** when measured this pass. The one false claim found
+was in robots.txt's own header comment, which had said since 10-21 that
+`_qa_tmp/` and `_to_delete/` were "no longer in the served commit" - and 254
+files under those prefixes are in it. Same shape as the 10-24 correction at the
+top of this file: a comment about what is published, wrong, and read by later
+runs as fact.
+
+### A claim about the repository cannot be green on a copy
+
+2026-12-25, and it is the plantbed rule meeting its first real limit. The
+12-14 rule says plants belong on a copy outside the mounted folder, and that
+the checker "runs there unchanged apart from `publish_state`, which correctly
+reports that a copy is not a git work tree". That exception is no longer
+single.
+
+`robots_comment_served_claim` reads a count of tracked files out of robots.txt
+and checks it against `git ls-files`. On the bed, with a fresh `git init` over
+a 25 MB extract, the honest answer is 1 rather than 254, so the check fires -
+correctly, on a true statement about the bed. The same is true of
+`served_junk`: on the bed it reported its own scratch copies as reachable junk,
+which was right, and nothing to do with the tree.
+
+The bed is still the right place to plant. What changes is what a green bed
+means: **a check that reads the repository is verified on the bed for its
+mechanism and only on the tree for its verdict.** The way to tell the two apart
+is whether the check's universe comes from the files or from git. The three
+plants that mattered here were run on the bed and the arithmetic they prove -
+longest-match against 40 groups, per-group coverage, the note/fail split on a
+dirty tree - is identical either side.

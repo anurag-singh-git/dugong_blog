@@ -1,0 +1,89 @@
+# Vocabulary this site is written in, read and classified on 2026-12-18.
+# Five classes only: trade vocabulary, Shopify API identifiers, proper nouns
+# the tokenizer splits at a digit or a space, deliberate examples of a
+# customer's own typo inside a quotation, and ordinary English the dictionary
+# itself does not carry. See _tools/spell-sweep.py.
+#
+# The last six are from the metadata header lines - Sources, Entities,
+# Publisher - which this tool deliberately reads, because those lines are
+# published in the md twins and in llms-full.txt and a reader sees them:
+#   dev           Shopify.dev, split at the dot
+#   subi          the Subi app, named in a cited source title
+#   spambot       a Wikidata entity label
+#   giftcards     inside a quoted Shopify Community thread title
+#   metadata      ordinary English; pyspellchecker's dictionary lacks it
+#   deduplication ordinary English; pyspellchecker's dictionary lacks it
+#
+# Dispatch Nº 162 added three, all ordinary English that pyspellchecker's
+# dictionary does not carry:
+#   unapplied  a charge recorded against a shipment and never written to cost
+#   unstaffed  of a job a withdrawn app used to do
+#   filename   ordinary English; the dictionary lacks it, as it lacks metadata
+#
+# Dispatch Nº 164 added two, read on 2026-12-18 (QA pass):
+#   adyen   proper noun, the payment provider Shopify Markets needs for
+#           multi-currency alongside Shopify Payments
+#   krona   the Swedish currency, ordinary English the dictionary lacks; the
+#           dispatch also writes "krone" for the Danish one, which it carries
+dev subi spambot giftcards metadata deduplication
+adyen krona
+aanya abandonments abc add-ons admin admin's admins aggregator's alt analytics anika api api's app app's
+app-side app-store apps asdfgh asheville attaches auth automatable automations backend backfilling backfills
+backlink backlinks backorder backordered badging bankrate bankrate's barcode barcode-based barcodes bio blackbox
+blocklist booleans bot bot-abandoned bot-blocking boxify broken-url browsable buildable buyable cannabinoid
+captcha changelog chargeback chargebacks chatbot checkbox checkboxes cin clearbit collab collabs config
+coverable crewneck cron cryptocurrency csv dataset dba dead-url dedup dedupe des diecast diff diffing
+disapprovals div dont dropdown dropship dropshipped dropshipper dropshippers dropshipping ecommerce emoji enum
+erroring escheatment esps etsy etsy's evri expired-and-unshipped faire filename forma forty-sku freemail
+fulfillable fulfillmentordersetfulfillmentdeadline fulfillments gapless geolocation gids glitched gmail gmail's
+gmial gps-enabled gummies happytown helpdesk helpdesks homeware hoodie hotnail hreflang idempotency imani inbox
+inboxes influencer instagram inventorytransfercreate ips jetlagged jhon jhonn jpg jsmith jsmyth kira klaviyo lbs
+lifecycle linehaul logins lol look-alikes lookup lookups machine-catchable mailchimp makeability makeable mei's
+metafield metafield's metafields metaobject metaobjects middleware minimis mis-pick mis-picks mis-routed
+misbooked misclassification misconfiguration misconfigured misdetected misdetects mispick misprice mispriced
+misprices mispricing misrouted misroutes missingmail moines mondial mortem mug-mdnt multi multi-address
+multi-currency multi-day multi-item multi-location multi-select multi-signal multi-step multi-supplier
+multi-trillion-dollar multi-vendor multi-week multipacks multipass namespace natively nullable omnisend
+onboarding orderable ordereditsetquantity org overcorrection overcount overcounting overordering paywall pdfs
+per-app per-sku permalink permalinks personalisation pickable placed-but-unshipped popup pos pos-adjacent
+post-mortem pre-answer pre-answers pre-authorizes pre-decided pre-diagnosed pre-empt pre-emptively pre-filling
+pre-named pre-order pre-orders pre-purchase pre-ranked pre-sale pre-shipment pre-transit prefilled preorder
+preorders printful priya programmatically qty queryable queueing rao readback rebalance rebalancing rebranded
+rebuys recalibrates reddit redemptions reframing refundcreate representment repricer repurpose resellable
+resends reshoot restaged resync resynced resyncing resyncs retucked returnless roadmap rollout rto rtos
+rts-heavy rulebook salesforce schedulable schoolwear scottsdate screenshot screenshots searchable seatbelts
+sellable sellable-as-new shipstation shopify shopify's shopify-built shopify-to-klaviyo shopifyql signup signups
+single-metafield sitemap sitewide skippable sku sku's sku-level sku-window skus sla spammy staller stockout
+stockouts stocktake stocktakes storecreditaccountcredit storewide strikethrough subreddit subreddits swappable
+tag-by-ltv templated textarea texting thousand-sku timelines timestamp timestamped timestamps toml touchpad
+translatableresource triaging turkeysandwich unapplied unarchive unautomated unbought unboxing unbuilt uncheck
+unchecking unclickable undercounting undercounts underdocumented undertreated unlogged unmanaged unmeetable
+unmerge unpark unphotographed unpublish unpublishes unpublishing unqueryable unrestocked unscanned unscored
+unshipped unspendable unstaffed unstock unsynced untargeted untick unticked unticking untimed unvoidable
+unwinnable unworked upsell upsells upvoted urls usps vip vips waitlist waitlists wardrobing webhook webhooks
+whistleblower whitespace workaround workarounds workflow workflow's workflows writebacks xero zapier zappos
+chronopost
+colissimo
+correos
+italiane
+poste
+puerto
+purolator
+shipsurance
+shipsurances
+#
+# Dispatch Nº 165 added one, trade vocabulary in its lower-case form:
+#   arn     acquirer reference number, the identifier a card network assigns
+#           to a refund. The prose spells it out and the keyword line carries
+#           the acronym, because that is how merchants search for it
+arn
+#
+# Dispatch Nº 166 added two, both trade vocabulary:
+#   lookback  the window an audit log reaches back over, used here of the
+#             store activity log's 18 months and of the shorter window
+#             support reads when a merchant reports a change
+#   diffs     the verb, of comparing today's publication set against
+#             yesterday's. The dictionary carries the singular noun and not
+#             this form, so the plural is listed on its own
+lookback
+diffs

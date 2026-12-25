@@ -7,10 +7,13 @@
 # domain, which is why they are disallowed below. robots.txt only asks
 # crawlers not to fetch; it does not make those paths private.
 #
-# 2026-10-21: _qa_tmp/ and _to_delete/ were untracked on 2026-10-19 and are
-# no longer in the served commit, so their rules are now belt and braces
-# against a future run committing them again. The __deltest.tmp rule was
-# removed because that file is gone from the repository and from disk.
+# 2026-12-25: _qa_tmp/, _to_delete/ and _tools/ ARE in the served commit, 254
+# files of them. The 2026-10-21 note here said the first two were untracked and
+# that their rules were therefore belt and braces; a later run committed them
+# and the note was not revisited. The Disallow rules below are the only thing
+# keeping these paths out of a crawler, so do not remove them on the reasoning
+# that nothing is there. The __deltest.tmp rule was removed because that file
+# is gone from the repository and from disk.
 
 # Search + AI crawlers welcome. Generative engines are explicitly allowed
 # so Dugong Field Notes can be cited in AI answers (GEO).

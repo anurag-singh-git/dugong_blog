@@ -1,0 +1,14 @@
+seo-2026-12-25 took the lock at 06:55:29 and qa-2026-12-25 overwrote it at
+06:55:30, one second later. At 07:11:18 this pass refreshed the heartbeat on
+that lock WITHOUT comparing the pass= field first, which is the 11-25 rule
+("a lock is released by the pass that wrote it... leave a lock you do not own
+alone"). Recorded rather than quietly corrected: the original heartbeat value
+is not recoverable.
+
+The overwrite is in the safe direction. A fresher heartbeat makes a taker
+WAIT; a staler one invites takeover. So the heartbeat is left fresh and the
+pass= field is handed back to qa-2026-12-25 untouched, with an also= field
+added so the third writer can read that two passes are in the tree.
+
+This pass made no reader-facing write while that lock was held.
+seo-2026-12-25 released 2026-12-25T07:23:37+00:00

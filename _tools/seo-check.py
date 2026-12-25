@@ -480,8 +480,8 @@ LLMS_SOURCE_TEMPLATE = (
 # or community.shopify.com, both proxies answering 403 to CONNECT, so a pass
 # that adds a citation cannot check it from a shell and has to go through the
 # browser pane or WebFetch and then bump these two.
-CITATION_SWEEP_DATE = "2026-12-19"
-CITATION_SWEEP_URLS = 438
+CITATION_SWEEP_DATE = "2026-12-25"
+CITATION_SWEEP_URLS = 449
 
 # Small cardinals in the house spelling, for the one count the paragraph
 # writes as a word. Digits from twenty-one up, which is where the site's own
@@ -854,6 +854,157 @@ def nodes(docs):
 
 def expected_url(name):
     return BASE + ("" if name == "index.html" else name)
+
+
+def served_junk(robots_text):
+    """Files in the served commit that are not content, and that nothing blocks.
+
+    Added 2026-12-25, and this is the pass's finding. It exists because
+    publish_state() answered its question on 2026-12-19 - the tree is now
+    clean and level with origin/main - and answering it exposed a second
+    question nobody had asked: not whether what this file certifies is
+    published, but whether anything ELSE is.
+
+    90 files were. 89 `.fuse_hidden*` snapshots, 4.02 MB, each one a byte
+    copy of an older version of a real page, left behind by the FUSE mount
+    when a file was replaced while open; and one `.DS_Store`, which publishes
+    the directory listing of the machine that built the site. They were
+    committed with everything else and no Disallow rule in any of the 40
+    user-agent groups covers them.
+
+    Why it matters is the GEO half rather than the SEO half. Each snapshot
+    carries the real page's `<link rel="canonical">`, so a search engine that
+    fetched one should consolidate it, and none is in the sitemap or linked
+    from anywhere. But each also carries that page's JSON-LD verbatim,
+    including `#article`, `#webpage` and `#organization` @id values, served
+    from a different URL and holding an older version of every count and date
+    on the page. The 11-17 pass spent itself making one entity one @id so a
+    consumer could merge on it; a stale duplicate of the document that
+    asserts those ids is the same defect arriving from the other direction.
+
+    The check is deliberately not "no junk in the repo". A repository is
+    allowed working files: reports, scratch, the tooling itself. What a
+    reader-facing site may not have is a tracked file that is neither content
+    it publishes nor blocked from crawlers in every group. So this reads the
+    same longest-match arithmetic as robots_blocks_own_content (RFC 9309,
+    ties to Allow) and asks it of what git says is in the commit.
+
+    A note and not a fail(), for publish_state's reason: whether a file
+    belongs in the commit is the owner's call, and a checker that goes red in
+    an unattended publishing run is worse than a note read a day late. The
+    count is what makes it unmissable, and the fail() is reserved for the
+    case where the junk is reachable AND the site is clean, which is the
+    state that means a reader can fetch it today.
+
+    Reports its own coverage (12-05, 12-07): a check that read nothing prints
+    the same line as a check that passed.
+    """
+    import subprocess
+
+    def git(*args):
+        try:
+            out = subprocess.run(("git",) + args, capture_output=True,
+                                 text=True, timeout=30)
+        except (OSError, subprocess.SubprocessError):
+            return None
+        return out.stdout if out.returncode == 0 else None
+
+    if git("rev-parse", "--is-inside-work-tree") is None:
+        notes.append("served_junk: not a git work tree (or git unavailable), "
+                     "so what else the commit publishes was NOT checked")
+        return
+
+    listing = git("ls-files")
+    if listing is None:
+        notes.append("served_junk: git ls-files failed, so what else the "
+                     "commit publishes was NOT checked")
+        return
+
+    # Infrastructure a static host is expected to serve. Each is here for a
+    # stated reason, per the deliberate-exceptions convention in the README.
+    #   CNAME, .nojekyll  - GitHub Pages reads both; neither carries content
+    #   robots.txt        - is the file doing the blocking
+    #   .gitignore        - fetchable on any Pages site and says nothing a
+    #                       reader could be misled by
+    infra = {"CNAME", ".nojekyll", "robots.txt", ".gitignore"}
+
+    def is_content(p):
+        if p in infra:
+            return True
+        if p.startswith("md/") and p.endswith(".md"):
+            return True
+        if "/" in p:
+            return False          # everything else in a subdirectory
+        return p.endswith((".html", ".png", ".svg", ".xml")) or p in (
+            "llms.txt", "llms-full.txt")
+
+    rules_by_group = []
+    for chunk in re.split(r"(?im)^user-agent:", robots_text or "")[1:]:
+        agent = chunk.splitlines()[0].strip()
+        rules = []
+        for line in chunk.splitlines()[1:]:
+            line = line.split("#", 1)[0].strip()
+            hit = re.match(r"(?i)^(allow|disallow)\s*:\s*(\S*)$", line)
+            if hit:
+                rules.append((hit.group(1).lower(), hit.group(2)))
+            elif re.match(r"(?i)^(user-agent|sitemap)\s*:", line):
+                break
+        rules_by_group.append((agent, rules))
+
+    def blocked_everywhere(url_path):
+        for agent, rules in rules_by_group:
+            best = None
+            for kind, value in rules:
+                if not value:
+                    continue
+                if url_path.startswith(value.rstrip("*")):
+                    ln = len(value.rstrip("*"))
+                    if (best is None or ln > best[1]
+                            or (ln == best[1] and kind == "allow")):
+                        best = (kind, ln, value)
+            if not best or best[0] != "disallow":
+                return False, agent
+        return True, None
+
+    tracked = [p for p in listing.splitlines() if p.strip()]
+    noncontent = [p for p in tracked if not is_content(p)]
+    exposed = []
+    for p in noncontent:
+        ok, agent = blocked_everywhere("/" + p)
+        if not ok:
+            exposed.append((p, agent))
+
+    notes.append(
+        "served_junk: %d tracked files, %d of them not content this site "
+        "publishes, read against %d user-agent groups by longest match; "
+        "%d reachable" % (len(tracked), len(noncontent),
+                          len(rules_by_group), len(exposed))
+    )
+    if not exposed:
+        return
+
+    shapes = {}
+    for p, agent in exposed:
+        key = re.sub(r"[0-9a-f]{6,}", "*", p.rsplit("/", 1)[-1])
+        shapes.setdefault(key, []).append(p)
+    summary = ", ".join("%s (%d)" % (k, len(v))
+                        for k, v in sorted(shapes.items(),
+                                           key=lambda kv: -len(kv[1]))[:6])
+    notes.append(
+        "served_junk: %d tracked files are fetchable and blocked by no "
+        "user-agent group: %s. They are not in the sitemap and nothing links "
+        "them, but they are served. Either remove them from the commit or "
+        "Disallow them in every group." % (len(exposed), summary)
+    )
+
+    # Red only when a reader can fetch them today: the commit is what is
+    # served, so a clean tree means these are live.
+    status = git("status", "--porcelain")
+    if status is not None and not status.strip():
+        fail("served_junk_live",
+             "%d tracked non-content files are reachable on the live site "
+             "(the work tree is clean, so the commit is what is served): %s"
+             % (len(exposed), summary))
 
 
 # ------------------------------------------------------------------- checks
@@ -2192,6 +2343,122 @@ def main():
             agent = group.splitlines()[0].strip()
             if f"Disallow: {prefix}" not in group:
                 fail("robots_report_exposed", f"{agent} may crawl {prefix}*")
+
+    # ---- added 2026-12-25. Four sentences that state a fact about the tree
+    # and that nothing read. The 12-19 report named two of them; the sweep
+    # that went looking found that neither contains a digit, so the axis is
+    # whether the tree can disagree, not whether a number is present.
+    #
+    # Each is read WHERE IT APPEARS and its presence is counted, which is the
+    # 12-05 counting rule: a later writer must not be able to pass by deleting
+    # the sentence. An absent sentence is an absence, not a contradiction
+    # (the 11-17 precedent), so it lowers the coverage count and fails
+    # nothing.
+    _claims_read = 0
+
+    # 1. robots.txt: "They are working notes, not articles, and they are not
+    #    linked from any page." True on 2026-12-25 and load-bearing: the
+    #    Disallow rules keep crawlers off the reports, and this sentence is
+    #    the reason the site is content for them to be fetchable at all. One
+    #    editorial link to a report from a dispatch makes it false.
+    if "not linked from any page" in robots:
+        _claims_read += 1
+        _report_link = re.compile(
+            r"(QA-report|blog-run|SEO-GEO-report)-\d{4}-\d{2}-\d{2}(-\d)?\.md")
+        for _name in sorted(rendered) + sorted(glob.glob("md/*.md")):
+            _hit = _report_link.search(read(_name))
+            if _hit:
+                fail("robots_reports_unlinked",
+                     f"{_name} links {_hit.group(0)}, and robots.txt says the "
+                     "build logs are 'not linked from any page'")
+
+    # 2. robots.txt: "The full list is in llms.txt under \"Markdown
+    #    versions\"." The sentence points an answer engine at that section as
+    #    the index of the md twins, which is the rendition the whole GEO
+    #    architecture is built on. A twin missing from it is a twin nothing
+    #    tells a crawler about.
+    if "under \"Markdown versions\"" in robots or "under 'Markdown versions'" in robots:
+        _claims_read += 1
+        _md_section = ""
+        _parts = re.split(r"(?m)^## ", read("llms.txt"))
+        for _part in _parts:
+            if _part.startswith("Markdown versions"):
+                _md_section = _part
+                break
+        if not _md_section:
+            fail("robots_md_list_claim",
+                 "robots.txt points at llms.txt's 'Markdown versions' section "
+                 "and llms.txt has no such section")
+        else:
+            _listed = set(re.findall(r"/md/([a-z0-9-]+)\.md", _md_section))
+            for _twin in sorted(glob.glob("md/*.md")):
+                _slug = os.path.basename(_twin)[:-3]
+                if _slug not in _listed:
+                    fail("robots_md_list_claim",
+                         f"{_twin} is not in llms.txt's 'Markdown versions' "
+                         "section, which robots.txt calls the full list")
+
+    # 3. robots.txt's header comment states how many files under the scratch
+    #    prefixes are in the served commit. This pass wrote that number
+    #    (2026-12-25, correcting a 10-21 note that said they were untracked
+    #    after a later run committed them). A number this file writes about
+    #    the tree is the same drift shape as every other, so it is read.
+    _m = re.search(r"#\s*2026-12-25:.*?ARE in the served commit, (\d+)",
+                   robots, re.S)
+    if _m:
+        _claims_read += 1
+        import subprocess
+        try:
+            _ls = subprocess.run(("git", "ls-files"), capture_output=True,
+                                 text=True, timeout=30)
+            _tracked = _ls.stdout.splitlines() if _ls.returncode == 0 else None
+        except (OSError, subprocess.SubprocessError):
+            _tracked = None
+        if _tracked is None:
+            notes.append("robots.txt served-commit claim: git unavailable, so "
+                         "the count was NOT checked")
+        else:
+            _real = len([_p for _p in _tracked if _p.startswith(
+                ("_qa_tmp/", "_to_delete/", "_tools/"))])
+            if _real != int(_m.group(1)):
+                fail("robots_comment_served_claim",
+                     f"robots.txt says {_m.group(1)} files under the scratch "
+                     f"prefixes are in the served commit; git says {_real}")
+
+    # 4. llms.txt: "All 631 questions these 118 dispatches answer". A third
+    #    corpus claim in this file, one line below the two the 12-19 pass
+    #    held, and the same shape. 631 is the question index's own
+    #    numberOfItems; 118 is the dispatches that carry an FAQ, which is one
+    #    short of the 119 dispatches because the lead essay has none - so the
+    #    number is informative and a bare dispatch count would be wrong here.
+    _m = re.search(r"All (\d+) questions these (\d+) dispatches answer",
+                   read("llms.txt"))
+    if _m:
+        _claims_read += 1
+        _qpage = "shopify-automation-questions.html"
+        if os.path.exists(_qpage):
+            _qsrc = read(_qpage)
+            _counts = [int(_n) for _n in
+                       re.findall(r'"numberOfItems"\s*:\s*(\d+)', _qsrc)]
+            if len(_counts) != 1:
+                fail("llms_question_index_claim",
+                     f"{_qpage} carries {len(_counts)} numberOfItems values, "
+                     "so the question claim cannot be read against one")
+            elif _counts[0] != int(_m.group(1)):
+                fail("llms_question_index_claim",
+                     f"llms.txt claims {_m.group(1)} questions; {_qpage}'s "
+                     f"ItemList holds {_counts[0]}")
+            _with_faq = len([_n for _n in rendered
+                             if 'id="faq-1"' in read(_n)])
+            if _with_faq != int(_m.group(2)):
+                fail("llms_question_index_claim",
+                     f"llms.txt claims {_m.group(2)} dispatches answer them; "
+                     f"{_with_faq} pages carry an FAQ")
+
+    notes.append("corpus claims outside llms.txt's own labels: %d of 4 read "
+                 "(reports-unlinked, md-list, served-commit count, question "
+                 "index)" % _claims_read)
+
 
 
     # ----------------------------------------------- internal link graph
@@ -6734,6 +7001,9 @@ def main():
     # Added 2026-12-08: the tree these invariants certified may not be the
     # tree a reader is served. See publish_state's docstring.
     publish_state()
+
+    # Added 2026-12-25: and whether anything else is served alongside it.
+    served_junk(robots)
 
     # --------------------------------------------------------------- report
     print(f"seo-check: {len(rendered)} rendered pages, {len(stubs)} redirect stubs, "
